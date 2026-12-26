@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" data-composition-variables='[
+{"id":"a1","type":"string","label":"1a","default":"El cliente"},
+{"id":"a2","type":"string","label":"1b","default":"llama."},
+{"id":"b1","type":"string","label":"2a","default":"La IA mira"},
+{"id":"b2","type":"string","label":"2b","default":"las mesas libres"},
+{"id":"c1","type":"string","label":"3a","default":"y apunta"},
+{"id":"c2","type":"string","label":"3b","default":"la reserva."}]'>
+<head><meta charset="utf-8"><title>Llamada</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script>
+<style>
+.onda{position:absolute;left:540px;top:1130px;width:900px;height:900px;margin:-450px 0 0 -450px;border:7px solid #6d28d9;border-radius:50%}
+#plano{position:absolute;left:80px;top:700px;display:grid;grid-template-columns:repeat(4,190px);gap:24px}
+.m{height:128px;border:4px solid #55555f;border-radius:14px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding-left:20px;font:500 24px "Geist Mono",monospace;color:#8d8d98}
+.m b{font-size:40px;letter-spacing:-.02em}
+.m.libre{border-color:#a78bfa;color:#fff}
+.nota{position:absolute;font:700 60px "Instrument Sans";letter-spacing:-.03em;color:#6d28d9;transform:rotate(-9deg);white-space:nowrap}
+.ej{position:absolute;left:80px;font:500 26px "Geist Mono",monospace;opacity:.6}
+</style></head>
+<body>
+<div id="root" class="root" data-composition-id="llamada" data-start="0" data-width="1080" data-height="1920" data-duration="4.5" data-fps="30" data-motion-blur="on">
+  <div id="p1" class="clip papel" data-start="0" data-duration="1.25"><div class="rejilla"></div>
+    <div class="onda" id="o1"></div><div class="onda" id="o2"></div><div class="onda" id="o3"></div>
+    <div id="d1" class="disco" style="width:760px;height:760px;left:160px;top:750px"></div>
+    <div id="a1" class="l1" style="top:330px;font-size:130px"></div><div id="a2" class="l2" style="top:460px;font-size:280px"></div>
+    <img id="tel" src="assets/telefono.png" alt="" style="width:900px;left:80px;top:790px">
+  </div>
+  <div id="p2" class="clip noche" data-start="1.25" data-duration="2"><div class="rejilla"></div>
+    <div id="b1" class="l1" style="top:330px;font-size:130px"></div><div id="b2" class="l1" style="top:465px;font-size:130px;font-weight:700"></div>
+    <div id="plano"></div><div class="ej" style="top:1006px">Ejemplo de plano de sala</div>
+    <div id="d2" class="disco" style="width:1120px;height:1120px;left:-20px;top:1130px"></div>
+    <img id="mesa" src="assets/mesa.png" alt="" style="width:940px;left:70px;top:1235px">
+  </div>
+  <div id="p3" class="clip papel" data-start="3.25" data-duration="1.25"><div class="rejilla"></div>
+    <div id="d3" class="disco" style="width:800px;height:800px;left:60px;top:830px"></div>
+    <div id="c1" class="l1" style="top:330px;font-size:130px"></div><div id="c2" class="l2" style="top:465px;font-size:196px"></div>
+    <div id="lib" style="position:absolute;inset:0"><img src="assets/libreta.png" alt="" style="width:1120px;left:-10px;top:850px">
+      <div class="nota" id="n1" style="left:175px;top:1090px"></div><div class="nota" id="n2" style="left:190px;top:1180px"></div></div>
+  </div>
+</div>
+<script>
+const v=window.__hyperframes.getVariables(),$=i=>document.getElementById(i);
+for(const k of ["a1","a2","b1","b2","c1","c2"])$(k).textContent=v[k];
+const libres=[3,6];
+$("plano").innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<div class="m ${libres.includes(n)?"L":""}" id="m${n}"><b>${n}</b><span id="s${n}">${libres.includes(n)?"libre":"ocupada"}</span></div>`).join("");
+$("n1").textContent="Mesa 6";$("n2").textContent="21:00";
+const tl=gsap.timeline({paused:true});
+// 1. teléfono
+tl.fromTo("#a1",{x:-110},{x:0,duration:.24,ease:"power4.out"},0);
+tl.fromTo("#a2",{y:190,opacity:0},{y:0,opacity:1,duration:.26,ease:"back.out(1.8)"},.66);
+tl.fromTo("#d1",{scale:.72},{scale:1,duration:.4,ease:"back.out(1.5)"},0);
+tl.fromTo("#tel",{y:330,rotation:12},{y:0,rotation:0,duration:.3,ease:"back.out(1.6)"},0);
+for(const [i,t] of [[0,.38],[1,.72]])for(let k=0;k<5;k++)tl.to("#tel",{rotation:k%2?-3.2:3.2,duration:.05,ease:"none"},t+k*.05).to("#tel",{rotation:0,duration:.05},t+.26);
+["#o1","#o2","#o3"].forEach((o,i)=>tl.fromTo(o,{scale:.8,opacity:0},{scale:1.75,opacity:0,duration:.75,ease:"power1.out",keyframes:{opacity:[0,.7,0]}},.35+i*.17));
+// 2. mesas
+tl.fromTo("#b1",{x:-160},{x:0,duration:.24,ease:"power4.out"},1.25);
+tl.fromTo("#b2",{x:-1100},{x:0,duration:.34,ease:"power4.out"},2.28);
+for(let n=1;n<=8;n++)tl.fromTo("#m"+n,{y:70,opacity:0},{y:0,opacity:1,duration:.22,ease:"power3.out"},1.27+n*.035);
+tl.fromTo("#d2",{y:300},{y:0,duration:.34,ease:"power4.out"},1.3);
+tl.fromTo("#mesa",{y:420},{y:0,duration:.36,ease:"back.out(1.3)"},1.25);
+libres.forEach((n,i)=>tl.to("#m"+n,{backgroundColor:"#6d28d9",borderColor:"#a78bfa",color:"#ffffff",scale:1.09,duration:.16,ease:"back.out(3)"},2.74+i*.12));
+tl.to("#mesa",{y:-26,duration:.16,ease:"power2.out"},2.74).to("#mesa",{y:0,duration:.22,ease:"bounce.out"},2.9);
+// 3. libreta
+tl.fromTo("#c1",{x:-130},{x:0,duration:.22,ease:"power4.out"},3.25);
+tl.fromTo("#c2",{y:170,opacity:0},{y:0,opacity:1,duration:.26,ease:"back.out(1.8)"},3.72);
+tl.fromTo("#d3",{scale:.75},{scale:1,duration:.4,ease:"back.out(1.4)"},3.25);
+tl.fromTo("#lib",{x:520,rotation:8},{x:0,rotation:0,duration:.32,ease:"power4.out"},3.25);
+tl.fromTo("#n1",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% -5% -20% 0)",duration:.24,ease:"none"},3.74);
+tl.fromTo("#n2",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% -5% -20% 0)",duration:.2,ease:"none"},4.0);
+window.__timelines=window.__timelines||{};window.__timelines["llamada"]=tl;
+</script></body></html>

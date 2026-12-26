@@ -1,0 +1,14 @@
+@font-face{font-family:"Instrument Sans";font-weight:400 700;src:url(./instrument-sans-latin.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:400 700;src:url(./geist-mono-latin.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#f3f1ec}
+.root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Instrument Sans",sans-serif;color:#101014}
+.clip{position:absolute;inset:0;overflow:hidden}
+.papel{background:#f3f1ec}.noche{background:#101014;color:#f3f1ec}
+.rejilla{position:absolute;inset:0;background-image:linear-gradient(currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px);background-size:120px 120px;background-position:0 -1px;opacity:.07}
+.disco{position:absolute;border-radius:50%;background:#6d28d9}
+.l1,.l2{position:absolute;left:80px;white-space:nowrap;letter-spacing:-.05em;line-height:.95;word-spacing:.09em}
+.l1{font-weight:500;font-size:112px}.l2{font-weight:700;font-size:236px;letter-spacing:-.065em}
+.marca{position:absolute;left:80px;top:236px;display:flex;align-items:center;gap:20px;font:500 27px "Geist Mono",monospace;letter-spacing:.06em;white-space:nowrap}
+.marca b{display:grid;place-items:center;width:58px;height:58px;border:3px solid currentColor;font-size:25px;letter-spacing:0}
+img{position:absolute;display:block}

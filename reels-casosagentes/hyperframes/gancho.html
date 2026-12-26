@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es" data-composition-variables='[
+{"id":"sector","type":"string","label":"Sector","default":"HOSTELERÍA"},
+{"id":"a1","type":"string","label":"Línea 1","default":"Tu restaurante"},
+{"id":"a2","type":"string","label":"Línea 2","default":"cierra."},
+{"id":"b1","type":"string","label":"Giro 1","default":"Las reservas,"},
+{"id":"b2","type":"string","label":"Giro 2","default":"no."},
+{"id":"cartel1","type":"string","label":"Cartel antes","default":"ABIERTO"},
+{"id":"cartel2","type":"string","label":"Cartel después","default":"CERRADO"}]'>
+<head><meta charset="utf-8"><title>Gancho</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script>
+<style>
+#colgador{position:absolute;left:90px;top:800px;width:900px;height:738px;transform-origin:50% 5%}
+#colgador img{width:900px;left:0;top:0}
+.rotulo{position:absolute;left:0;top:332px;width:900px;height:400px;display:grid;place-items:center;font-weight:700;font-size:172px;letter-spacing:-.03em;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.45)}
+#b1{top:360px}#b2{top:470px;font-size:560px;color:#a78bfa;left:62px}
+.chip{position:absolute;background:#f3f1ec;color:#101014;border-radius:22px;padding:24px 34px;font-weight:700;font-size:52px;letter-spacing:-.03em;white-space:nowrap}
+</style></head>
+<body>
+<div id="root" class="root" data-composition-id="gancho" data-start="0" data-width="1080" data-height="1920" data-duration="3" data-fps="30" data-motion-blur="on">
+  <div id="fondo" class="clip papel" data-start="0" data-duration="3"><div class="rejilla"></div></div>
+  <div id="escena" class="clip" data-start="0" data-duration="3">
+    <div id="disco" class="disco" style="width:860px;height:860px;left:110px;top:850px"></div>
+    <div id="noche" style="position:absolute;inset:0;background:#101014;transform:translateY(1920px)"></div>
+    <div id="a1" class="l1" style="top:360px"></div>
+    <div id="a2" class="l2" style="top:478px"></div>
+    <div id="b1" class="l1" style="color:#f3f1ec"></div>
+    <div id="b2" class="l2"></div>
+    <div id="colgador"><div id="giro" style="position:absolute;inset:0"><img src="assets/cartel.png" alt=""><div id="r1" class="rotulo"></div><div id="r2" class="rotulo"></div></div></div>
+    <div class="chip" id="k0" style="left:80px;top:560px">+1 reserva</div><div class="chip" id="k1" style="left:480px;top:690px">+1 reserva</div><div class="chip" id="k2" style="left:170px;top:820px">+1 reserva</div>
+    <div id="marca" class="marca"><b>CA</b><span id="sector"></span></div>
+  </div>
+</div>
+<script>
+const v=window.__hyperframes.getVariables();
+for(const k of ["a1","a2","b1","b2"])document.getElementById(k).textContent=v[k];
+document.getElementById("sector").textContent="CASO REAL · "+v.sector;
+document.getElementById("r1").textContent=v.cartel1;document.getElementById("r2").textContent=v.cartel2;
+const tl=gsap.timeline({paused:true});
+tl.set([".chip","#r2"],{opacity:0},0).set("#b1",{opacity:0},0).set("#b2",{opacity:0},0);
+// balanceo del cartel desde el primer fotograma
+tl.fromTo("#colgador",{rotation:-5},{rotation:3.5,duration:.8,ease:"sine.inOut"},0);
+tl.fromTo("#a1",{x:-46},{x:0,duration:.4,ease:"power3.out"},0);
+// «cierra»: el cartel se da la vuelta
+tl.fromTo("#a2",{y:150,opacity:0},{y:0,opacity:1,duration:.3,ease:"back.out(1.7)"},.74);
+tl.to("#giro",{scaleX:0,duration:.1,ease:"power2.in"},.7).set("#r1",{opacity:0},.8).set("#r2",{opacity:1},.8)
+  .to("#giro",{scaleX:1,duration:.24,ease:"back.out(2.4)"},.8);
+tl.to("#colgador",{rotation:-3,duration:.35,ease:"power2.out"},.8).to("#colgador",{rotation:1.5,duration:.45,ease:"sine.inOut"},1.15);
+tl.fromTo("#disco",{scale:.94},{scale:1.03,duration:1.5,ease:"none"},0);
+// «las reservas, no»: cae la noche
+tl.to("#noche",{y:0,duration:.34,ease:"power4.inOut"},1.42);
+tl.to(["#a1","#a2"],{y:-520,duration:.3,ease:"power3.in"},1.4).set(["#a1","#a2"],{opacity:0},1.7);
+tl.to("#marca",{color:"#f3f1ec",duration:.05},1.6);
+tl.set("#b1",{opacity:1},1.56).fromTo("#b1",{x:-900},{x:0,duration:.34,ease:"power4.out"},1.56);
+tl.to("#colgador",{y:150,scale:.9,rotation:-6,duration:.5,ease:"power3.out"},1.6);
+["#k0","#k1","#k2"].forEach((k,i)=>{tl.fromTo(k,{scale:.4,opacity:0},{scale:1,opacity:1,duration:.18,ease:"back.out(2.2)"},1.84+i*.17);tl.to(k,{y:900,rotation:[-25,18,-12][i],opacity:0,duration:.26,ease:"power2.in"},2.5)});
+tl.fromTo("#b2",{scale:1.9,transformOrigin:"20% 60%"},{scale:1,duration:.2,ease:"power4.in"},2.42).fromTo("#b2",{opacity:0},{opacity:1,duration:.08},2.44);
+tl.to("#colgador",{y:235,rotation:9,duration:.28,ease:"back.out(3)"},2.6);
+window.__timelines=window.__timelines||{};window.__timelines["gancho"]=tl;
+</script></body></html>

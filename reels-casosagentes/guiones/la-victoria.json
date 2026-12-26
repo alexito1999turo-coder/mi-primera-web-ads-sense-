@@ -1,0 +1,27 @@
+{
+  "id": "la-victoria",
+  "fps": 30,
+  "duracion": 21.5,
+  "bpm": 120,
+  "tempo": 1.12,
+  "voz": "audio/voz-original.mp3",
+  "segmentos": [
+    { "id": "gancho",   "de": 0.0,   "a": 3.3,   "en": 0.0 },
+    { "id": "total",    "de": 3.55,  "a": 8.66,  "en": 2.955 },
+    { "id": "cerrado",  "de": 8.66,  "a": 11.85, "en": 7.5 },
+    { "id": "llamada",  "de": 11.95, "a": 17.02, "en": 10.5 },
+    { "id": "ojo",      "de": 19.72, "a": 22.15, "en": 15.0 },
+    { "id": "pregunta", "de": 22.35, "a": 25.0,  "en": 17.5 }
+  ],
+  "escenas": { "gancho": 0, "total": 3.0, "cerrado": 7.5, "llamada": 10.5, "ojo": 15.0, "pregunta": 17.5 },
+  "textos": {
+    "sector": "HOSTELERÍA",
+    "gancho": { "a1": "Tu restaurante", "a2": "cierra.", "b1": "Las reservas,", "b2": "no.", "cartel1": "ABIERTO", "cartel2": "CERRADO" },
+    "total": { "lugar": "Una taberna de Málaga", "que": "reservas con IA", "periodo": "28 jul – 11 sep 2026" },
+    "cerrado": { "que": "con el local", "fuerte": "cerrado." },
+    "llamada": { "a1": "El cliente", "a2": "llama.", "b1": "La IA mira", "b2": "las mesas libres", "c1": "y apunta", "c2": "la reserva." },
+    "ojo": { "a": "Ojo:", "b": "no prueba", "c": "ventas extra.", "matiz": "156 reservas ≠ 156 ventas nuevas", "fuente": "Fuente: La Victoria (tabernalavictoria.com) y BluchIA, su proveedor" },
+    "pregunta": { "a": "¿Cuántas llamadas", "b": "perdiste", "c": "anoche?", "cta": "Envíaselo a quien coge el teléfono" }
+  },
+  "datos": { "total": 270, "destacado": 156 }
+}

@@ -1,0 +1,2 @@
+{"name":"casosagentes-reels","private":true,"scripts":{"studio":"remotion studio src/index.ts"},
+"dependencies":{"@remotion/cli":"4.0.551","react":"19","react-dom":"19","remotion":"4.0.551"},"devDependencies":{"@types/react":"19","typescript":"5"}}
