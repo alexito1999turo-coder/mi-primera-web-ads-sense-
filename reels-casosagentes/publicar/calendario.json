@@ -1,20 +1,19 @@
 {
  "zona": "Europe/Madrid",
- "colaboradores_ig": {
-  "la-victoria": "tabernamarineralavictoria_"
- },
  "entradas": [
   {
    "fecha": "2026-12-29",
-   "id": "la-victoria",
+   "id": "quien-firma",
+   "caso": "recuento-68-fichas",
    "linkedin": "08:30",
-   "instagram": "17:00",
+   "instagram": "19:00",
    "aprobado": true,
-   "nota": "programado aparte: no lo publica la tarea diaria"
+   "nota": ""
   },
   {
    "fecha": "2026-12-30",
-   "id": "quien-firma",
+   "id": "factura-malaga",
+   "caso": "anukys-malaga-api-openai-limites-gasto",
    "linkedin": "08:30",
    "instagram": "19:00",
    "aprobado": false,
@@ -23,22 +22,25 @@
   {
    "fecha": "2026-12-31",
    "id": "nochevieja",
+   "caso": "puerto-noble-madrid-agente-ia-telefono-whatsapp-reservas",
    "linkedin": "08:30",
    "instagram": "13:00",
-   "aprobado": false,
+   "aprobado": true,
    "nota": "antes del servicio de la noche"
   },
   {
    "fecha": "2027-01-01",
    "id": "proposito",
+   "caso": "consejo-siete-dias",
    "linkedin": "11:00",
    "instagram": "12:00",
-   "aprobado": false,
+   "aprobado": true,
    "nota": "festivo: nadie mira LinkedIn a las 8:30"
   },
   {
    "fecha": "2027-01-02",
-   "id": "clinica-palma",
+   "id": "hacienda-llama",
+   "caso": "gpt-personalizado-dudas-hacienda-autonoma",
    "linkedin": "10:00",
    "instagram": "19:00",
    "aprobado": false,
@@ -46,7 +48,8 @@
   },
   {
    "fecha": "2027-01-03",
-   "id": "coach-madrid",
+   "id": "duelo-pizza",
+   "caso": "can-pizza-chatgpt-versus-pizzero-elpais",
    "linkedin": "10:00",
    "instagram": "19:00",
    "aprobado": false,
@@ -54,19 +57,12 @@
   },
   {
    "fecha": "2027-01-04",
-   "id": "academia-asturias",
+   "id": "tu-color",
+   "caso": "konestilochic-tauste-ia-colorimetria-probador-virtual",
    "linkedin": "08:30",
    "instagram": "19:00",
    "aprobado": false,
    "nota": ""
-  },
-  {
-   "fecha": "2027-01-07",
-   "id": "adrihosan",
-   "linkedin": "08:30",
-   "instagram": "19:00",
-   "aprobado": false,
-   "nota": "rehacer con mundo propio antes de publicar; verificar el usuario oficial de Ricardo Hoyos"
   }
  ]
 }

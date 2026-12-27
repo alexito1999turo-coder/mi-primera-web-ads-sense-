@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>tu-color</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
+<body>
+<div id="root" class="root" data-composition-id="m-tu-color" data-start="0" data-width="1080" data-height="1920" data-duration="18.0" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="18.0"></div>
+</div>
+<script src="assets/mundo.js"></script>
+<script>
+const RO="#ff8fc7",W="#fff",MO="#3a1259",PA=["#d6a800","#ff6a4d","#00a596","#3f6bff","#b27bff"],NB=["mostaza","coral","teal","azul","lila"];
+const viste=(p,x,y,w,cs)=>cs.map(([n,t0,t1])=>{const e=I(p,"maniqui-"+n,x,y,w);if(t0>0)ver(e,t0);if(t1)fuera(e,t1);return e});
+const s1=sc(RO,0,4.2);marca(s1,"CASO REAL · MODA",INK);T(s1,"Este color",80,290,170,INK,{w:500,out:2.19});T(s1,"te sienta",66,440,230,W,{out:2.19});const f1=T(s1,"fatal.",56,630,290,W,{out:2.19,css:"z-index:3;"});tl.fromTo(f1,{scale:1.18},{scale:1,duration:.16,ease:"power4.in",immediateRender:false},1.12);tiembla(f1,1.28,14);
+const mq=viste(s1,540,940,400,[["mostaza",0,2.3],["coral",2.3,2.65],["teal",2.65,3],["azul",3,3.35],["lila",3.35,0]]);tl.fromTo(mq,{rotation:-3},{rotation:3,duration:.6,ease:"sine.inOut",yoyo:true,repeat:6,transformOrigin:"50% 100%"},0);
+T(s1,"Y te lo dice",80,290,150,INK,{w:500,at:2.21,como:"izq"});T(s1,"una IA.",60,424,300,W,{at:3.1,como:"golpe"});
+const eq=caja(s1,"left:0;top:960px;width:440px;height:917px;transform-origin:50% 100%");I(eq,"espejo-mano",0,0,440);const cr=caja(eq,`left:0;top:150px;width:440px;text-align:center;font-weight:700;font-size:290px;line-height:1;color:#e3123d`,"×");tl.fromTo(eq,{x:-620,rotation:-30},{x:0,rotation:-6,duration:.4,ease:"back.out(1.3)"},.35);tl.set(cr,{textContent:"IA",fontSize:190,color:INK,paddingTop:42},3.1);ver(cr,1.25);tl.fromTo(cr,{scale:2},{scale:1,duration:.15},1.25);
+// cámara, tono de piel, abanico de color y perchero
+const s2=sc("#fff3e2",4,10.2,2);tl.fromTo(s2,{x:1080},{x:0,duration:.24,ease:"power4.out"},3.92);tl.set(s2,{autoAlpha:1},3.92);marca(s2,"TAUSTE · ZARAGOZA",INK);
+T(s2,"Subes una foto",80,290,130,INK,{w:500,at:4.05,out:5.75});T(s2,"de tu cara.",66,410,210,INK,{at:4.84,out:5.75});const ca=I(s2,"camara",290,760,500);tl.fromTo(ca,{y:1100},{y:0,duration:.35,ease:"back.out(1.3)"},4.1);tl.to(ca,{scale:1.08,duration:.06},5.05).to(ca,{scale:1,duration:.2},5.11);const fl=caja(s2,"inset:0;background:#fff;z-index:5");ver(fl,5.08);tl.to(fl,{autoAlpha:0,duration:.35},5.14);tl.to(ca,{y:1300,duration:.25,ease:"power2.in"},5.68);
+T(s2,"Mira tu tono",80,290,140,INK,{w:500,at:5.77,out:7});T(s2,"de piel,",60,420,280,INK,{at:6.38,out:7});
+const PI=["#f7d7bf","#eab993","#d29a6c","#a86f43","#7a4a2b","#4b2c1b"].map((c,i)=>{const e=caja(s2,`left:${80+i*147}px;top:830px;width:147px;height:560px;background:${c}`);ver(e,5.85+i*.05);tl.fromTo(e,{scaleY:0},{scaleY:1,duration:.22,ease:"power3.out",transformOrigin:"50% 100%"},5.85+i*.05);tl.to(e,{scaleY:0,duration:.18,ease:"power3.in"},6.95);return e});
+const li=caja(s2,`left:60px;top:810px;width:14px;height:600px;background:${INK};border-radius:7px`);ver(li,6.1);fuera(li,6.95);tl.to(li,{x:900,duration:.42,ease:"sine.inOut"},6.1).to(li,{x:380,duration:.35,ease:"sine.inOut"},6.54);
+T(s2,"y te da",80,290,150,INK,{w:500,at:7.02,out:8.39});T(s2,"tu paleta.",62,420,230,INK,{at:7.48,como:"golpe",out:8.39});
+const AB=[...PA,"#e3123d","#1f7a3d"];AB.forEach((c,i)=>{const e=caja(s2,`left:420px;top:760px;width:240px;height:660px;background:#fff;border-radius:26px;box-shadow:0 0 0 4px ${INK};overflow:hidden;transform-origin:50% 96%`,`<div style="height:530px;background:${c}"></div>`);ver(e,7.05);tl.fromTo(e,{rotation:0,y:900},{y:0,duration:.25,ease:"power3.out"},7.05).to(e,{rotation:-57+i*19,duration:.4,ease:"back.out(1.5)"},7.4).to(e,{rotation:0,y:1200,duration:.28,ease:"power2.in"},8.36)});
+T(s2,"Luego, la ropa",80,290,140,INK,{w:500,at:8.41});T(s2,"que te va.",60,420,240,INK,{at:9.41,como:"golpe"});
+const ba=caja(s2,`left:-20px;top:800px;width:1120px;height:16px;background:${INK}`);ver(ba,8.4);tl.fromTo(ba,{scaleX:0},{scaleX:1,duration:.2},8.4);["coral","teal","azul"].forEach((n,i)=>{const e=I(s2,"blusa-"+n,20+i*330,806,390,{css:"transform-origin:55% 0"});ver(e,8.6);tl.fromTo(e,{x:1200},{x:0,duration:.4,ease:"power3.out"},8.6+i*.1).fromTo(e,{rotation:16},{rotation:0,duration:.8,ease:"elastic.out(1.2,.35)"},8.75+i*.1)});
+const vi=caja(s2,`left:430px;top:1210px;width:200px;height:200px;border-radius:50%;background:${INK};color:#fff;display:grid;place-items:center`,`<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>`);mete(vi,9.62,"crece");
+const s3=sc(MO,10,14.2,3);tl.fromTo(s3,{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)",duration:.24,ease:"power3.in"},9.86);tl.set(s3,{autoAlpha:1},9.86);
+T(s3,"Ojo:",60,290,300,RO,{at:10.05,como:"golpe",out:11.75});T(s3,"es tu cara.",70,570,190,W,{at:10.62,out:11.75});T(s3,"Pregunta antes",80,290,130,W,{w:500,at:11.77});T(s3,"dónde acaba",66,410,190,RO,{at:12.6});T(s3,"esa foto.",66,580,240,RO,{at:13.38,como:"golpe"});
+// la foto se copia sola
+[...Array(16)].forEach((_,i)=>{const e=caja(s3,`left:330px;top:840px;width:380px;height:470px;background:#fff;padding:24px;box-sizing:border-box;box-shadow:0 0 0 4px ${MO}`,`<div style="height:350px;background:${[RO,...PA][i%6]};position:relative;overflow:hidden"><i style="position:absolute;left:101px;top:62px;width:130px;height:160px;border-radius:50%;background:${MO}"></i><i style="position:absolute;left:36px;top:240px;width:260px;height:220px;border-radius:50%;background:${MO}"></i></div>`);if(!i){tl.fromTo(e,{y:1200,rotation:20},{y:0,rotation:-4,duration:.4,ease:"back.out(1.3)"},10.1)}else{const t=12.7+i*.075;ver(e,t);tl.fromTo(e,{x:0,y:0,scale:.9,rotation:0},{x:-420+az()*840,y:-20+az()*170,scale:.62,rotation:-40+az()*80,duration:.3,ease:"power3.out"},t)}});
+nota(s3,"Fuente: Plaza Nueva, 6 jun 2026. Un equipo de asesoras revisa el resultado",80,1440,W,10.8).style.cssText+=`;background:${MO};z-index:4;padding:10px 0;top:1432px`;
+const s4=sc(RO,14,0,4);tl.fromTo(s4,{y:1920},{y:0,duration:.24,ease:"power4.out"},13.92);tl.set(s4,{autoAlpha:1},13.92);marca(s4,"@casosagentes",INK);
+T(s4,"Lo hace una",80,290,150,INK,{w:500,at:14.05,out:16.32});T(s4,"tienda de pueblo.",66,430,220,W,{at:14.5,out:16.32});T(s4,"Tauste, Zaragoza",80,590,92,INK,{at:15.41,out:16.32});T(s4,"¿Cuál es",80,290,170,INK,{w:500,at:16.34});T(s4,"tu excusa?",60,440,250,W,{at:16.66,como:"golpe"});
+// escaparate que cambia de color
+const es=caja(s4,`left:110px;top:745px;width:860px;height:570px;background:${INK}`);caja(es,"left:34px;top:170px;width:792px;height:366px;background:#fff3e2;overflow:hidden");const vm=caja(es,"left:34px;top:170px;width:792px;height:366px;overflow:hidden");
+[[0,90],[1,312],[2,534]].forEach(([k,x])=>[...Array(8)].forEach((_,j)=>{const t0=j?14.05+j*.5:0,t1=j<7?14.55+j*.5:0;viste(vm,x,20,166,[[NB[(j*2+k*3)%5],t0,t1]])}));
+const to=caja(es,"left:-40px;top:0;width:940px;height:190px;display:flex;transform-origin:50% 0",[...Array(10)].map((_,i)=>`<i style="flex:1;border-radius:0 0 47px 47px;background:${i%2?W:"#e3123d"}"></i>`).join(""));tl.fromTo(to,{scaleY:0},{scaleY:1,duration:.4,ease:"back.out(2)"},14.2);
+boton(s4,"Dímela aquí abajo ↓",1348,INK,W,17.1);
+const s5=sc(RO,17.7,0,9);marca(s5,"CASO REAL · MODA",INK);T(s5,"Este color",80,290,170,INK,{w:500});T(s5,"te sienta",66,440,230,W);T(s5,"fatal.",56,630,290,W,{css:"z-index:3;"});I(s5,"maniqui-mostaza",540,940,400,{css:"transform-origin:50% 100%;rotate:-3deg"});tl.fromTo(s5,{x:1080},{x:0,duration:.25,ease:"power4.out"},17.7);
+fin("m-tu-color");
+</script></body></html>

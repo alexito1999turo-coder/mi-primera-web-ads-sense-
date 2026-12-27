@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>duelo-pizza</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
+<body>
+<div id="root" class="root" data-composition-id="m-duelo-pizza" data-start="0" data-width="1080" data-height="1920" data-duration="18.5" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="18.5"></div>
+</div>
+<script src="assets/mundo.js"></script>
+<script>
+const TO="#ff4a2b",W="#fff",MA="#ffd9a0";
+const esquina=(p,txt,y,bg,c,at)=>{const e=caja(p,`left:80px;top:${y}px;background:${bg};color:${c};font:500 30px 'Geist Mono';letter-spacing:.05em;padding:12px 22px;white-space:nowrap`,txt);if(at)mete(e,at,"izq");return e};
+// media pizza a cada lado del cuadrilátero
+const mitades=(p,x,y,w)=>["inset(0 50% 0 0)","inset(0 0 0 50%)"].map(c=>I(p,"pizza",x,y,w,{css:`clip-path:${c}`}));
+const ring=(p)=>{const f=caja(p,`inset:0;background:${TO};clip-path:polygon(0 47%,100% 39%,100% 100%,0 100%)`);marca(p,"CASO REAL · HOSTELERÍA",W);T(p,"ChatGPT",62,290,280,W);T(p,"contra un maestro",80,1190,100,INK,{w:500});T(p,"pizzero.",66,1282,230,INK);return mitades(p,300,610,520)};
+const s1=sc(INK,0,4.7);const[pi,pd]=ring(s1);tl.fromTo([pi,pd],{rotation:-20},{rotation:0,duration:2.5,ease:"power1.out"},0);
+tl.to(pi,{x:-150,y:30,rotation:-14,duration:.22,ease:"power4.out"},2.72).to(pd,{x:150,y:-30,rotation:14,duration:.22,ease:"power4.out"},2.72);
+const vs=caja(s1,`left:440px;top:770px;width:200px;height:200px;border-radius:50%;background:${MA};color:${INK};display:grid;place-items:center;font-weight:700;font-size:104px;letter-spacing:-.06em`,"VS");mete(vs,.79,"crece");tl.to(vs,{scale:1.2,duration:.12,yoyo:true,repeat:3},2.74);
+const ba=caja(s1,`left:-40px;top:660px;width:1160px;height:430px;background:${MA};rotate:-4.6deg`);ver(ba,3.9);tl.fromTo(ba,{scaleX:0},{scaleX:1,duration:.16,ease:"power4.out"},3.9);T(s1,"¿Quién ganó?",66,770,190,INK,{at:3.96,como:"golpe",css:"rotate:-4.6deg;"});
+const g1=I(s1,"guantes",640,930,360);ver(g1,4.02);tl.fromTo(g1,{x:700,rotation:60},{x:0,rotation:-14,duration:.2,ease:"power4.in"},4.02);tiembla(s1,4.22,16);
+// asalto 1: la IA va dejando caer ingredientes
+const lista=(p,L,y,c)=>L.forEach(([x,t],i)=>T(p,x,80,y+i*138,150,c,{at:t,como:i%2?"der":"izq",max:760}));
+const s2=sc(INK,4.5,9.3,2);tl.fromTo(s2,{x:-1080},{x:0,duration:.22,ease:"power4.out"},4.44);tl.set(s2,{autoAlpha:1},4.44);marca(s2,"ASALTO 1",W);T(s2,"La IA:",62,290,280,TO,{at:4.6,como:"golpe"});
+const p2=I(s2,"pizza",610,1000,620);tl.fromTo(p2,{x:700,rotation:0},{x:0,rotation:60,duration:.4,ease:"power3.out"},4.8).to(p2,{rotation:220,duration:4,ease:"none"},5.2);
+lista(s2,[["sobrasada",5.46],["miel",6.32],["piñones",6.89],["setas",7.71],["y pesto",8.2]],600,W);[5.6,6.4,7,7.8,8.35].forEach((t,k)=>{tl.to(p2,{scale:1.07,duration:.05},t).to(p2,{scale:1,duration:.12},t+.05);[...Array(9)].forEach((_,i)=>{const d=caja(s2,`left:${710+az()*300}px;top:${1110+az()*370}px;width:${26+az()*30}px;height:${20+az()*26}px;border-radius:50%;background:${["#e2502d","#f5b301","#f1dfb8","#b79a7c","#4f9b3a"][k]}`);ver(d,t-.12);tl.fromTo(d,{y:-700},{y:0,duration:.18+az()*.12,ease:"power2.in"},t-.12)})});
+const s3=sc(TO,9.1,12.2,3);tl.fromTo(s3,{x:1080},{x:0,duration:.22,ease:"power4.out"},9);tl.set(s3,{autoAlpha:1},9);marca(s3,"ASALTO 2",INK);T(s3,"Él:",56,320,280,W,{at:9.16,como:"golpe"});
+const go=I(s3,"gorro",500,330,440);tl.fromTo(go,{y:-900,rotation:30},{y:0,rotation:8,duration:.4,ease:"bounce.out"},9.2);const p3=I(s3,"pizza",470,1200,620);tl.fromTo(p3,{y:900,rotation:-90},{y:0,rotation:0,duration:.4,ease:"back.out(1.2)"},9.5).to(p3,{rotation:60,duration:2.4,ease:"none"},9.9);
+lista(s3,[["ragú",9.82],["parmesano",10.43],["y encurtidos",11.05]],730,INK);
+const s4=sc(MA,12,14.7,4);tl.fromTo(s4,{clipPath:"inset(0 50% 0 50%)"},{clipPath:"inset(0 0% 0 0%)",duration:.22,ease:"power3.inOut"},11.92);tl.set(s4,{autoAlpha:1},11.92);
+T(s4,"Las dos",66,290,230,INK,{at:12.05,out:13.25});T(s4,"gustaron.",66,500,220,INK,{at:12.48,out:13.25});T(s4,"Pero ganó",80,290,150,INK,{w:500,at:13.27});T(s4,"el pizzero.",62,424,230,TO,{at:13.8,como:"golpe"});
+const p4=I(s4,"pizza",270,930,540);tl.fromTo(p4,{scale:0,rotation:-200},{scale:1,rotation:0,duration:.4,ease:"back.out(1.4)"},12.1);const g4=I(s4,"gorro",300,650,480);ver(g4,13.5);tl.fromTo(g4,{y:-1100,rotation:-30},{y:0,rotation:-7,duration:.34,ease:"power3.in"},13.5);tiembla(p4,13.84,18);
+[...Array(46)].forEach((_,i)=>{const d=caja(s4,`left:${az()*1060}px;top:-60px;width:${16+az()*22}px;height:${26+az()*30}px;background:${[TO,INK,W][i%3]}`);ver(d,13.86);tl.fromTo(d,{y:0,rotation:0},{y:700+az()*1200,rotation:az()*700-350,duration:.8+az()*.5,ease:"power1.in"},13.86+az()*.1)});
+caja(s4,`left:0;top:1476px;width:1080px;height:124px;background:${MA}`);nota(s4,"Can Pizza, en El País. Contenido patrocinado por Sabadell, 13 jun 2024",80,1486,"#6b4a22",12.3);
+const s5=sc(TO,14.5,0,5);tl.fromTo(s5,{y:-1920},{y:0,duration:.24,ease:"power4.out"},14.42);tl.set(s5,{autoAlpha:1},14.42);marca(s5,"@casosagentes",INK);
+T(s5,"¿Qué sabes tú",80,290,130,INK,{w:500,at:14.52,out:16.73});T(s5,"que no sepa",66,410,190,W,{at:15.28,out:16.73});T(s5,"ninguna IA?",66,590,200,W,{at:15.78,out:16.73});T(s5,"Escríbelo.",60,300,250,W,{at:16.75,como:"golpe"});T(s5,"Una frase basta.",80,570,120,INK,{w:500,at:17.15});
+// el cortapizzas cruza y parte la pizza en porciones
+const en=I(s5,"pizza",250,770,580);fuera(en,16.6);const po=[...Array(6)].map((_,k)=>{const A=k*60*Math.PI/180,B=(k+1)*60*Math.PI/180,f=a=>`${50+72*Math.cos(a)}% ${50+72*Math.sin(a)}%`;return I(s5,"pizza",250,770,580,{css:`clip-path:polygon(50% 50%,${f(A)},${f((A+B)/2)},${f(B)})`})});tl.fromTo([en,...po],{y:1000},{y:0,duration:.34,ease:"back.out(1.2)"},14.5);
+const co=I(s5,"cortapizzas",0,0,520);gsap.set(co,{x:1200,y:620});[[-300,1000,15.3],[1150,780,15.75],[-500,560,16.2]].forEach(([x,y,t],i)=>tl.to(co,{x,y,rotation:i%2?200:-160,duration:.4,ease:"power2.inOut"},t));po.forEach((e,k)=>{const a=(k*60+30)*Math.PI/180;tl.to(e,{x:34*Math.cos(a),y:34*Math.sin(a),duration:.2,ease:"back.out(3)"},16.6)});
+boton(s5,"Te leo en comentarios ↓",1390,INK,W,17.45);
+const s6=sc(INK,18.2,0,9);ring(s6).forEach(e=>gsap.set(e,{rotation:-20}));tl.fromTo(s6,{x:-1080},{x:0,duration:.25,ease:"power4.out"},18.2);
+fin("m-duelo-pizza");
+</script></body></html>

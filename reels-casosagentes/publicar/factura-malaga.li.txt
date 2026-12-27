@@ -1,0 +1,15 @@
+Una pyme de Málaga puso un tope de 100 dólares al mes en la API de OpenAI. Le cargaron 3.284,66.
+
+Lo contó Anukys Europe en El Español en marzo. Al llegar a 100, los modelos baratos se pararon. Los caros siguieron respondiendo: 460 peticiones en cinco días.
+
+La respuesta de soporte, que según la empresa dio un agente de IA: «los presupuestos son umbrales flexibles».
+
+Es su versión y no he visto la de OpenAI. La lección sirve igual: un presupuesto que avisa no es un presupuesto que corta.
+
+Tres cosas que miraría hoy si pagas IA por uso. Si el tope para el servicio o solo manda un correo. Qué modelos quedan fuera de ese tope. Y qué límite tiene puesta la tarjeta asociada, que ese sí lo decides tú.
+
+¿Tu tope frena o solo avisa?
+
+Más casos como este en CasosAgentes. Voz e imágenes del vídeo hechas con IA.
+
+#pymes #autonomos #inteligenciaartificial

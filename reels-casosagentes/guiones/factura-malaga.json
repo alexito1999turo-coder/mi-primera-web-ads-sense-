@@ -1,0 +1,331 @@
+{
+ "id": "factura-malaga",
+ "fps": 30,
+ "bpm": 120,
+ "tempo": 1.12,
+ "sector": "PYME TECNOLÓGICA",
+ "frases": {
+  "gancho": "Puso un tope de |cien dólares. |Le cobraron |tres mil doscientos ochenta y cuatro.",
+  "dato": "Una pyme de Málaga. |Al llegar a cien, los modelos |baratos se pararon. Los |caros, no.",
+  "ojo": "Reclamó. |¿Y quién le contestó? |Una IA.",
+  "reto": "Tu tope de gasto, |¿frena, |o solo avisa? |Compruébalo hoy."
+ },
+ "mundo": {
+  "bg": "#c8ff2e",
+  "tinta": "#101014",
+  "acento": "#101014",
+  "grande": "3.284 $",
+  "a": "le cobraron.",
+  "b": "Su tope era de",
+  "c": "100 $",
+  "img": [
+   "registradora",
+   290,
+   1290,
+   500
+  ]
+ },
+ "segmentos": [
+  {
+   "voz": "audio/factura-malaga.mp3",
+   "de": 0.0,
+   "a": 4.85,
+   "en": 0.0
+  },
+  {
+   "voz": "audio/factura-malaga.mp3",
+   "de": 5.42,
+   "a": 11.415,
+   "en": 4.5
+  },
+  {
+   "voz": "audio/factura-malaga.mp3",
+   "de": 11.78,
+   "a": 15.087,
+   "en": 10.0
+  },
+  {
+   "voz": "audio/factura-malaga.mp3",
+   "de": 15.461,
+   "a": 19.698,
+   "en": 13.0
+  }
+ ],
+ "escenas": {
+  "gancho": 0.0,
+  "dato": 4.5,
+  "ojo": 10.0,
+  "reto": 13.0
+ },
+ "duracion": 18.0,
+ "musica": {
+  "raices": [
+   36.7,
+   36.7,
+   43.65,
+   41.2
+  ],
+  "bombo": "1101",
+  "palma": "0010",
+  "bajo": "1011",
+  "hat": "1111",
+  "arpegio": [
+   8,
+   12,
+   8,
+   10
+  ],
+  "timbre": "ocho",
+  "brillo": 0.13
+ },
+ "efectos": [
+  [
+   "metal",
+   0,
+   0.5
+  ],
+  [
+   "timbre",
+   0.96,
+   0.22,
+   0.35
+  ],
+  [
+   "tecla",
+   2.6,
+   0.35
+  ],
+  [
+   "tecla",
+   2.675,
+   0.35
+  ],
+  [
+   "tecla",
+   2.75,
+   0.35
+  ],
+  [
+   "tecla",
+   2.825,
+   0.35
+  ],
+  [
+   "tecla",
+   2.9,
+   0.35
+  ],
+  [
+   "tecla",
+   2.975,
+   0.35
+  ],
+  [
+   "tecla",
+   3.05,
+   0.35
+  ],
+  [
+   "tecla",
+   3.125,
+   0.35
+  ],
+  [
+   "tecla",
+   3.2,
+   0.35
+  ],
+  [
+   "tecla",
+   3.275,
+   0.35
+  ],
+  [
+   "tecla",
+   3.35,
+   0.35
+  ],
+  [
+   "tecla",
+   3.425,
+   0.35
+  ],
+  [
+   "tecla",
+   3.5,
+   0.35
+  ],
+  [
+   "tecla",
+   3.575,
+   0.35
+  ],
+  [
+   "tecla",
+   3.65,
+   0.35
+  ],
+  [
+   "tecla",
+   3.725,
+   0.35
+  ],
+  [
+   "tecla",
+   3.8,
+   0.35
+  ],
+  [
+   "tecla",
+   3.875,
+   0.35
+  ],
+  [
+   "tecla",
+   3.95,
+   0.35
+  ],
+  [
+   "tecla",
+   4.025,
+   0.35
+  ],
+  [
+   "metal",
+   4.16,
+   0.8
+  ],
+  [
+   "timbre",
+   4.18,
+   0.35,
+   0.5
+  ],
+  [
+   "barrido",
+   4.1,
+   0.3
+  ],
+  [
+   "tic",
+   7.55,
+   0.4
+  ],
+  [
+   "tic",
+   7.68,
+   0.4
+  ],
+  [
+   "tic",
+   7.81,
+   0.4
+  ],
+  [
+   "tic",
+   7.94,
+   0.4
+  ],
+  [
+   "barrido",
+   8.45,
+   0.3
+  ],
+  [
+   "golpe",
+   9.0,
+   0.5
+  ],
+  [
+   "cuenta",
+   9.05,
+   0.14,
+   0.8
+  ],
+  [
+   "golpe",
+   9.72,
+   0.6
+  ],
+  [
+   "golpe",
+   10.05,
+   0.6
+  ],
+  [
+   "rasgar",
+   10.29,
+   0.5
+  ],
+  [
+   "burbuja",
+   12.3,
+   0.35
+  ],
+  [
+   "golpe",
+   12.14,
+   0.5
+  ],
+  [
+   "barrido",
+   12.8,
+   0.3
+  ],
+  [
+   "metal",
+   14.2,
+   0.5
+  ],
+  [
+   "tic",
+   15.2,
+   0.3
+  ],
+  [
+   "tic",
+   15.29,
+   0.3
+  ],
+  [
+   "tic",
+   15.38,
+   0.3
+  ],
+  [
+   "tic",
+   15.47,
+   0.3
+  ],
+  [
+   "tic",
+   15.56,
+   0.3
+  ],
+  [
+   "tic",
+   15.65,
+   0.3
+  ],
+  [
+   "golpe",
+   16.04,
+   0.5
+  ],
+  [
+   "metal",
+   16.55,
+   0.7
+  ],
+  [
+   "burbuja",
+   17,
+   0.3
+  ],
+  [
+   "barrido",
+   17.5,
+   0.3
+  ]
+ ]
+}

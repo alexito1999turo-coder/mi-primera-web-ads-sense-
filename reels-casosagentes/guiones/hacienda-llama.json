@@ -1,0 +1,395 @@
+{
+ "id": "hacienda-llama",
+ "fps": 30,
+ "bpm": 120,
+ "tempo": 1.12,
+ "sector": "AUTÓNOMOS",
+ "frases": {
+  "gancho": "Hizo un chatbot para entender |sus impuestos. |Y la llamaron |de parte de Hacienda.",
+  "dato": "Autónoma, de Madrid. |En dos semanas, |diez mil consultas. |Cuando sonó el teléfono, |pensó que era una estafa.",
+  "ojo": "No lo era. |¿El problema? |Parecía oficial.",
+  "reto": "Tu chatbot, |¿dice quién es? |Pregúntaselo ahora."
+ },
+ "mundo": {
+  "bg": "#c4d8ff",
+  "tinta": "#101014",
+  "acento": "#1c3fd6",
+  "grande": "Hacienda",
+  "a": "la llamó por",
+  "b": "su chatbot",
+  "c": "de IA.",
+  "img": [
+   "detective",
+   250,
+   1290,
+   580
+  ]
+ },
+ "segmentos": [
+  {
+   "voz": "audio/hacienda-llama.mp3",
+   "de": 0.0,
+   "a": 4.542,
+   "en": 0.0
+  },
+  {
+   "voz": "audio/hacienda-llama.mp3",
+   "de": 4.937,
+   "a": 12.337,
+   "en": 4.0
+  },
+  {
+   "voz": "audio/hacienda-llama.mp3",
+   "de": 12.74,
+   "a": 15.841,
+   "en": 11.0
+  },
+  {
+   "voz": "audio/hacienda-llama.mp3",
+   "de": 16.258,
+   "a": 19.304,
+   "en": 14.0
+  }
+ ],
+ "escenas": {
+  "gancho": 0.0,
+  "dato": 4.0,
+  "ojo": 11.0,
+  "reto": 14.0
+ },
+ "duracion": 17.5,
+ "musica": {
+  "raices": [
+   43.65,
+   43.65,
+   51.9,
+   38.9
+  ],
+  "bombo": "1000",
+  "palma": "0101",
+  "bajo": "1111",
+  "hat": "0101",
+  "arpegio": [
+   4,
+   4.76,
+   6
+  ],
+  "timbre": "contrabajo",
+  "brillo": 0.15
+ },
+ "efectos": [
+  [
+   "tecla",
+   0.05,
+   0.3
+  ],
+  [
+   "tecla",
+   0.17,
+   0.3
+  ],
+  [
+   "tecla",
+   0.29,
+   0.3
+  ],
+  [
+   "tecla",
+   0.41,
+   0.3
+  ],
+  [
+   "tecla",
+   0.53,
+   0.3
+  ],
+  [
+   "tecla",
+   0.65,
+   0.3
+  ],
+  [
+   "tecla",
+   0.77,
+   0.3
+  ],
+  [
+   "tecla",
+   0.89,
+   0.3
+  ],
+  [
+   "tecla",
+   1.01,
+   0.3
+  ],
+  [
+   "tecla",
+   1.13,
+   0.3
+  ],
+  [
+   "tecla",
+   1.25,
+   0.3
+  ],
+  [
+   "tecla",
+   1.37,
+   0.3
+  ],
+  [
+   "tecla",
+   1.49,
+   0.3
+  ],
+  [
+   "tecla",
+   1.61,
+   0.3
+  ],
+  [
+   "golpe",
+   2.57,
+   0.6
+  ],
+  [
+   "barrido",
+   3.05,
+   0.35
+  ],
+  [
+   "golpe",
+   3.7,
+   0.7
+  ],
+  [
+   "barrido",
+   3.8,
+   0.25
+  ],
+  [
+   "burbuja",
+   4.9,
+   0.16
+  ],
+  [
+   "burbuja",
+   4.99,
+   0.16
+  ],
+  [
+   "burbuja",
+   5.08,
+   0.16
+  ],
+  [
+   "burbuja",
+   5.17,
+   0.16
+  ],
+  [
+   "burbuja",
+   5.26,
+   0.16
+  ],
+  [
+   "burbuja",
+   5.35,
+   0.16
+  ],
+  [
+   "burbuja",
+   5.44,
+   0.16
+  ],
+  [
+   "burbuja",
+   5.53,
+   0.16
+  ],
+  [
+   "burbuja",
+   5.62,
+   0.16
+  ],
+  [
+   "burbuja",
+   5.71,
+   0.16
+  ],
+  [
+   "burbuja",
+   5.8,
+   0.16
+  ],
+  [
+   "burbuja",
+   5.89,
+   0.16
+  ],
+  [
+   "burbuja",
+   5.98,
+   0.16
+  ],
+  [
+   "burbuja",
+   6.07,
+   0.16
+  ],
+  [
+   "burbuja",
+   6.16,
+   0.16
+  ],
+  [
+   "burbuja",
+   6.25,
+   0.16
+  ],
+  [
+   "burbuja",
+   6.34,
+   0.16
+  ],
+  [
+   "burbuja",
+   6.43,
+   0.16
+  ],
+  [
+   "burbuja",
+   6.52,
+   0.16
+  ],
+  [
+   "burbuja",
+   6.61,
+   0.16
+  ],
+  [
+   "burbuja",
+   6.7,
+   0.16
+  ],
+  [
+   "burbuja",
+   6.79,
+   0.16
+  ],
+  [
+   "burbuja",
+   6.88,
+   0.16
+  ],
+  [
+   "burbuja",
+   6.97,
+   0.16
+  ],
+  [
+   "burbuja",
+   7.06,
+   0.16
+  ],
+  [
+   "burbuja",
+   7.15,
+   0.16
+  ],
+  [
+   "burbuja",
+   7.24,
+   0.16
+  ],
+  [
+   "burbuja",
+   7.33,
+   0.16
+  ],
+  [
+   "golpe",
+   7.35,
+   0.35
+  ],
+  [
+   "barrido",
+   7.95,
+   0.35
+  ],
+  [
+   "timbre",
+   8.75,
+   0.3,
+   0.4
+  ],
+  [
+   "timbre",
+   9.2,
+   0.28,
+   0.3
+  ],
+  [
+   "timbre",
+   9.65,
+   0.26,
+   0.3
+  ],
+  [
+   "sello",
+   10.16,
+   0.9
+  ],
+  [
+   "barrido",
+   10.75,
+   0.3
+  ],
+  [
+   "golpe",
+   11.05,
+   0.5
+  ],
+  [
+   "rasgar",
+   12.2,
+   0.4
+  ],
+  [
+   "golpe",
+   13.29,
+   0.6
+  ],
+  [
+   "barrido",
+   13.75,
+   0.3
+  ],
+  [
+   "barrido",
+   15.8,
+   0.4
+  ],
+  [
+   "golpe",
+   16.48,
+   0.6
+  ],
+  [
+   "burbuja",
+   16.42,
+   0.35
+  ],
+  [
+   "burbuja",
+   16.75,
+   0.3
+  ],
+  [
+   "barrido",
+   17.0,
+   0.3
+  ]
+ ]
+}

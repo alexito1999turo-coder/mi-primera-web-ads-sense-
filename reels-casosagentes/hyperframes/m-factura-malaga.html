@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>factura-malaga</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
+<body>
+<div id="root" class="root" data-composition-id="m-factura-malaga" data-start="0" data-width="1080" data-height="1920" data-duration="18.0" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="18.0"></div>
+</div>
+<script src="assets/mundo.js"></script>
+<script>
+const L="#c8ff2e",W="#fff",mil=v=>{v=Math.round(v);return v>999?Math.floor(v/1000)+"."+String(v%1000).padStart(3,"0"):""+v};
+// caja registradora que no deja de escupir tique
+const caja1=(p,vivo)=>{const cl=caja(p,"left:318px;top:1246px;width:444px;height:674px;overflow:hidden"),r=caja(cl,`left:0;top:0;width:444px;background:#fff;color:${INK};padding:0 30px;font:500 30px/58px 'Geist Mono';white-space:nowrap`,[...Array(60)].map((_,i)=>`<div style="display:flex;justify-content:space-between;border-bottom:2px dashed #c9c7c0"><span>petición ${String(460-i).padStart(3,"0")}</span><b>$$$</b></div>`).join(""));gsap.set(r,{y:-3420});const c=I(p,"registradora",285,790,510);return[c,r]};
+const s1=sc(L,0,4.7);marca(s1,"CASO REAL · PYME TECNOLÓGICA",INK);const[c1,r1]=caja1(s1);
+const a=[T(s1,"Puso un tope de",80,290,116,INK,{w:500}),T(s1,"100 $",60,396,330,INK)];a.forEach(e=>fuera(e,2.05));
+T(s1,"Le cobraron",80,290,140,INK,{w:500,at:2.07,como:"izq"});const n=T(s1,"3.284 $",60,424,300,INK);ver(n,2.62);const o={v:100};tl.to(o,{v:3284,duration:1.55,ease:"power1.in",onUpdate:()=>{n.textContent=mil(o.v)+" $"}},2.64);
+tl.to(r1,{y:-3130,duration:.3,ease:"power2.out"},.96).to(r1,{y:0,duration:1.75,ease:"power2.in"},2.5);tiembla(c1,.96,10);for(let t=2.6;t<4.2;t+=.24)tiembla(c1,t,6+(t-2.6)*12);tl.fromTo(n,{scale:1.16},{scale:1,duration:.16,ease:"power4.in",immediateRender:false},4.16);
+const s2=sc(INK,4.5,10.2,2);tl.fromTo(s2,{y:-1920},{y:0,duration:.24,ease:"power4.in"},4.3);tl.set(s2,{autoAlpha:1},4.3);marca(s2,"MÁLAGA · MARZO DE 2026",L);
+T(s2,"Una pyme",80,290,150,W,{w:500,at:4.55,out:5.93});T(s2,"de Málaga.",70,430,230,L,{at:5.12,out:5.93});
+T(s2,"Al llegar a",80,290,150,W,{w:500,at:5.95,out:7.14});T(s2,"100 $…",60,424,290,L,{at:6.45,como:"golpe",out:7.14});
+T(s2,"Los baratos",80,290,150,W,{w:500,at:7.16,out:8.86});T(s2,"se pararon.",70,430,210,W,{at:7.95,como:"golpe",out:8.86});
+T(s2,"Los caros,",80,290,150,W,{w:500,at:8.88});T(s2,"no.",50,410,360,L,{at:9.7,como:"golpe"});
+// interruptores: cinco se apagan, uno sigue tragando
+const fila=(i,x,caro)=>{const f=caja(s2,`left:80px;top:${800+i*98}px;width:880px;height:82px;border-radius:41px;background:${caro?L:"#2a2a31"};color:${caro?INK:W};font-weight:600;font-size:44px;letter-spacing:-.035em;display:flex;align-items:center;padding:0 40px;box-sizing:border-box`,x+`<i style="position:absolute;right:12px;top:11px;width:112px;height:60px;border-radius:30px;background:${caro?INK:L}"></i>`),b=caja(f,`right:18px;top:17px;width:48px;height:48px;border-radius:50%;background:${caro?L:INK}`);return[f,f.querySelector("i"),b]};
+const F=[0,1,2,3].map(i=>fila(i,"Modelo barato"));F.forEach(([f],i)=>mete(f,4.75+i*.1,"der"));F.forEach(([f,i,b],k)=>{const t=7.55+k*.13;tl.to(b,{x:-52,backgroundColor:"#77757e",duration:.08},t).to(i,{backgroundColor:"#3d3c45",duration:.08},t).to(f,{color:"#77757e",duration:.08},t);tl.to(f,{y:1300,rotation:k%2?7:-7,duration:.42,ease:"power2.in"},8.5+k*.06);fuera(f,8.93+k*.06)});
+const [fc,fi,fb]=fila(4,"Modelo caro",1);tl.to([fi,fb],{y:79,x:-30,duration:.3},8.9);mete(fc,5.15,"der");tl.to(fc,{y:-352,height:240,borderRadius:60,fontSize:92,duration:.34,ease:"back.out(1.5)"},8.9);
+const pt=T(s2,"0",80,1130,250,L,{max:470});ver(pt,9.05);cuenta(pt,0,460,9.05,.85);nota(s2,"peticiones<br>entre el 13 y<br>el 17 de marzo",590,1172,W,9.2);
+nota(s2,"Según la empresa, en El Español (19 mar 2026)",80,1426,"#8f8d98",5.4);
+const s3=sc("#efece4",10,13.2,3);tl.fromTo(s3,{clipPath:"polygon(0 0,100% 0,100% 0,0 0)"},{clipPath:"polygon(0 0,100% 0,100% 100%,0 100%)",duration:.24,ease:"power3.in"},9.86);tl.set(s3,{autoAlpha:1},9.86);
+T(s3,"Reclamó.",66,290,260,INK,{at:10.05,como:"golpe",out:12.1});T(s3,"¿Y quién le contestó?",80,560,104,INK,{w:500,at:10.84,out:12.1});T(s3,"Una IA.",62,290,330,INK,{at:12.12,como:"golpe"});
+const hu=I(s3,"hucha",120,960,820);tl.fromTo(hu,{y:-1300,rotation:-24},{y:0,rotation:0,duration:.34,ease:"power3.in"},9.95);tiembla(hu,10.29,22);
+const res=caja(s3,`left:80px;top:660px;width:880px;background:${INK};color:${L};border-radius:36px;padding:34px 40px 44px;box-sizing:border-box;font-weight:600;font-size:66px;line-height:1.02;letter-spacing:-.04em`,`<div style="font:500 27px 'Geist Mono';letter-spacing:.04em;color:#fff;margin-bottom:18px">RESPUESTA DE SOPORTE</div>«Los presupuestos son umbrales flexibles»`);mete(res,12.3,"crece");
+nota(s3,"Es la versión de la empresa, a 19 mar 2026",80,1452,"#6d6a63",10.7);
+const s4=sc(L,13,0,4);tl.fromTo(s4,{x:-1080},{x:0,duration:.24,ease:"power4.out"},12.92);tl.set(s4,{autoAlpha:1},12.92);marca(s4,"@casosagentes",INK);
+T(s4,"Tu tope de gasto,",80,300,112,INK,{w:500,at:13.05,out:16});T(s4,"¿frena,",66,410,270,INK,{at:14.16,como:"golpe",out:16});T(s4,"o solo avisa?",74,670,150,INK,{at:14.77,out:16});
+T(s4,"Compruébalo",70,300,160,INK,{at:16.02,como:"golpe"});T(s4,"hoy.",60,440,300,INK,{at:16.59,como:"golpe"});
+const fr=I(s4,"freno",190,930,640,{css:"transform-origin:82% 88%"});mete(fr,13.1,"der");tl.to(fr,{rotation:16,duration:.12,ease:"power3.in"},14.2).to(fr,{rotation:-6,duration:.5,ease:"elastic.out(1.2,.35)"},14.5);for(let k=0;k<5;k++)tl.to(fr,{rotation:k%2?-6:-1,duration:.09},15.2+k*.09);tl.to(fr,{rotation:18,duration:.14,ease:"power4.in"},16.55);
+boton(s4,"¿Qué tope tienes puesto? ↓",1330,INK,L,17);
+const s5=sc(L,17.7,0,9);marca(s5,"CASO REAL · PYME TECNOLÓGICA",INK);caja1(s5);T(s5,"Puso un tope de",80,290,116,INK,{w:500});T(s5,"100 $",60,396,330,INK);tl.fromTo(s5,{y:1920},{y:0,duration:.25,ease:"power4.out"},17.7);
+fin("m-factura-malaga");
+</script></body></html>

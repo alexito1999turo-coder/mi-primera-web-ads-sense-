@@ -1,0 +1,375 @@
+{
+ "id": "tu-color",
+ "fps": 30,
+ "bpm": 120,
+ "tempo": 1.12,
+ "sector": "MODA",
+ "frases": {
+  "gancho": "Este color |te sienta fatal. |Y te lo dice |una IA.",
+  "dato": "Subes una foto de tu cara. |Mira tu tono de piel, |y te da tu paleta. |Luego, |la ropa que te va.",
+  "ojo": "Ojo: |es tu cara. |Pregunta antes |dónde acaba esa foto.",
+  "reto": "Lo hace una |tienda de pueblo, |en Zaragoza. |¿Cuál es tu excusa?"
+ },
+ "mundo": {
+  "bg": "#ff8fc7",
+  "tinta": "#101014",
+  "acento": "#ffffff",
+  "grande": "Fatal.",
+  "a": "Así te sienta",
+  "b": "este color,",
+  "c": "según la IA.",
+  "img": [
+   "maniqui-mostaza",
+   330,
+   1270,
+   420
+  ]
+ },
+ "segmentos": [
+  {
+   "voz": "audio/tu-color.mp3",
+   "de": 0.0,
+   "a": 4.135,
+   "en": 0.0
+  },
+  {
+   "voz": "audio/tu-color.mp3",
+   "de": 4.58,
+   "a": 11.036,
+   "en": 4.0
+  },
+  {
+   "voz": "audio/tu-color.mp3",
+   "de": 11.46,
+   "a": 15.642,
+   "en": 10.0
+  },
+  {
+   "voz": "audio/tu-color.mp3",
+   "de": 16.1,
+   "a": 19.721,
+   "en": 14.0
+  }
+ ],
+ "escenas": {
+  "gancho": 0.0,
+  "dato": 4.0,
+  "ojo": 10.0,
+  "reto": 14.0
+ },
+ "duracion": 18.0,
+ "musica": {
+  "raices": [
+   46.25,
+   55,
+   41.2,
+   49
+  ],
+  "bombo": "1111",
+  "palma": "0101",
+  "bajo": "0111",
+  "hat": "1111",
+  "arpegio": [
+   6,
+   7.5,
+   9
+  ],
+  "timbre": "organo",
+  "brillo": 0.09
+ },
+ "efectos": [
+  [
+   "golpe",
+   0,
+   0.3
+  ],
+  [
+   "barrido",
+   0.2,
+   0.25
+  ],
+  [
+   "golpe",
+   1.25,
+   0.8
+  ],
+  [
+   "tic",
+   2.3,
+   0.4
+  ],
+  [
+   "tic",
+   2.65,
+   0.4
+  ],
+  [
+   "tic",
+   3.0,
+   0.4
+  ],
+  [
+   "tic",
+   3.35,
+   0.4
+  ],
+  [
+   "golpe",
+   3.12,
+   0.55
+  ],
+  [
+   "barrido",
+   3.7,
+   0.3
+  ],
+  [
+   "foto",
+   5.05,
+   1
+  ],
+  [
+   "barrido",
+   5.55,
+   0.25
+  ],
+  [
+   "tecla",
+   5.85,
+   0.35
+  ],
+  [
+   "tecla",
+   5.9,
+   0.35
+  ],
+  [
+   "tecla",
+   5.95,
+   0.35
+  ],
+  [
+   "tecla",
+   6.0,
+   0.35
+  ],
+  [
+   "tecla",
+   6.05,
+   0.35
+  ],
+  [
+   "tecla",
+   6.1,
+   0.35
+  ],
+  [
+   "lapiz",
+   6.1,
+   0.14,
+   0.8
+  ],
+  [
+   "tecla",
+   7.42,
+   0.4
+  ],
+  [
+   "tecla",
+   7.465,
+   0.4
+  ],
+  [
+   "tecla",
+   7.51,
+   0.4
+  ],
+  [
+   "tecla",
+   7.555,
+   0.4
+  ],
+  [
+   "tecla",
+   7.6,
+   0.4
+  ],
+  [
+   "tecla",
+   7.645,
+   0.4
+  ],
+  [
+   "tecla",
+   7.69,
+   0.4
+  ],
+  [
+   "tecla",
+   7.735,
+   0.4
+  ],
+  [
+   "golpe",
+   7.5,
+   0.4
+  ],
+  [
+   "barrido",
+   8.2,
+   0.3
+  ],
+  [
+   "metal",
+   8.65,
+   0.25
+  ],
+  [
+   "burbuja",
+   9.62,
+   0.45
+  ],
+  [
+   "barrido",
+   9.65,
+   0.3
+  ],
+  [
+   "golpe",
+   10.07,
+   0.6
+  ],
+  [
+   "foto",
+   12.7,
+   0.35
+  ],
+  [
+   "foto",
+   12.775,
+   0.35
+  ],
+  [
+   "foto",
+   12.85,
+   0.35
+  ],
+  [
+   "foto",
+   12.925,
+   0.35
+  ],
+  [
+   "foto",
+   13.0,
+   0.35
+  ],
+  [
+   "foto",
+   13.075,
+   0.35
+  ],
+  [
+   "foto",
+   13.15,
+   0.35
+  ],
+  [
+   "foto",
+   13.225,
+   0.35
+  ],
+  [
+   "foto",
+   13.3,
+   0.35
+  ],
+  [
+   "foto",
+   13.375,
+   0.35
+  ],
+  [
+   "foto",
+   13.45,
+   0.35
+  ],
+  [
+   "foto",
+   13.525,
+   0.35
+  ],
+  [
+   "foto",
+   13.6,
+   0.35
+  ],
+  [
+   "foto",
+   13.675,
+   0.35
+  ],
+  [
+   "foto",
+   13.75,
+   0.35
+  ],
+  [
+   "golpe",
+   13.4,
+   0.5
+  ],
+  [
+   "barrido",
+   13.75,
+   0.3
+  ],
+  [
+   "campana",
+   14.25,
+   0.35,
+   0.9,
+   1046
+  ],
+  [
+   "tic",
+   14.55,
+   0.25
+  ],
+  [
+   "tic",
+   15.05,
+   0.25
+  ],
+  [
+   "tic",
+   15.55,
+   0.25
+  ],
+  [
+   "tic",
+   16.05,
+   0.25
+  ],
+  [
+   "tic",
+   16.55,
+   0.25
+  ],
+  [
+   "golpe",
+   16.7,
+   0.7
+  ],
+  [
+   "burbuja",
+   17.1,
+   0.3
+  ],
+  [
+   "barrido",
+   17.5,
+   0.3
+  ]
+ ]
+}

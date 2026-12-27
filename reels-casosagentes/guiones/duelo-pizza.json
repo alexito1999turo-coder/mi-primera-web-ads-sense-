@@ -1,0 +1,243 @@
+{
+ "id": "duelo-pizza",
+ "fps": 30,
+ "bpm": 120,
+ "tempo": 1.12,
+ "sector": "HOSTELERÍA",
+ "frases": {
+  "gancho": "ChatGPT |contra un |maestro pizzero. |Una pizza cada uno. |¿Quién ganó?",
+  "dato": "La IA: |sobrasada, |miel, |piñones, |setas |y pesto. |Él: |ragú, |parmesano |y encurtidos.",
+  "ojo": "Las dos gustaron. |Pero ganó |el pizzero.",
+  "reto": "¿Qué sabes tú, |que no sepa ninguna IA? |Escríbelo."
+ },
+ "mundo": {
+  "bg": "#ff4a2b",
+  "tinta": "#ffffff",
+  "acento": "#101014",
+  "grande": "¿Quién gana?",
+  "a": "ChatGPT contra",
+  "b": "un maestro",
+  "c": "pizzero",
+  "img": [
+   "guantes",
+   330,
+   1270,
+   420
+  ]
+ },
+ "segmentos": [
+  {
+   "voz": "audio/duelo-pizza.mp3",
+   "de": 0.0,
+   "a": 4.966,
+   "en": 0.0
+  },
+  {
+   "voz": "audio/duelo-pizza.mp3",
+   "de": 5.46,
+   "a": 13.762,
+   "en": 4.5
+  },
+  {
+   "voz": "audio/duelo-pizza.mp3",
+   "de": 14.1,
+   "a": 16.732,
+   "en": 12.0
+  },
+  {
+   "voz": "audio/duelo-pizza.mp3",
+   "de": 17.123,
+   "a": 20.224,
+   "en": 14.5
+  }
+ ],
+ "escenas": {
+  "gancho": 0.0,
+  "dato": 4.5,
+  "ojo": 12.0,
+  "reto": 14.5
+ },
+ "duracion": 18.5,
+ "musica": {
+  "raices": [
+   55,
+   49,
+   43.65,
+   41.2
+  ],
+  "bombo": "1010",
+  "palma": "0111",
+  "bajo": "1001",
+  "hat": "1010",
+  "arpegio": [
+   4,
+   5,
+   6,
+   5
+  ],
+  "timbre": "pluck",
+  "brillo": 0.12
+ },
+ "efectos": [
+  [
+   "campana",
+   0,
+   0.47,
+   1.2,
+   784
+  ],
+  [
+   "golpe",
+   0.79,
+   0.31
+  ],
+  [
+   "rasgar",
+   2.7,
+   0.39
+  ],
+  [
+   "barrido",
+   3.65,
+   0.23
+  ],
+  [
+   "golpe",
+   4.22,
+   0.62
+  ],
+  [
+   "campana",
+   4.55,
+   0.31,
+   0.8,
+   784
+  ],
+  [
+   "burbuja",
+   5.6,
+   0.27,
+   300
+  ],
+  [
+   "burbuja",
+   6.4,
+   0.27,
+   360
+  ],
+  [
+   "burbuja",
+   7,
+   0.27,
+   430
+  ],
+  [
+   "burbuja",
+   7.8,
+   0.27,
+   500
+  ],
+  [
+   "burbuja",
+   8.35,
+   0.27,
+   600
+  ],
+  [
+   "campana",
+   9.02,
+   0.31,
+   0.8,
+   784
+  ],
+  [
+   "golpe",
+   9.5,
+   0.35
+  ],
+  [
+   "tic",
+   9.86,
+   0.31
+  ],
+  [
+   "tic",
+   10.47,
+   0.31
+  ],
+  [
+   "tic",
+   11.1,
+   0.31
+  ],
+  [
+   "barrido",
+   11.7,
+   0.23
+  ],
+  [
+   "burbuja",
+   12.1,
+   0.27
+  ],
+  [
+   "golpe",
+   13.84,
+   0.62
+  ],
+  [
+   "campana",
+   13.9,
+   0.39,
+   1.2,
+   784
+  ],
+  [
+   "campana",
+   14.1,
+   0.31,
+   1,
+   784
+  ],
+  [
+   "barrido",
+   14.2,
+   0.23
+  ],
+  [
+   "metal",
+   15.4,
+   0.23
+  ],
+  [
+   "metal",
+   15.85,
+   0.23
+  ],
+  [
+   "metal",
+   16.3,
+   0.23
+  ],
+  [
+   "rasgar",
+   16.6,
+   0.39
+  ],
+  [
+   "golpe",
+   16.77,
+   0.47
+  ],
+  [
+   "burbuja",
+   17.45,
+   0.23
+  ],
+  [
+   "barrido",
+   18,
+   0.23
+  ]
+ ]
+}

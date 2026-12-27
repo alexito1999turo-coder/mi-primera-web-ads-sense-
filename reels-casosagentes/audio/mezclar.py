@@ -60,7 +60,8 @@ def ocho(f): t = T(.16); return np.sign(np.sin(2 * np.pi * f * t)) * np.exp(-t *
 def cristal(f): t = T(1.1); return (np.sin(4 * np.pi * f * t) + .4 * np.sin(2 * np.pi * 5.4 * f * t)) * np.exp(-t * 4.5) * .7
 def cuerda(f): t = T(.3); return (2 * ((f * t) % 1) - 1) * np.exp(-t * 13) * .5
 def contrabajo(f): t = T(.45); return (np.sin(2 * np.pi * f * t) + .5 * np.sin(4 * np.pi * f * t) + .25 * np.sin(6 * np.pi * f * t)) * np.exp(-t * 6)
-son = dict(pluck=pluck, marimba=marimba, ocho=ocho, cristal=cristal, cuerda=cuerda, contrabajo=contrabajo)[M["timbre"]]
+def organo(f): t = T(.24); return sum(a * np.sin(2 * np.pi * f * k * t) for k, a in ((1, 1), (2, .7), (3, .45), (4, .3), (6, .15))) * np.minimum(1, t * 300) * np.minimum(1, (.24 - t) * 30) * .4
+son = dict(organo=organo, pluck=pluck, marimba=marimba, ocho=ocho, cristal=cristal, cuerda=cuerda, contrabajo=contrabajo)[M["timbre"]]
 for i in range(int(g["duracion"] / b)):
     t = i * b; f = M["raices"][(i // 4) % len(M["raices"])]; q = i % 4
     corte = e["ojo"] <= t < min(e["reto"], e["ojo"] + 2.5)          # la base se calla en la advertencia
