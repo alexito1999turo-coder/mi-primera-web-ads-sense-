@@ -6,7 +6,7 @@
 {"id":"b2","type":"string","label":"2b","default":"las mesas libres"},
 {"id":"c1","type":"string","label":"3a","default":"y apunta"},
 {"id":"c2","type":"string","label":"3b","default":"la reserva."}]'>
-<head><meta charset="utf-8"><title>Llamada</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script>
+<head><meta charset="utf-8"><title>Reserva</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script>
 <style>
 .onda{position:absolute;left:540px;top:1130px;width:900px;height:900px;margin:-450px 0 0 -450px;border:7px solid #6d28d9;border-radius:50%}
 #plano{position:absolute;left:80px;top:700px;display:grid;grid-template-columns:repeat(4,190px);gap:24px}
@@ -17,7 +17,7 @@
 .ej{position:absolute;left:80px;font:500 26px "Geist Mono",monospace;opacity:.6}
 </style></head>
 <body>
-<div id="root" class="root" data-composition-id="llamada" data-start="0" data-width="1080" data-height="1920" data-duration="4.5" data-fps="30" data-motion-blur="on">
+<div id="root" class="root" data-composition-id="como-reserva" data-start="0" data-width="1080" data-height="1920" data-duration="4.5" data-fps="30" data-motion-blur="on">
   <div id="p1" class="clip papel" data-start="0" data-duration="1.25"><div class="rejilla"></div>
     <div class="onda" id="o1"></div><div class="onda" id="o2"></div><div class="onda" id="o3"></div>
     <div id="d1" class="disco" style="width:760px;height:760px;left:160px;top:750px"></div>
@@ -31,7 +31,7 @@
     <img id="mesa" src="assets/mesa.png" alt="" style="width:940px;left:70px;top:1235px">
   </div>
   <div id="p3" class="clip papel" data-start="3.25" data-duration="1.25"><div class="rejilla"></div>
-    <div id="d3" class="disco" style="width:800px;height:800px;left:60px;top:830px"></div>
+    <div id="d3" class="disco" style="width:800px;height:800px;left:100px;top:830px"></div>
     <div id="c1" class="l1" style="top:330px;font-size:130px"></div><div id="c2" class="l2" style="top:465px;font-size:196px"></div>
     <div id="lib" style="position:absolute;inset:0"><img src="assets/libreta.png" alt="" style="width:1120px;left:-10px;top:850px">
       <div class="nota" id="n1" style="left:175px;top:1090px"></div><div class="nota" id="n2" style="left:190px;top:1180px"></div></div>
@@ -66,5 +66,5 @@ tl.fromTo("#d3",{scale:.75},{scale:1,duration:.4,ease:"back.out(1.4)"},3.25);
 tl.fromTo("#lib",{x:520,rotation:8},{x:0,rotation:0,duration:.32,ease:"power4.out"},3.25);
 tl.fromTo("#n1",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% -5% -20% 0)",duration:.24,ease:"none"},3.74);
 tl.fromTo("#n2",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% -5% -20% 0)",duration:.2,ease:"none"},4.0);
-window.__timelines=window.__timelines||{};window.__timelines["llamada"]=tl;
+window.__timelines=window.__timelines||{};window.__timelines["como-reserva"]=tl;
 </script></body></html>

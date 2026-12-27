@@ -1,21 +1,30 @@
 # Reels de CasosAgentes
 
-Un reel = un JSON en `guiones/`. Textos, cifras, tiempos y voz salen de ahí.
+Un reel = un JSON en `guiones/`. Todos comparten plantilla: mismas escenas, tipografía, colores y transiciones.
 
-| Parte | Motor |
+## Reglas fijas
+
+1. **Gancho al abrir.** El primer fotograma ya se lee entero y habla del espectador o de un choque de cifras. Nada de presentaciones.
+2. **Reto al cerrar.** Algo que hacer hoy o que responder, nunca un «síguenos». Después, vuelta al primer fotograma: el reel se repite sin corte.
+3. **Mismo estilo siempre.** Seis escenas, en este orden: `gancho`, `dato`, `contraste`, `como`, `ojo`, `reto`.
+4. **La cifra se comprueba en la fuente** y la escena `ojo` dice qué no demuestra y quién lo cuenta.
+
+| Escena | Motor |
 | --- | --- |
-| `gancho` y `llamada` (recortes, carteles, desenfoque de movimiento) | HyperFrames (`hyperframes/*.html`) |
-| `total`, `cerrado`, `ojo`, `pregunta`, portada y montaje final | Remotion (`remotion/src/Reel.tsx`) |
-| Voz recolocada a compás, base y efectos sintetizados | `audio/mezclar.py` (numpy + ffmpeg) |
+| `gancho`, `como` | HyperFrames (`hyperframes/*.html`) |
+| `dato`, `contraste`, `ojo`, `reto`, portada y montaje | Remotion (`remotion/src/Reel.tsx`) |
+| Voz a compás, base y efectos sintetizados | `audio/mezclar.py` (numpy + ffmpeg) |
 
 ```bash
 npm i -g hyperframes && (cd remotion && npm i) && pip install numpy
-HF=hyperframes ./montar.sh guiones/la-victoria.json   # → salida/la-victoria.mp4 y portada
+HF=hyperframes ./montar.sh guiones/adrihosan.json   # → salida/adrihosan.mp4 y portada
 ```
 
-Para otro caso: copia el JSON, cambia textos y datos, pon la voz nueva en `audio/` y ajusta `segmentos`
-(`de`/`a` = segundos en la voz original, `en` = segundo del reel). Los cortes van a 120 BPM: usa múltiplos de 0,5 s.
-Las animaciones internas de cada escena están cronometradas a esta voz; con otra locución hay que retocarlas.
-Los recortes (teléfono, mesa, cartel, libreta) son de hostelería: otro sector necesita los suyos.
+Para otro caso: copia un JSON, cambia textos y datos, y pon la voz nueva en `audio/`. En `segmentos`, `de`/`a` son
+segundos de la voz original (corta siempre en un silencio) y `en`, el segundo del reel. Los tiempos `t` de cada escena
+son relativos a su inicio y siguen a la voz. Los cortes van a 120 BPM: múltiplos de 0,5 s.
+
+La escena `como` es la única propia de cada tipo de caso: `como-reserva` (hostelería) y `como-ficha` (tienda online).
+Un sector nuevo necesita sus recortes y, si hace falta, su `como-*.html`.
 
 Remotion es gratis para particulares y empresas de hasta 3 personas. HyperFrames es Apache 2.0.

@@ -1,0 +1,26 @@
+{
+  "id": "adrihosan", "fps": 30, "duracion": 24, "bpm": 120, "tempo": 1.12, "sector": "TIENDA ONLINE",
+  "segmentos": [
+    { "voz": "audio/adrihosan.mp3", "de": 0.0, "a": 4.25, "en": 0.0 },
+    { "voz": "audio/adrihosan.mp3", "de": 4.5, "a": 6.1, "en": 3.98 },
+    { "voz": "audio/adrihosan.mp3", "de": 6.5, "a": 10.25, "en": 5.35 },
+    { "voz": "audio/adrihosan.mp3", "de": 10.68, "a": 13.7, "en": 10.0 },
+    { "voz": "audio/adrihosan.mp3", "de": 13.95, "a": 16.4, "en": 12.65 },
+    { "voz": "audio/adrihosan.mp3", "de": 16.74, "a": 19.9, "en": 15.0 },
+    { "voz": "audio/adrihosan.mp3", "de": 20.2, "a": 21.75, "en": 17.72 },
+    { "voz": "audio/adrihosan.mp3", "de": 22.34, "a": 24.75, "en": 19.0 },
+    { "voz": "audio/adrihosan.mp3", "de": 25.12, "a": 25.8, "en": 21.2 },
+    { "voz": "audio/adrihosan.mp3", "de": 26.15, "a": 27.5, "en": 21.95 }
+  ],
+  "escenas": { "gancho": 0, "dato": 4.0, "contraste": 8.5, "como": 10.0, "ojo": 15.0, "reto": 19.0 },
+  "gancho": { "a1": "Trabajo de", "a2": "1 día.", "c1": "Hecho en", "c2": "10 min.", "chip": "", "b1": "Y no sabe", "b2": "programar.", "objeto": "reloj", "objeto2": "ordenador", "t2": 1.3, "t3": 2.42 },
+  "dato": { "marca": "ADRIHOSAN · VALENCIA", "a": "Una tienda de azulejos", "tipo": "hora", "final": "1 día", "c": "para subir un producto", "total": 48, "columnas": 8, "leyenda": "1 punto = 10 min de una jornada de 8 h", "t": [0.12, 0.5, 3.85, 2.4] },
+  "contraste": { "grande": "10 min", "destacado": 1, "b": "ahora, el mismo", "c": "producto.", "t": [0.3, 0.3, 0.5] },
+  "como": { "escena": "como-ficha", "textos": { "a1": "Le da a la IA", "a2": "texto y fotos.", "b1": "Ella monta", "b2": "la ficha", "c1": "y la sube", "c2": "a la tienda." } },
+  "ojo": { "a": "enseñarle le costó", "b": "meses.", "matiz": "Y él vende cursos de esto", "fuente": "Fuente: Ricardo Hoyos, dueño de Adrihosan (codigoadria.com)", "t": [0.78, 2.2, 2.85] },
+  "reto": { "a": "¿Qué tarea", "b": "te roba un", "c": "día entero?", "g1": "Escríbela.", "g2": "Te busco un caso real.", "cta": "Coméntala aquí abajo ↓", "objeto": "reloj", "t": [0.02, 0.6, 1.45, 2.18, 2.98] },
+  "portada": { "grande": "10 min", "a": "para un trabajo", "b": "que costaba", "c": "1 día.", "objeto": "reloj" },
+  "efectos": [["reloj", 0.0, 0.3, 1.2], ["golpe", 0.0, 0.5], ["barrido", 0.98, 0.35], ["golpe", 1.3, 0.7], ["golpe", 2.5, 0.6], ["reloj", 4.5, 0.2, 3.3], ["golpe", 7.85, 0.6],
+    ["golpe", 11.5, 0.4], ["foto", 12.2, 0.4], ["golpe", 12.5, 0.5], ["cuenta", 12.6, 0.12, 0.9], ["golpe", 13.75, 0.5], ["tic", 14.42, 0.3], ["golpe", 17.2, 0.5],
+    ["golpe", 21.18, 0.7], ["timbre", 20.45, 0.22], ["barrido", 23.68, 0.3]]
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es" data-composition-variables='[
+{"id":"a1","type":"string","label":"1a","default":"Le da a la IA"},
+{"id":"a2","type":"string","label":"1b","default":"texto y fotos."},
+{"id":"b1","type":"string","label":"2a","default":"Ella monta"},
+{"id":"b2","type":"string","label":"2b","default":"la ficha"},
+{"id":"c1","type":"string","label":"3a","default":"y la sube"},
+{"id":"c2","type":"string","label":"3b","default":"a la tienda."}]'>
+<head><meta charset="utf-8"><title>Ficha</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script><script src="assets/comun.js"></script>
+<style>
+.l1{top:330px;font-size:130px}.l2{top:462px}
+.hoja{position:absolute;left:560px;top:760px;width:430px;background:#fff;border:4px solid #101014;border-radius:18px;padding:34px 34px 40px;transform:rotate(5deg)}
+.hoja i,.tarj i,.crt i{display:block;height:16px;border-radius:8px;background:#c9c7d1;margin-top:20px}
+.hoja b{font-size:46px;letter-spacing:-.03em}
+.crt{position:absolute;overflow:hidden;border-radius:24px;color:#f3f1ec;padding:34px 38px;font:600 44px "Instrument Sans";letter-spacing:-.03em}
+.crt i{background:#6f6a86;transform-origin:0 50%}
+.tarj{position:absolute;left:150px;top:740px;width:760px;background:#fff;border:4px solid #101014;border-radius:34px;overflow:hidden;height:800px}
+.tarj .bar{height:74px;border-bottom:4px solid #101014;display:flex;gap:14px;align-items:center;padding-left:28px}.tarj .bar u{width:22px;height:22px;border-radius:50%;background:#101014}
+.sello{position:absolute;left:470px;top:1450px;background:#6d28d9;color:#fff;border-radius:60px;padding:26px 46px;font-weight:700;font-size:60px;letter-spacing:-.035em}
+.ej{position:absolute;left:80px;top:1590px;font:500 26px "Geist Mono",monospace;opacity:.65}
+</style></head>
+<body>
+<div id="root" class="root" data-composition-id="como-ficha" data-start="0" data-width="1080" data-height="1920" data-duration="5" data-fps="30" data-motion-blur="on">
+  <div id="p1" class="clip papel" data-start="0" data-duration="2.5"><div class="rejilla"></div>
+    <div id="d1" class="disco" style="width:800px;height:800px;left:140px;top:830px"></div>
+    <div id="a1" class="l1"></div><div id="a2" class="l2"></div>
+    <img id="azu" src="assets/azulejos.png" alt="" style="width:900px;left:60px;top:950px">
+    <div id="hoja" class="hoja"><b>Baldosa<br>hidráulica</b><i style="width:100%"></i><i style="width:82%"></i><i style="width:92%"></i></div>
+    <img id="cam" src="assets/camara.png" alt="" style="width:620px;left:70px;top:1190px">
+    <div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
+  </div>
+  <div id="p2" class="clip noche" data-start="2.5" data-duration="1.25"><div class="rejilla"></div>
+    <div id="d2" class="disco" style="width:1120px;height:1120px;left:-20px;top:1010px"></div>
+    <div id="b1" class="l1"></div><div id="b2" class="l2"></div>
+    <div id="pc" style="position:absolute;left:55px;top:800px;width:970px;height:792px"><img src="assets/ordenador.png" alt="" style="width:970px;left:0;top:0">
+      <div class="crt" style="left:226px;top:66px;width:510px;height:338px"><span id="q0">Baldosa hidráulica</span><i id="q1" style="width:100%"></i><i id="q2" style="width:86%"></i><i id="q3" style="width:94%"></i><i id="q4" style="width:60%"></i><i id="q5" style="width:44%;height:44px;border-radius:22px;background:#a78bfa"></i></div></div>
+  </div>
+  <div id="p3" class="clip papel" data-start="3.75" data-duration="1.25"><div class="rejilla"></div>
+    <div id="d3" class="disco" style="width:800px;height:800px;left:100px;top:830px"></div>
+    <div id="c1" class="l1"></div><div id="c2" class="l2"></div>
+    <div id="tarj" class="tarj"><div class="bar"><u></u><u></u><u></u></div><img src="assets/azulejos.png" alt="" style="width:600px;left:80px;top:100px"><div style="position:absolute;left:50px;right:50px;top:555px;font-weight:700;font-size:62px;letter-spacing:-.045em">Baldosa hidráulica<i style="width:92%"></i><i style="width:70%"></i></div></div>
+    <div id="sello" class="sello">Publicada ✓</div><div class="ej">Ejemplo de ficha</div>
+  </div>
+</div>
+<script>
+const v=window.__hyperframes.getVariables(),$=i=>document.getElementById(i);
+for(const k of ["a1","a2","b1","b2","c1","c2"])$(k).textContent=v[k];
+const ajusta=()=>{for(const k of ["a2","b2","c2"])CA.ajusta($(k),250)};ajusta();document.fonts.ready.then(ajusta);
+const tl=gsap.timeline({paused:true});
+// 1. producto, texto y foto
+tl.fromTo("#a1",{x:-110},{x:0,duration:.24,ease:"power4.out"},0);
+tl.fromTo("#d1",{scale:.75},{scale:1,duration:.4,ease:"back.out(1.5)"},0);
+tl.fromTo("#azu",{y:330,rotation:9},{y:0,rotation:0,duration:.32,ease:"back.out(1.5)"},0);
+tl.fromTo("#azu",{scale:1},{scale:1.06,duration:1.08,ease:"none"},.33);
+tl.fromTo("#a2",{y:170,opacity:0},{y:0,opacity:1,duration:.26,ease:"back.out(1.8)"},1.42);
+tl.to("#azu",{y:-40,x:-40,scale:.92,duration:.3,ease:"power3.out"},1.42);
+tl.fromTo("#hoja",{x:700,rotation:26},{x:0,rotation:5,duration:.3,ease:"power4.out"},1.44);
+tl.fromTo("#cam",{y:900,rotation:-14},{y:0,rotation:-4,duration:.3,ease:"back.out(1.4)"},1.88);
+tl.to("#flash",{opacity:.95,duration:.04},2.2).to("#flash",{opacity:0,duration:.24},2.24);
+// 2. la ficha se escribe sola
+tl.fromTo("#b1",{x:-160},{x:0,duration:.24,ease:"power4.out"},2.5);
+tl.fromTo("#b2",{y:170,opacity:0},{y:0,opacity:1,duration:.24,ease:"back.out(1.8)"},3.2);
+tl.fromTo("#d2",{y:300},{y:0,duration:.34,ease:"power4.out"},2.5);
+tl.fromTo("#pc",{y:380},{y:0,duration:.32,ease:"back.out(1.3)"},2.5);
+tl.fromTo("#q0",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% -5% -20% 0)",duration:.26,ease:"none"},2.68);
+["#q1","#q2","#q3","#q4"].forEach((q,i)=>tl.fromTo(q,{scaleX:0},{scaleX:1,duration:.15,ease:"none"},2.9+i*.13));
+tl.fromTo("#q5",{scale:0},{scale:1,duration:.18,ease:"back.out(3)"},3.44);
+// 3. publicada
+tl.fromTo("#c1",{x:-130},{x:0,duration:.22,ease:"power4.out"},3.75);
+tl.fromTo("#c2",{y:170,opacity:0},{y:0,opacity:1,duration:.26,ease:"back.out(1.8)"},4.2);
+tl.fromTo("#d3",{scale:.75},{scale:1,duration:.4,ease:"back.out(1.4)"},3.75);
+tl.fromTo("#tarj",{y:420,rotation:6},{y:0,rotation:-2,duration:.34,ease:"back.out(1.3)"},3.75);
+tl.fromTo("#sello",{scale:2.2,opacity:0,rotation:-14},{scale:1,opacity:1,rotation:-6,duration:.2,ease:"power4.in"},4.24);
+window.__timelines=window.__timelines||{};window.__timelines["como-ficha"]=tl;
+</script></body></html>

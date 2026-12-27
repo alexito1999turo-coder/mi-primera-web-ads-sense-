@@ -3,11 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"; G=$(realpath "$1"); ID=$(jq -r .id "$G"); PUB=remotion/public; mkdir -p salida
 HF=${HF:-npx hyperframes}
-python3 audio/mezclar.py "$G" $PUB/mezcla.wav
-for e in gancho llamada; do
-  V=$(jq -c --arg e $e 'if $e=="gancho" then .textos.gancho+{sector:.textos.sector} else .textos[$e] end' "$G")
-  (cd hyperframes && $HF render . -c $e.html -o ../$PUB/hf-$e.mp4 --crf 10 --quiet --strict-variables --variables "$V")
-done
+python3 audio/mezclar.py "$G" $PUB/$ID-mezcla.wav
+hf() { (cd hyperframes && $HF render . -c "$1.html" -o "../$PUB/$ID-$2.mp4" --crf 10 --quiet --strict-variables --variables "$3"); }
+hf gancho gancho "$(jq -c '.gancho+{sector}' "$G")" & P1=$!
+hf "$(jq -r .como.escena "$G")" como "$(jq -c .como.textos "$G")" & P2=$!
+wait $P1; wait $P2
 cd remotion
 npx remotion render src/index.ts Reel ../salida/$ID.mp4 --props="$G" --crf=16 --color-space=bt709 --log=error ${REMOTION_ARGS:-}
 npx remotion still src/index.ts Portada ../salida/$ID-portada.png --props="$G" --log=error ${REMOTION_ARGS:-}
