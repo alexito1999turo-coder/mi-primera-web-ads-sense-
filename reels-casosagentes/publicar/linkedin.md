@@ -26,7 +26,7 @@ Voz e imágenes del vídeo hechas con IA.
 
 ## 2. Texto: quién firma la cifra (sin vídeo)
 
-He reunido 68 casos de IA en negocios españoles. 48 no publican ni una cifra de resultado.
+He reunido en CasosAgentes 68 casos de IA en negocios españoles. 48 no publican ni una cifra de resultado.
 
 Quedan 20. En 17, la cifra la firma quien vendió la herramienta.
 
@@ -55,6 +55,8 @@ Por eso no empezaría contratando nada. Empezaría con una libreta junto al tel�
 Si son tres, déjalo como está. Si son treinta, ya tienes con qué decidir.
 
 ¿Cuántas crees que te saldrían a ti?
+
+La ficha completa está en CasosAgentes.
 
 Voz e imágenes del vídeo hechas con IA.
 
