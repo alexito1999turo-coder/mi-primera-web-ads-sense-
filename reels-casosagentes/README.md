@@ -20,6 +20,21 @@ npm i -g hyperframes && (cd remotion && npm i) && pip install numpy
 HF=hyperframes ./montar.sh guiones/adrihosan.json   # → salida/adrihosan.mp4 y portada
 ```
 
+## Reel corto (el formato diario)
+
+Cuatro escenas: `gancho`, `dato`, `ojo`, `reto`. Escribe `frases` en el guion, con «|» donde algo deba saltar en pantalla,
+genera la voz en `audio/<id>.mp3` y los tiempos por palabra en `audio/<id>.words.json`, y lanza:
+
+```bash
+python3 audio/preparar.py guiones/<id>.json   # calcula cortes, escenas, tiempos y efectos
+./montar.sh guiones/<id>.json
+```
+
+`publicar/calendario.json` es la cola: qué sale cada día, a qué hora en cada red y si está aprobado. Junto a cada vídeo,
+`<id>.txt` es el texto de Instagram, `<id>.li.txt` el de LinkedIn y `<id>-portada.jpg` la portada.
+
+## Reel largo
+
 Para otro caso: copia un JSON, cambia textos y datos, y pon la voz nueva en `audio/`. En `segmentos`, `de`/`a` son
 segundos de la voz original (corta siempre en un silencio) y `en`, el segundo del reel. Los tiempos `t` de cada escena
 son relativos a su inicio y siguen a la voz. Los cortes van a 120 BPM: múltiplos de 0,5 s.

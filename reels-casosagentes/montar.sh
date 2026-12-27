@@ -6,8 +6,8 @@ HF=${HF:-npx hyperframes}
 python3 audio/mezclar.py "$G" $PUB/$ID-mezcla.wav
 hf() { (cd hyperframes && $HF render . -c "$1.html" -o "../$PUB/$ID-$2.mp4" --crf 10 --quiet --strict-variables --variables "$3"); }
 hf gancho gancho "$(jq -c '.gancho+{sector}' "$G")" & P1=$!
-hf "$(jq -r .como.escena "$G")" como "$(jq -c .como.textos "$G")" & P2=$!
-wait $P1; wait $P2
+if [ "$(jq -r .como "$G")" != null ]; then hf "$(jq -r .como.escena "$G")" como "$(jq -c .como.textos "$G")"; fi
+wait $P1
 cd remotion
 npx remotion render src/index.ts Reel ../salida/$ID.mp4 --props="$G" --crf=16 --color-space=bt709 --log=error ${REMOTION_ARGS:-}
 npx remotion still src/index.ts Portada ../salida/$ID-portada.png --props="$G" --log=error ${REMOTION_ARGS:-}

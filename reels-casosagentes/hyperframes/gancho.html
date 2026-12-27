@@ -20,9 +20,9 @@
 #chip{position:absolute;left:80px;top:770px;background:#101014;color:#f3f1ec;border-radius:34px 34px 34px 8px;padding:26px 38px;font-weight:600;font-size:56px;letter-spacing:-.035em;white-space:nowrap;transform-origin:0 100%}
 </style></head>
 <body>
-<div id="root" class="root" data-composition-id="gancho" data-start="0" data-width="1080" data-height="1920" data-duration="4" data-fps="30" data-motion-blur="on">
-  <div id="fondo" class="clip papel" data-start="0" data-duration="4"><div class="rejilla"></div></div>
-  <div id="escena" class="clip" data-start="0" data-duration="4">
+<div id="root" class="root" data-composition-id="gancho" data-start="0" data-width="1080" data-height="1920" data-duration="5" data-fps="30" data-motion-blur="on">
+  <div id="fondo" class="clip papel" data-start="0" data-duration="5"><div class="rejilla"></div></div>
+  <div id="escena" class="clip" data-start="0" data-duration="5">
     <div id="noche" class="noche" style="position:absolute;inset:0;transform:translateY(1920px)"><div class="rejilla"></div></div>
     <div id="disco" class="disco" style="width:860px;height:860px;left:110px;top:850px"></div>
     <div id="a1" class="l1"></div><div id="a2" class="l2"></div>
@@ -36,10 +36,10 @@
 <script>
 const v=window.__hyperframes.getVariables(),$=i=>document.getElementById(i),{t2,t3}=v,cambia=!!v.c2;
 for(const k of ["a1","a2","b1","b2","c1","c2","chip"])$(k).textContent=v[k];
-$("sector").textContent="CASO REAL · "+v.sector;
+$("sector").textContent=v.sector.startsWith("=")?v.sector.slice(1):"CASO REAL · "+v.sector;
 const tl=gsap.timeline({paused:true});
 function monta(){
-  for(const k of ["a2","b2","c2"])CA.ajusta($(k),300);
+  for(const k of ["a2","b2","c2"])CA.ajusta($(k),300);for(const k of ["a1","b1","c1"])CA.ajusta($(k),130);
   CA.pon($("o1"),v.objeto);CA.pon($("o2"),v.objeto2);
   const fuera=["#b1","#b2","#c1","#c2","#o2","#chip"];tl.set(fuera,{opacity:0},0);
   // el primer fotograma ya se lee entero: nada entra desde fuera
@@ -74,5 +74,5 @@ function monta(){
 }
 monta();
 window.__timelines=window.__timelines||{};window.__timelines["gancho"]=tl;
-document.fonts.ready.then(()=>{for(const k of ["a2","b2","c2"])CA.ajusta($(k),300)});
+document.fonts.ready.then(()=>{for(const k of ["a2","b2","c2"])CA.ajusta($(k),300);for(const k of ["a1","b1","c1"])CA.ajusta($(k),130)});
 </script></body></html>

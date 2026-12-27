@@ -1,0 +1,154 @@
+{
+  "id": "quien-firma",
+  "fps": 30,
+  "bpm": 120,
+  "tempo": 1.12,
+  "sector": "=LOS DATOS",
+  "frases": {
+    "gancho": "Sesenta y ocho negocios con IA. |Cuarenta y ocho, sin una sola cifra.",
+    "dato": "De los veinte que quedan, |diecisiete cifras |las firma |quien vende la herramienta.",
+    "ojo": "Ojo: |no digo que |mientan. |Digo que midas tú antes de pagar.",
+    "reto": "¿Cuánto |te cuesta |hoy esa tarea? |Apúntalo |dos semanas."
+  },
+  "gancho": {
+    "a1": "68 negocios",
+    "a2": "con IA.",
+    "c1": "",
+    "c2": "",
+    "chip": "",
+    "b1": "48, sin una",
+    "b2": "sola cifra.",
+    "objeto": "ordenador",
+    "objeto2": "libreta",
+    "t2": 2.51,
+    "t3": 2.51
+  },
+  "dato": {
+    "marca": "68 FICHAS · DIC 2026",
+    "a": "De los 20 que dan cifra",
+    "tipo": "cuenta",
+    "sufijo": "",
+    "final": "17",
+    "c": "las firma quien la vende",
+    "total": 20,
+    "tope": 17,
+    "columnas": 5,
+    "leyenda": "",
+    "t": [
+      0.12,
+      1.35,
+      2.49,
+      2.99
+    ]
+  },
+  "ojo": {
+    "a": "no digo que",
+    "b": "mientan.",
+    "matiz": "Mide tú antes de pagar",
+    "fuente": "Fuente: recuento propio de las 68 fichas de casosagentes.es",
+    "t": [
+      0.71,
+      1.28,
+      2.21
+    ]
+  },
+  "reto": {
+    "a": "¿Cuánto",
+    "b": "te cuesta",
+    "c": "esa tarea?",
+    "g1": "Apúntalo",
+    "g2": "dos semanas.",
+    "cta": "Guarda este vídeo",
+    "objeto": "libreta",
+    "t": [
+      0.02,
+      0.24,
+      0.71,
+      1.81,
+      2.46
+    ]
+  },
+  "portada": {
+    "grande": "48 de 68",
+    "a": "casos de IA",
+    "b": "sin una sola",
+    "c": "cifra.",
+    "objeto": "libreta"
+  },
+  "segmentos": [
+    {
+      "voz": "audio/quien-firma.mp3",
+      "de": 0.0,
+      "a": 5.438,
+      "en": 0.0
+    },
+    {
+      "voz": "audio/quien-firma.mp3",
+      "de": 5.94,
+      "a": 10.638,
+      "en": 5.0
+    },
+    {
+      "voz": "audio/quien-firma.mp3",
+      "de": 11.14,
+      "a": 16.023,
+      "en": 9.5
+    },
+    {
+      "voz": "audio/quien-firma.mp3",
+      "de": 16.541,
+      "a": 20.108,
+      "en": 14.0
+    }
+  ],
+  "escenas": {
+    "gancho": 0.0,
+    "dato": 5.0,
+    "ojo": 9.5,
+    "reto": 14.0
+  },
+  "duracion": 18.0,
+  "efectos": [
+    [
+      "golpe",
+      0,
+      0.45
+    ],
+    [
+      "golpe",
+      3.11,
+      0.65
+    ],
+    [
+      "cuenta",
+      6.35,
+      0.11,
+      1.14
+    ],
+    [
+      "golpe",
+      7.49,
+      0.45
+    ],
+    [
+      "golpe",
+      10.78,
+      0.45
+    ],
+    [
+      "tic",
+      11.71,
+      0.3
+    ],
+    [
+      "golpe",
+      15.81,
+      0.7
+    ],
+    [
+      "barrido",
+      17.66,
+      0.3
+    ]
+  ]
+}

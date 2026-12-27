@@ -2,7 +2,13 @@ import type { CSSProperties, ReactNode } from "react";
 import { AbsoluteFill, Audio, Easing, Freeze, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type guionEjemplo from "../../guiones/la-victoria.json";
 
-export type Guion = typeof guionEjemplo;
+type Ejemplo = typeof guionEjemplo;
+/** `contraste` y `como` solo existen en los casos largos; los cortos van de `dato` a `ojo`. */
+export type Guion = Omit<Ejemplo, "escenas" | "dato" | "contraste" | "como"> & {
+  escenas: { gancho: number; dato: number; ojo: number; reto: number; contraste?: number; como?: number };
+  dato: Ejemplo["dato"] & { tope?: number; sufijo?: string; objeto?: string };
+  contraste?: Ejemplo["contraste"]; como?: Ejemplo["como"];
+};
 
 const PAPEL = "#f3f1ec", TINTA = "#101014", VIOLETA = "#6d28d9", LILA = "#a78bfa";
 const SANS = "Instrument Sans", MONO = "Geist Mono";
@@ -46,16 +52,18 @@ const Disco = ({ x, y, dur = 0.3, children }: { x: number; y: number; dur?: numb
 };
 
 /** Ancho real del texto, para que las palabras gigantes llenen siempre la misma caja. */
-const ajusta = (texto: string, max: number, ancho = 880) => {
+const ajusta = (texto: string, max: number, ancho = 880, peso = 700) => {
   if (typeof document === "undefined") return max;
   const c = document.createElement("canvas").getContext("2d")!;
-  c.font = `700 100px "${SANS}"`; c.letterSpacing = "-6px";
+  c.font = `${peso} 100px "${SANS}"`; c.letterSpacing = peso > 600 ? "-6px" : "-4.5px";
   return Math.min(max, Math.floor((100 * ancho) / c.measureText(texto).width));
 };
 
+/** Lado de cada celda: llena el ancho sin pasarse de alto. */
+const tam = ({ dato: { total, columnas } }: Guion) => Math.min(882 / columnas, 740 / Math.ceil(total / columnas), total >= 40 ? 100 : 200);
 /** Un punto por unidad. Se encienden exactamente `tope`, con p de 0 a 1; el resto, apagados. */
 const Puntos = ({ g, visibles, tope = 0, p = 0, on, off }: { g: Guion; visibles: number; tope?: number; p?: number; on: string; off: string }) => {
-  const { total, columnas: cols } = g.dato, paso = Math.min(882 / cols, 100), R = paso * 0.35;
+  const { total, columnas: cols } = g.dato, paso = tam(g), R = paso * 0.35;
   return <svg width={cols * paso} height={Math.ceil(total / cols) * paso} style={{ position: "absolute", left: 80, top: 848, overflow: "visible" }}>
     {Array.from({ length: total }, (_, i) => {
       const s = Math.min(1, Math.max(0, visibles - i) / (total / 30)), e = i < tope ? Math.min(1, Math.max(0, p * (tope + 6) - i) / 6) : 0;
@@ -65,7 +73,7 @@ const Puntos = ({ g, visibles, tope = 0, p = 0, on, off }: { g: Guion; visibles:
   </svg>;
 };
 const Leyenda = ({ g }: { g: Guion }) => {
-  const { total, columnas } = g.dato, alto = Math.ceil(total / columnas) * Math.min(882 / columnas, 100);
+  const { total, columnas } = g.dato, alto = Math.ceil(total / columnas) * tam(g);
   return <div style={{ position: "absolute", left: 90, top: 862 + alto, font: `500 28px "${MONO}"`, opacity: 0.7, whiteSpace: "nowrap" }}>{g.dato.leyenda}</div>;
 };
 
@@ -73,21 +81,24 @@ const Dato = ({ g }: { g: Guion }) => {
   const t = useT(), d = g.dato, [ta, t0, t1, tc] = d.t;
   const p = interpolate(t, [t0, t1], [0, 1], { ...L, easing: d.tipo === "hora" ? Easing.linear : Easing.inOut(Easing.quad) });
   const min = Math.round((p * 480) / 10) * 10, hora = `${String(9 + Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
-  const cifra = d.tipo === "cuenta" ? String(Math.round(p * d.total)) : t < t1 ? hora : d.final;
-  const golpe = useMuelle(t1, 9, 260), esc = t < t1 ? 1 : 1.25 - 0.25 * golpe;
+  const cuantos = d.tipo === "vacia" ? 1 - p : p, cifra = d.tipo === "hora" ? (t < t1 ? hora : d.final) : `${Math.round(cuantos * (d.tope ?? d.total))}${d.sufijo ?? ""}`;
+  const sale = useMuelle(0.3, 14), golpe = useMuelle(t1, 9, 260), esc = t < t1 ? 1 : 1.25 - 0.25 * golpe;
   return <Disco x={540} y={1280}>
     <AbsoluteFill style={{ background: PAPEL, color: TINTA }}>
       <Rejilla color={TINTA} /><Marca texto={d.marca} />
-      <Linea y={348} size={88} t={ta}>{d.a}</Linea>
-      <Linea y={452} size={290} peso={700} t={t0 - 0.05} color={VIOLETA} estilo={{ fontVariantNumeric: "tabular-nums", left: 68 }}><span style={{ display: "inline-block", transform: `scale(${esc})`, transformOrigin: "0 60%" }}>{cifra}</span></Linea>
-      <Linea y={730} size={84} t={tc}>{d.c}</Linea>
-      <Puntos g={g} visibles={p * d.total * (1 + 1 / 30)} on={VIOLETA} off={TINTA} /><Leyenda g={g} />
+      <Linea y={348} size={ajusta(d.a, 88, 880, 500)} t={ta}>{d.a}</Linea>
+      <Linea y={452} size={ajusta(d.final, 290)} peso={700} t={d.tipo === "vacia" ? 0.3 : t0 - 0.05} color={VIOLETA} estilo={{ fontVariantNumeric: "tabular-nums", left: 68 }}><span style={{ display: "inline-block", transform: `scale(${esc})`, transformOrigin: "0 60%" }}>{cifra}</span></Linea>
+      <Linea y={730} size={ajusta(d.c, 84, 880, 500)} t={tc}>{d.c}</Linea>
+      {d.tope ? <Puntos g={g} visibles={d.total * 2} tope={d.tope} p={p} on={VIOLETA} off="#d3d0da" /> : <Puntos g={g} visibles={cuantos * d.total * (1 + 1 / 30)} on={VIOLETA} off={TINTA} />}<Leyenda g={g} />
+      {d.objeto && <div style={{ position: "absolute", inset: 0, transform: `translateY(${110 + (1 - sale) * 260}px) scale(.74)`, transformOrigin: "540px 1280px" }}>
+        <div style={{ position: "absolute", left: 110, top: 850, width: 860, height: 860, borderRadius: "50%", background: VIOLETA }} /><Objeto n={d.objeto} />
+      </div>}
     </AbsoluteFill>
   </Disco>;
 };
 
 const Contraste = ({ g }: { g: Guion }) => {
-  const t = useT(), x = g.contraste, [t1, tb, tc] = x.t, num = /^\d+$/.test(x.grande);
+  const t = useT(), x = g.contraste!, [t1, tb, tc] = x.t, num = /^\d+$/.test(x.grande);
   const noche = interpolate(t, [0, 0.26], [100, 0], { ...L, easing: Easing.inOut(Easing.cubic) });
   const p = interpolate(t, [0.05, t1], [0, 1], { ...L, easing: Easing.out(Easing.cubic) });
   const golpe = 1 + 0.07 * Math.sin(Math.PI * interpolate(t, [t1 - 0.05, t1 + 0.2], [0, 1], L));
@@ -110,7 +121,7 @@ const Ojo = ({ g }: { g: Guion }) => {
     <AbsoluteFill style={{ background: VIOLETA, color: "#fff" }}>
       <Rejilla color="#fff" />
       <Linea y={330} size={330} peso={700} t={0.04} estilo={{ left: 66 }}>Ojo:</Linea>
-      <Linea y={760} size={ajusta(x.a, 116)} t={ta}>{x.a}</Linea>
+      <Linea y={760} size={ajusta(x.a, 116, 880, 500)} t={ta}>{x.a}</Linea>
       <Linea y={885} size={ajusta(x.b, 190)} peso={700} t={tb}>{x.b}</Linea>
       <Linea y={1130} size={56} peso={600} t={tm} estilo={{ background: TINTA, padding: "26px 34px", borderRadius: 24, letterSpacing: "-.03em" }}>{x.matiz}</Linea>
       <div style={{ position: "absolute", left: 80, top: 1320, width: 800, font: `500 30px/1.45 "${MONO}"`, opacity: interpolate(t, [0.3, 0.5], [0, 0.92], L) }}>{x.fuente}</div>
@@ -118,8 +129,11 @@ const Ojo = ({ g }: { g: Guion }) => {
   </AbsoluteFill>;
 };
 
+/** «CASO REAL · SECTOR», salvo que el sector empiece por «=»: entonces va tal cual. */
+const rotulo = ({ sector: s }: Guion) => (s.startsWith("=") ? s.slice(1) : `CASO REAL · ${s}`);
+
 /** Mismos tamaños que en hyperframes/assets/comun.js, para que el objeto no salte entre escenas. */
-const OBJETOS: Record<string, { w: number; x: number; y: number }> = { telefono: { w: 900, x: -460, y: -455 }, reloj: { w: 640, x: -320, y: -470 } };
+const OBJETOS: Record<string, { w: number; x: number; y: number }> = { telefono: { w: 900, x: -460, y: -455 }, reloj: { w: 640, x: -320, y: -470 }, ordenador: { w: 900, x: -450, y: -380 }, libreta: { w: 980, x: -490, y: -330 }, mesa: { w: 920, x: -460, y: -320 } };
 const Objeto = ({ n, giro = 0, minuto = 60, escala = 1 }: { n: string; giro?: number; minuto?: number; escala?: number }) => {
   const o = OBJETOS[n], r = o.w * 0.4;
   return <div style={{ position: "absolute", left: 540, top: 1280, width: 0, height: 0, transform: `rotate(${giro}deg) scale(${escala})` }}>
@@ -144,8 +158,8 @@ const Reto = ({ g }: { g: Guion }) => {
   const vuelve = t >= fin - BUCLE;
   const escena = <AbsoluteFill style={{ background: TINTA, color: PAPEL, clipPath: `inset(${sube}% 0 0 0)` }}>
     <Rejilla color={PAPEL} /><Marca texto="@casosagentes" />
-    <Linea y={336} size={112} t={ta}>{x.a}</Linea>
-    <Linea y={446} size={112} t={tb}>{x.b}</Linea>
+    <Linea y={336} size={ajusta(x.a, 112, 880, 500)} t={ta}>{x.a}</Linea>
+    <Linea y={446} size={ajusta(x.b, 112, 880, 500)} t={tb}>{x.b}</Linea>
     <Linea y={562} size={ajusta(x.c, 200)} peso={700} t={tc} color={LILA} estilo={{ left: 74 }}>{x.c}</Linea>
     <div style={{ position: "absolute", left: 110, top: 850, width: 860, height: 860, borderRadius: "50%", background: VIOLETA, transform: `scale(${0.7 + 0.3 * objeto})` }} />
     <AbsoluteFill style={{ background: VIOLETA, color: "#fff", clipPath: t < tg - 0.14 ? "circle(0px)" : `circle(${flip}px at 540px 1280px)` }}>
@@ -163,25 +177,30 @@ const Reto = ({ g }: { g: Guion }) => {
   return <AbsoluteFill style={{ background: PAPEL, color: TINTA }}>
     <Rejilla color={TINTA} />
     <AbsoluteFill style={{ background: VIOLETA, clipPath: `circle(${cierra}px at 540px 1280px)` }} />
-    {t > fin - 0.1 && <Marca texto={`CASO REAL · ${g.sector}`} />}
-    <Linea y={336} size={130} estilo={{ transform: `translateY(${entra}px)` }}>{a1}</Linea>
+    {t > fin - 0.1 && <Marca texto={rotulo(g)} />}
+    <Linea y={336} size={ajusta(a1, 130, 880, 500)} estilo={{ transform: `translateY(${entra}px)` }}>{a1}</Linea>
     <Linea y={462} size={ajusta(a2, 300)} peso={700} estilo={{ transform: `translateY(${entra}px)`, letterSpacing: "-.065em" }}>{a2}</Linea>
-    <Objeto n={x.objeto} minuto={0} />
+    <Objeto n={g.gancho.objeto} minuto={0} />
   </AbsoluteFill>;
 };
 
 export const Reel = (g: Guion) => {
   const { fps } = useVideoConfig(), e = g.escenas, f = (s: number) => Math.round(s * fps);
-  const S = (id: keyof Guion["escenas"], hasta: number, hijo: ReactNode) => <Sequence key={id} name={id} from={f(e[id])} durationInFrames={f(hasta) - f(e[id])}>{hijo}</Sequence>;
+  const S = (id: keyof Guion["escenas"], hasta: number, hijo: ReactNode) => <Sequence key={id} name={id} from={f(e[id]!)} durationInFrames={f(hasta) - f(e[id]!)}>{hijo}</Sequence>;
   const clip = (n: string) => <OffthreadVideo muted src={staticFile(`${g.id}-${n}.mp4`)} />;
   const cola = 0.4; // la escena saliente sigue debajo mientras se abre la siguiente
   return <AbsoluteFill style={{ background: TINTA }}>
     <Sequence from={f(e.dato) - 1} durationInFrames={f(cola)}><Congelado src={`${g.id}-gancho.mp4`} s={e.dato - e.gancho} /></Sequence>
     {S("gancho", e.dato, clip("gancho"))}
-    {S("dato", e.contraste, <Dato g={g} />)}
-    {S("contraste", e.como, <Contraste g={g} />)}
-    <Sequence from={f(e.ojo) - 1} durationInFrames={f(cola)}><Congelado src={`${g.id}-como.mp4`} s={e.ojo - e.como} /></Sequence>
-    {S("como", e.ojo, clip("como"))}
+    {e.contraste === undefined || e.como === undefined ? <>
+      <Sequence from={f(e.ojo) - 1} durationInFrames={f(cola)}><AbsoluteFill style={{ background: PAPEL }} /></Sequence>
+      {S("dato", e.ojo, <Dato g={g} />)}
+    </> : <>
+      {S("dato", e.contraste, <Dato g={g} />)}
+      {S("contraste", e.como, <Contraste g={g} />)}
+      <Sequence from={f(e.ojo) - 1} durationInFrames={f(cola)}><Congelado src={`${g.id}-como.mp4`} s={e.ojo - e.como} /></Sequence>
+      {S("como", e.ojo, clip("como"))}
+    </>}
     <Sequence from={f(e.reto)} durationInFrames={f(cola)}><AbsoluteFill style={{ background: VIOLETA }} /></Sequence>
     {S("ojo", e.reto, <Ojo g={g} />)}
     {S("reto", g.duracion, <Reto g={g} />)}
@@ -197,10 +216,10 @@ const Congelado = ({ src, s }: { src: string; s: number }) => {
 export const Portada = (g: Guion) => {
   const x = g.portada;
   return <AbsoluteFill style={{ background: TINTA, color: PAPEL }}>
-    <Rejilla color={PAPEL} /><Marca texto={`CASO REAL · ${g.sector}`} />
+    <Rejilla color={PAPEL} /><Marca texto={rotulo(g)} />
     <Linea y={400} size={ajusta(x.grande, 430, 900)} peso={700} color={LILA} estilo={{ left: 62 }}>{x.grande}</Linea>
-    <Linea y={800} size={112}>{x.a}</Linea>
-    <Linea y={910} size={112}>{x.b}</Linea>
+    <Linea y={800} size={ajusta(x.a, 112, 880, 500)}>{x.a}</Linea>
+    <Linea y={910} size={ajusta(x.b, 112, 880, 500)}>{x.b}</Linea>
     <Linea y={1015} size={ajusta(x.c, 236)} peso={700} estilo={{ left: 70 }}>{x.c}</Linea>
     <div style={{ position: "absolute", left: 400, top: 1310, width: 640, height: 640, borderRadius: "50%", background: VIOLETA }} />
     <div style={{ position: "absolute", inset: 0, transform: "translate(180px,400px) scale(.8)", transformOrigin: "540px 1280px" }}><Objeto n={x.objeto} /></div>

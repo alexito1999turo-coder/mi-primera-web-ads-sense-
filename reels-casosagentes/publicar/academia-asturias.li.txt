@@ -1,0 +1,17 @@
+20 minutos por cada alumno nuevo. Copiando datos de un sitio a otro.
+
+RC15 Academy, un centro de entrenamiento de Laviana, en Asturias, lo dejó en cero. Cada alta se registra sola en una hoja de cálculo.
+
+Lo cuento porque casi no lleva IA: son Make y Google Sheets, dos herramientas que llevan años ahí. Y resuelven un trabajo que en muchos negocios se sigue haciendo a mano.
+
+La cifra es de BCL IA, el proveedor que lo montó.
+
+Antes de buscar un agente, mira si lo tuyo es solo copiar y pegar. Si lo es, tiene arreglo barato.
+
+¿Qué dato tecleas tú dos veces?
+
+La ficha está en CasosAgentes.
+
+Voz e imágenes del vídeo hechas con IA.
+
+#pymes #autonomos #automatizacion

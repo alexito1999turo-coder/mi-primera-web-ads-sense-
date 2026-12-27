@@ -1,0 +1,161 @@
+{
+  "id": "proposito",
+  "fps": 30,
+  "bpm": 120,
+  "tempo": 1.12,
+  "sector": "=ANTES DE EMPEZAR",
+  "frases": {
+    "gancho": "¿Propósito para dos mil veintisiete? |No contrates una IA.",
+    "dato": "Todavía. Primero, |siete |días |apuntando cada tarea que repites.",
+    "ojo": "Ojo: |empieza por |la aburrida. |Y que se pueda deshacer.",
+    "reto": "¿Cuál es |la primera |de tu lista? |Escríbela. |Te busco un caso real."
+  },
+  "gancho": {
+    "a1": "¿Propósito",
+    "a2": "2027?",
+    "c1": "",
+    "c2": "",
+    "chip": "",
+    "b1": "No contrates",
+    "b2": "una IA.",
+    "objeto": "reloj",
+    "objeto2": "ordenador",
+    "t2": 2.08,
+    "t3": 2.08
+  },
+  "dato": {
+    "marca": "ANTES DE PAGAR NADA",
+    "a": "Todavía. Primero,",
+    "tipo": "cuenta",
+    "sufijo": " días",
+    "final": "7 días",
+    "c": "apunta lo que repites",
+    "total": 7,
+    "tope": 7,
+    "columnas": 7,
+    "leyenda": "",
+    "t": [
+      0.12,
+      1.85,
+      2.21,
+      2.49
+    ],
+    "objeto": "libreta"
+  },
+  "ojo": {
+    "a": "empieza por",
+    "b": "la aburrida.",
+    "matiz": "Y que se pueda deshacer",
+    "fuente": "Consejo de CasosAgentes. Aquí no hay cifra que demostrar",
+    "t": [
+      0.57,
+      1.35,
+      2.28
+    ]
+  },
+  "reto": {
+    "a": "¿Cuál es",
+    "b": "la primera",
+    "c": "de tu lista?",
+    "g1": "Escríbela.",
+    "g2": "Te busco un caso real.",
+    "cta": "Coméntala aquí abajo ↓",
+    "objeto": "libreta",
+    "t": [
+      0.02,
+      0.24,
+      0.67,
+      1.53,
+      2.46
+    ]
+  },
+  "portada": {
+    "grande": "2027",
+    "a": "No contrates una IA.",
+    "b": "Primero, apunta",
+    "c": "7 días.",
+    "objeto": "reloj"
+  },
+  "segmentos": [
+    {
+      "voz": "audio/proposito.mp3",
+      "de": 0.0,
+      "a": 3.838,
+      "en": 0.0
+    },
+    {
+      "voz": "audio/proposito.mp3",
+      "de": 4.18,
+      "a": 9.078,
+      "en": 3.5
+    },
+    {
+      "voz": "audio/proposito.mp3",
+      "de": 9.54,
+      "a": 13.351,
+      "en": 8.0
+    },
+    {
+      "voz": "audio/proposito.mp3",
+      "de": 13.821,
+      "a": 17.808,
+      "en": 11.5
+    }
+  ],
+  "escenas": {
+    "gancho": 0.0,
+    "dato": 3.5,
+    "ojo": 8.0,
+    "reto": 11.5
+  },
+  "duracion": 16.0,
+  "efectos": [
+    [
+      "golpe",
+      0,
+      0.45
+    ],
+    [
+      "reloj",
+      0,
+      0.28,
+      2.1
+    ],
+    [
+      "golpe",
+      2.68,
+      0.65
+    ],
+    [
+      "cuenta",
+      5.35,
+      0.11,
+      0.36
+    ],
+    [
+      "golpe",
+      5.71,
+      0.45
+    ],
+    [
+      "golpe",
+      9.35,
+      0.45
+    ],
+    [
+      "tic",
+      10.28,
+      0.3
+    ],
+    [
+      "golpe",
+      13.03,
+      0.7
+    ],
+    [
+      "barrido",
+      15.66,
+      0.3
+    ]
+  ]
+}

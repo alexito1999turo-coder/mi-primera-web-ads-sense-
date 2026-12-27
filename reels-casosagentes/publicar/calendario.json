@@ -1,0 +1,72 @@
+{
+ "zona": "Europe/Madrid",
+ "colaboradores_ig": {
+  "la-victoria": "tabernamarineralavictoria_"
+ },
+ "entradas": [
+  {
+   "fecha": "2026-12-29",
+   "id": "la-victoria",
+   "linkedin": "08:30",
+   "instagram": "17:00",
+   "aprobado": true,
+   "nota": "programado aparte: no lo publica la tarea diaria"
+  },
+  {
+   "fecha": "2026-12-30",
+   "id": "quien-firma",
+   "linkedin": "08:30",
+   "instagram": "19:00",
+   "aprobado": false,
+   "nota": ""
+  },
+  {
+   "fecha": "2026-12-31",
+   "id": "nochevieja",
+   "linkedin": "08:30",
+   "instagram": "13:00",
+   "aprobado": false,
+   "nota": "antes del servicio de la noche"
+  },
+  {
+   "fecha": "2027-01-01",
+   "id": "proposito",
+   "linkedin": "11:00",
+   "instagram": "12:00",
+   "aprobado": false,
+   "nota": "festivo: nadie mira LinkedIn a las 8:30"
+  },
+  {
+   "fecha": "2027-01-02",
+   "id": "clinica-palma",
+   "linkedin": "10:00",
+   "instagram": "19:00",
+   "aprobado": false,
+   "nota": ""
+  },
+  {
+   "fecha": "2027-01-03",
+   "id": "coach-madrid",
+   "linkedin": "10:00",
+   "instagram": "19:00",
+   "aprobado": false,
+   "nota": ""
+  },
+  {
+   "fecha": "2027-01-04",
+   "id": "academia-asturias",
+   "linkedin": "08:30",
+   "instagram": "19:00",
+   "aprobado": false,
+   "nota": ""
+  },
+  {
+   "fecha": "2027-01-07",
+   "id": "adrihosan",
+   "linkedin": "08:30",
+   "instagram": "19:00",
+   "aprobado": true,
+   "nota": "colaborador: verificar antes el usuario oficial de Ricardo Hoyos"
+  }
+ ]
+}
