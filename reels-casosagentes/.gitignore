@@ -3,3 +3,5 @@ salida/
 remotion/public/*.mp4
 remotion/public/*.wav
 .hyperframes/
+remotion/public/work-*/
+remotion/public/.*.hf-transaction-*/
