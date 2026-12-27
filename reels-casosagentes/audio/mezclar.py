@@ -30,6 +30,13 @@ def golpe(): t = T(.7); return np.sin(2 * np.pi * (38 * t + 14 * (1 - np.exp(-t 
 def barrido(d=.32): t = T(d); return paso(rng.normal(0, 1, len(t)), 700, 7000) * (t / d) ** 2.6
 def timbre(d=.8): t = T(d); return (np.sin(2 * np.pi * 1330 * t) + .8 * np.sin(2 * np.pi * 1680 * t) + .3 * np.sin(2 * np.pi * 3100 * t)) * (.55 + .45 * np.sign(np.sin(2 * np.pi * 22 * t))) * np.minimum(1, (d - t) * 9) * np.minimum(1, t * 200)
 def tic(f=2300): t = T(.03); return np.sin(2 * np.pi * f * t) * np.exp(-t * 170)
+def sello(): t = T(.4); return 1.2 * np.sin(2 * np.pi * (70 * t + 6 * (1 - np.exp(-t * 60)))) * np.exp(-t * 17) + .7 * paso(rng.normal(0, 1, len(t)), 300, 3500) * np.exp(-t * 60)
+def campana(d=2.2, f=392): t = T(d); return sum(a * np.sin(2 * np.pi * f * k * t) * np.exp(-t * (1.1 + k * .6)) for k, a in ((.5, .5), (1, 1), (1.19, .6), (1.56, .45), (2, .5), (2.74, .3), (3.76, .2))) * .5
+def burbuja(f=520): t = T(.09); return np.sin(2 * np.pi * (f * t + 3800 * t * t)) * np.exp(-t * 30) * np.minimum(1, t * 600)
+def rasgar(d=.22): t = T(d); return paso(rng.normal(0, 1, len(t)), 1800, 9500) * (.4 + .6 * np.abs(rng.normal(0, 1, len(t)))) * np.minimum(1, t * 60) * np.minimum(1, (d - t) * 18)
+def silbato(d=.5): t = T(d); return np.sin(2 * np.pi * (2350 * t + 5 * np.sin(2 * np.pi * 34 * t))) * np.minimum(1, t * 80) * np.minimum(1, (d - t) * 14) * .6
+def metal(): t = T(.6); return sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, k in ((311, 9), (787, 12), (1290, 16), (2140, 22))) * .4 + .8 * golpe()[:len(t)]
+def tecla(): t = T(.04); return paso(rng.normal(0, 1, len(t)), 1200, 7000) * np.exp(-t * 130)
 def foto(): t = T(.14); return paso(rng.normal(0, 1, len(t)), 1500, 9000) * (np.exp(-t * 90) + .8 * np.exp(-np.abs(t - .075) * 160))
 def serie(notas, d):
     x = np.zeros(int((d + .1) * SR))
@@ -46,18 +53,27 @@ for s in g["segmentos"]: nivel_voz.setdefault(s["voz"], []).append(voz(s))
 nivel_voz = {k: nivel(np.concatenate(x)) for k, x in nivel_voz.items()}
 for s in g["segmentos"]: poner(v, voz(s) * .15 / nivel_voz[s["voz"]], s["en"])
 b = 60 / g["bpm"]; e = g["escenas"]
-raices = [55, 55, 43.65, 49]
+# cada reel puede llevar su propia base: notas, dibujo rítmico y timbre
+M = {"raices": [55, 55, 43.65, 49], "bombo": "1111", "palma": "0101", "hat": "0101", "bajo": "0101", "arpegio": [4, 6, 5], "timbre": "pluck", "brillo": .13, **g.get("musica", {})}
+def marimba(f): t = T(.4); return (np.sin(2 * np.pi * f * t) + .35 * np.sin(2 * np.pi * 3.9 * f * t) * np.exp(-t * 30)) * np.exp(-t * 11)
+def ocho(f): t = T(.16); return np.sign(np.sin(2 * np.pi * f * t)) * np.exp(-t * 14) * .45
+def cristal(f): t = T(1.1); return (np.sin(4 * np.pi * f * t) + .4 * np.sin(2 * np.pi * 5.4 * f * t)) * np.exp(-t * 4.5) * .7
+def cuerda(f): t = T(.3); return (2 * ((f * t) % 1) - 1) * np.exp(-t * 13) * .5
+def contrabajo(f): t = T(.45); return (np.sin(2 * np.pi * f * t) + .5 * np.sin(4 * np.pi * f * t) + .25 * np.sin(6 * np.pi * f * t)) * np.exp(-t * 6)
+son = dict(pluck=pluck, marimba=marimba, ocho=ocho, cristal=cristal, cuerda=cuerda, contrabajo=contrabajo)[M["timbre"]]
 for i in range(int(g["duracion"] / b)):
-    t = i * b; f = raices[(i // 4) % 4]
+    t = i * b; f = M["raices"][(i // 4) % len(M["raices"])]; q = i % 4
     corte = e["ojo"] <= t < min(e["reto"], e["ojo"] + 2.5)          # la base se calla en la advertencia
-    if not corte:
-        poner(m, bombo(), t, .85); poner(m, bajo(f), t + b / 2, .5)
-        poner(m, hat(), t + b / 2, .22); poner(m, hat(), t + 3 * b / 4, .1)
-        if i % 2: poner(m, palma(), t, .3)
-    if t >= e["dato"] and not corte:
-        for k, mul in ((0, 4), (.75, 6), (1.5, 4.756 if (i // 4) % 4 < 2 else 5.04)):
-            if i % 2 == 0: poner(m, pluck(f * mul), t + k * b, .13)
-for t in list(e.values())[1:]: poner(fx, golpe(), t, .55); poner(fx, barrido(), t - .32, .3)
+    if corte: continue
+    if M["bombo"][q] == "1": poner(m, bombo(), t, .85)
+    if M["bajo"][q] == "1": poner(m, bajo(f), t + b / 2, .5)
+    else: poner(m, bajo(f), t, .3)
+    if M["hat"][q] == "1": poner(m, hat(), t + b / 2, .22); poner(m, hat(), t + 3 * b / 4, .1)
+    if M["palma"][q] == "1": poner(m, palma(), t, .3)
+    if t >= e["dato"] or "musica" in g:
+        for k, mul in enumerate(M["arpegio"]): poner(m, son(f * mul), t + k * b / len(M["arpegio"]), M["brillo"])
+
+for t in [] if "musica" in g else list(e.values())[1:]: poner(fx, golpe(), t, .55); poner(fx, barrido(), t - .32, .3)
 for n, t, vol, *d in g["efectos"]: poner(fx, globals()[n](*d), t, vol)
 
 # la base baja cuando habla la voz

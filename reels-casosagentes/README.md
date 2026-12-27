@@ -6,7 +6,10 @@ Un reel = un JSON en `guiones/`. Todos comparten plantilla: mismas escenas, tipo
 
 1. **Gancho al abrir.** El primer fotograma ya se lee entero y habla del espectador o de un choque de cifras. Nada de presentaciones.
 2. **Reto al cerrar.** Algo que hacer hoy o que responder, nunca un «síguenos». Después, vuelta al primer fotograma: el reel se repite sin corte.
-3. **Mismo estilo siempre.** Seis escenas, en este orden: `gancho`, `dato`, `contraste`, `como`, `ojo`, `reto`.
+3. **Mismo estilo, distinta personalidad.** Es la misma marca, nunca el mismo vídeo.
+   - Igual siempre: tipografía, logo, voz, recortes en blanco y negro, el «Ojo» honesto y el reto final.
+   - Distinto siempre: color, objetos, animación principal, transiciones, música y sonidos. Un objeto o una mecánica no se repite.
+   - Antes de empezar, escribe en una frase el mundo del reel («un sello que estampa facturas») y comprueba en la tabla que no exista ya.
 4. **La cifra se comprueba en la fuente** y la escena `ojo` dice qué no demuestra y quién lo cuenta.
 
 | Escena | Motor |
@@ -20,15 +23,24 @@ npm i -g hyperframes && (cd remotion && npm i) && pip install numpy
 HF=hyperframes ./montar.sh guiones/adrihosan.json   # → salida/adrihosan.mp4 y portada
 ```
 
-## Reel corto (el formato diario)
+## Reel diario: un mundo por pieza
 
-Cuatro escenas: `gancho`, `dato`, `ojo`, `reto`. Escribe `frases` en el guion, con «|» donde algo deba saltar en pantalla,
-genera la voz en `audio/<id>.mp3` y los tiempos por palabra en `audio/<id>.words.json`, y lanza:
+| Reel | Mundo | Color | Música |
+| --- | --- | --- | --- |
+| la-victoria | teléfono, libreta y puntos | violeta | base original |
+| quien-firma | un sello estampa facturas | rojo | cuerda |
+| nochevieja | campana, uvas y copa que se llena | dorado y azul noche | cristal |
+| proposito | robot a la papelera, taco de calendario | verde | marimba |
+| clinica-palma | cien muelas, mensajes y sillón | turquesa | punteo |
+| coach-madrid | reloj de arena y lupa sobre anuncios | amarillo | contrabajo |
+| academia-asturias | pesa, formularios y hoja de cálculo | naranja | ocho bits |
 
-```bash
-python3 audio/preparar.py guiones/<id>.json   # calcula cortes, escenas, tiempos y efectos
-./montar.sh guiones/<id>.json
-```
+1. `guiones/<id>.json`: `frases` (texto locutado), `mundo` (portada y colores), `musica` y `efectos`.
+2. Voz en `audio/<id>.mp3` y tiempos por palabra en `audio/<id>.words.json`. `audio/preparar.py` calcula los cortes de voz
+   y te imprime en qué segundo del reel cae cada palabra.
+3. Cuatro objetos nuevos en una hoja 2x2 transparente, recortados en `hyperframes/assets/m/`.
+4. La escena completa en `hyperframes/m-<id>.html`, con las piezas comunes de `assets/mundo.js`.
+5. `./montar.sh guiones/<id>.json`. HyperFrames anima; Remotion monta el audio y hace la portada.
 
 `publicar/calendario.json` es la cola: qué sale cada día, a qué hora en cada red y si está aprobado. Junto a cada vídeo,
 `<id>.txt` es el texto de Instagram, `<id>.li.txt` el de LinkedIn y `<id>-portada.jpg` la portada.

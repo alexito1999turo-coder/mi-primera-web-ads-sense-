@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>quien-firma</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
+<body>
+<div id="root" class="root" data-composition-id="m-quien-firma" data-start="0" data-width="1080" data-height="1920" data-duration="18.0" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="18.0"></div>
+</div>
+<script src="assets/mundo.js"></script>
+<script>
+const R="#e5311d";
+const s1=sc(R,0,5.1);marca(s1,"LOS DATOS",CREMA);
+const pila=I(s1,"facturas",130,1130,820);
+const n=T(s1,"68",56,300,640,CREMA);const sub=T(s1,"negocios con IA",80,890,118,INK,{w:600});
+tl.fromTo(pila,{rotation:-1.2},{rotation:1.2,duration:1.2,ease:"sine.inOut",yoyo:true,repeat:1},0);
+const sello=I(s1,"sello",250,-1100,600);
+// dos sellazos: uno cambia el número, otro deja la marca
+tl.to(sello,{y:1210,duration:.2,ease:"power4.in"},2.5).to(sello,{y:560,duration:.3,ease:"power2.out"},2.82).to(sello,{y:1430,duration:.18,ease:"power4.in"},3.5).to(sello,{y:-200,duration:.35,ease:"power3.in"},3.86);
+tl.set(n,{textContent:"48"},2.7);tiembla(s1,2.7,22);tiembla(s1,3.68,26);
+const mk=caja(s1,`left:90px;top:560px;border:16px solid ${INK};border-radius:18px;padding:18px 34px 26px;color:${INK};font-weight:700;font-size:176px;letter-spacing:-.05em;line-height:.9;white-space:nowrap;transform:rotate(-8deg)`,"SIN CIFRA");ver(mk,3.68);
+tl.set(sub,{textContent:"no dan ni una"},3.68);
+const s2=sc(CREMA,4.9,9.7,2);tl.fromTo(s2,{y:1920},{y:0,duration:.24,ease:"power4.out"},4.9);marca(s2,"68 FICHAS · DIC 2026",INK);
+T(s2,"De los 20 que quedan,",80,310,88,INK,{w:500,at:5.1,como:"izq"});
+const c=T(s2,"17",66,400,330,R);ver(c,6.41);cuenta(c,0,17,6.41,1.4);T(s2,"las firma quien la vende",80,712,82,INK,{w:500,at:7.6});
+[...Array(20)].forEach((_,i)=>{const x=80+(i%5)*176,y=840+Math.floor(i/5)*156,f=caja(s2,`left:${x}px;top:${y}px;width:158px;height:138px;background:#fff;border:4px solid ${INK};border-radius:8px;padding:14px`,[90,70,82,50].map(w=>`<i style="display:block;height:9px;width:${w}%;background:#cfcac0;margin-bottom:12px;border-radius:5px"></i>`).join(""));
+  tl.fromTo(f,{x:540-x,y:1300,rotation:az()*80-40},{x:0,y:0,rotation:az()*6-3,duration:.32,ease:"power3.out"},5.02+i*.04);
+  if(i<17){const v=caja(s2,`left:${x+4}px;top:${y+44}px;border:6px solid ${R};color:${R};border-radius:8px;padding:2px 8px 6px;font-weight:700;font-size:39px;letter-spacing:-.03em;transform:rotate(${-16+az()*20}deg);background:rgba(255,255,255,.7)`,"VENDE");ver(v,6.45+i*.082);tl.fromTo(v,{scale:2.1},{scale:1,duration:.08,ease:"power3.in"},6.45+i*.082)}
+  else{tl.to(f,{backgroundColor:INK,duration:.12},8.7);const v=caja(s2,`left:${x+12}px;top:${y+46}px;color:#fff;background:${INK};font-weight:700;font-size:32px;letter-spacing:-.04em;padding:10px 0;margin-top:-12px`,"NEGOCIO");ver(v,8.74)}});
+const s3=sc(INK,9.5,14.1,3);tl.fromTo(s3,{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)",duration:.2,ease:"power3.in"},9.42);
+T(s3,"Ojo:",66,290,300,CREMA,{at:9.55,como:"golpe"});T(s3,"no digo que",80,610,122,CREMA,{w:500,at:10.27});T(s3,"mientan.",72,722,230,R,{at:10.84});
+// la firma se dibuja y la mano la sigue
+const P=[...Array(60)].map((_,i)=>{const u=i/59;return[110+u*600+46*Math.sin(u*34),1190-90*Math.sin(u*34+1)*(1-u*.55)-u*30]});
+caja(s3,"left:0;top:0",`<svg width="1080" height="1920"><path id="fi" d="M${P.map(p=>p.map(v=>v.toFixed(1)).join(" ")).join("L")}" fill="none" stroke="${CREMA}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`);
+const pl=I(s3,"pluma",0,0,620);const hp=p=>({x:p[0]-14,y:p[1]-342});tl.fromTo(pl,{x:900,y:1300},{...hp(P[0]),duration:.3,ease:"power3.out"},10.9);
+P.forEach((p,i)=>{if(i)tl.to(pl,{...hp(p),duration:.027,ease:"none"},11.2+i*.027)});tl.to("#fi",{strokeDashoffset:0,duration:1.6,ease:"none"},11.2);tl.to(pl,{x:1000,duration:.4,ease:"power2.in"},13.05);
+const mr=T(s3,"Mide tú antes de pagar.",80,1290,86,CREMA,{at:12.34,css:`background:${R};padding:14px 24px 22px;`,max:840});nota(s3,"Fuente: recuento propio de las 68 fichas de casosagentes.es",80,1430,"#a9a6b0",9.9);
+const s4=sc(R,14,0,4);tl.fromTo(s4,{x:1080},{x:0,duration:.2,ease:"power4.out"},13.95);marca(s4,"@casosagentes",CREMA);
+T(s4,"¿Cuánto te cuesta",80,310,112,INK,{w:500});T(s4,"esa tarea?",74,424,210,CREMA,{at:14.95});
+const ma=I(s4,"maletin",190,1150,720);tl.fromTo(ma,{x:900},{x:0,duration:.35,ease:"power3.out"},14.05).to(ma,{x:1100,rotation:8,duration:.45,ease:"power3.in"},16.3);
+T(s4,"Apúntalo dos semanas.",80,690,100,INK,{at:15.87});
+[...Array(14)].forEach((_,i)=>{const b=caja(s4,`left:${80+(i%7)*126}px;top:${840+Math.floor(i/7)*126}px;width:108px;height:108px;border:8px solid ${INK};border-radius:16px`,`<svg viewBox="0 0 24 24" width="92" height="92"><path d="M5 13l5 5 9-12" fill="none" stroke="${CREMA}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`);mete(b,15.9+i*.015,"crece");tl.to(b.querySelector("path"),{strokeDashoffset:0,duration:.08,ease:"none"},16.4+i*.062)});
+boton(s4,"Guarda este vídeo",1250,INK,CREMA,16.85);
+const s5=sc(R,17.72,0,9);marca(s5,"LOS DATOS",CREMA);I(s5,"facturas",130,1130,820);T(s5,"68",56,300,640,CREMA);T(s5,"negocios con IA",80,890,118,INK,{w:600});tl.fromTo(s5,{y:1920},{y:0,duration:.24,ease:"power4.out"},17.72);
+fin("m-quien-firma");
+</script></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>proposito</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
+<body>
+<div id="root" class="root" data-composition-id="m-proposito" data-start="0" data-width="1080" data-height="1920" data-duration="16.0" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="16.0"></div>
+</div>
+<script src="assets/mundo.js"></script>
+<script>
+const V="#0a7d4b",MM="#d3f4dd",AM="#ffe14d";
+const s1=sc(MM,0,3.7);marca(s1,"ANTES DE EMPEZAR",INK);
+const q1=T(s1,"¿Propósito",80,300,140,INK,{w:500}),q2=T(s1,"2027?",66,424,360,V);[q1,q2].forEach(e=>fuera(e,2.14));
+T(s1,"No contrates",80,300,140,INK,{w:500,at:2.16,como:"izq"});T(s1,"una IA.",66,424,310,V,{at:2.9,como:"golpe"});
+const pa0=I(s1,"papelera",560,1180,440),ro=I(s1,"robot",330,790,430),pa=I(s1,"papelera",560,1180,440,{css:"clip-path:inset(12% 0 0 0)"});
+const of=caja(s1,`left:700px;top:820px;width:270px;height:270px;display:grid;place-items:center;background:${AM};color:${INK};font-weight:700;font-size:49px;letter-spacing:-.04em;clip-path:polygon(50% 0,60% 14%,76% 7%,79% 24%,96% 26%,89% 42%,100% 54%,86% 63%,89% 80%,72% 81%,64% 97%,50% 86%,36% 97%,28% 81%,11% 80%,14% 63%,0 54%,11% 42%,4% 26%,21% 24%,24% 7%,40% 14%)`,"¡OFERTA!");
+tl.fromTo(of,{rotation:-10},{rotation:14,duration:2,ease:"none"},0).to(of,{scale:0,duration:.15},2.1);
+// el robot desfila y acaba en la papelera
+for(let k=0;k<8;k++)tl.to(ro,{rotation:k%2?-5:5,y:k%2?0:-20,duration:.26,ease:"sine.inOut"},k*.26);
+tl.fromTo([pa0,pa],{x:700},{x:0,duration:.3,ease:"power4.out"},2);tl.to(ro,{x:130,y:-430,rotation:160,scale:.62,duration:.34,ease:"power2.out"},2.36).to(ro,{x:236,y:200,rotation:372,scale:.4,duration:.3,ease:"power2.in"},2.7);
+tl.to([pa0,pa],{rotation:7,duration:.07},3).to([pa0,pa],{rotation:0,duration:.35,ease:"elastic.out(1.4,.4)"},3.07);const bo=I(s1,"bola",690,1130,170);ver(bo,3.02);tl.fromTo(bo,{y:60},{y:-240,x:-330,rotation:-260,duration:.4,ease:"power2.out"},3.02);
+const s2=sc(V,3.5,8.2,2);tl.fromTo(s2,{x:1080,skewX:-14},{x:0,skewX:0,duration:.24,ease:"power4.out"},3.45);marca(s2,"ANTES DE PAGAR NADA",CREMA);
+T(s2,"Todavía.",66,300,260,AM,{at:3.55,como:"golpe",out:4.6});T(s2,"Primero,",66,300,260,CREMA,{at:4.62,out:5.41});T(s2,"7 días",66,290,320,AM,{at:5.41,como:"golpe"});T(s2,"apuntando lo que repites",80,612,82,CREMA,{w:500,at:6.05});
+// taco de calendario: cada hoja es un día
+const TA=["Contestar lo mismo","Copiar un pedido","Buscar un archivo","Cuadrar horas","Mandar la ubicación","Rehacer un precio","Perseguir un cobro"];
+[7,6,5,4,3,2,1].forEach(d=>{const h=caja(s2,`left:190px;top:760px;width:700px;height:680px;background:#fff;border-radius:22px;overflow:hidden;transform-origin:50% 0;color:${INK};text-align:center;box-shadow:0 0 0 5px ${INK}`,`<div style="height:120px;background:${INK};display:flex;justify-content:space-around;align-items:center"><i style="width:44px;height:44px;border-radius:50%;background:${V}"></i><i style="width:44px;height:44px;border-radius:50%;background:${V}"></i></div><div style="font-weight:700;font-size:400px;line-height:.98;letter-spacing:-.06em">${d}</div><div style="font-weight:600;font-size:54px;letter-spacing:-.04em;margin-top:18px">${TA[d-1]}</div>`);
+  if(d<7){const t=5.72+(d-1)*.27;tl.to(h,{rotation:d%2?-24:22,y:-420,x:d%2?-900:900,duration:.36,ease:"power2.in"},t);fuera(h,t+.37)}});
+const tac=nota(s2,"Tareas de ejemplo",190,1462,CREMA,4);
+const s3=sc(CREMA,8,11.7,3);tl.fromTo(s3,{y:1920,rotation:5},{y:0,rotation:0,duration:.26,ease:"power4.out"},7.92);
+T(s3,"Ojo:",66,290,320,V,{at:8.05,como:"golpe"});T(s3,"empieza por",80,636,122,INK,{w:500,at:8.62});
+// la palabra se duerme letra a letra… y se deshace
+const bu=T(s3,[..."la aburrida."].map(x=>`<span style="display:inline-block;${x===" "?"width:.24em":""}">${x}</span>`).join(""),74,756,190,INK);ver(bu,9.4);tl.fromTo(bu,{y:90},{y:0,duration:.2,ease:"back.out(2)"},9.4);
+[...bu.children].forEach((l,i)=>{tl.to(l,{y:30+az()*50,rotation:-30+az()*70,duration:.42,ease:"bounce.out"},9.66+i*.03);tl.to(l,{y:0,rotation:0,duration:.3,ease:"power3.inOut"},10.62+(11-i)*.02)});
+const fl=caja(s3,"left:640px;top:1060px",`<svg width="330" height="330" viewBox="0 0 24 24" fill="none" stroke="${V}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5L4 9l4 4"/></svg>`);mete(fl,10.41,"crece");tl.to(fl,{rotation:-360,duration:.6,ease:"power2.inOut"},10.6);
+T(s3,"Y que se pueda deshacer",80,1010,72,CREMA,{at:10.38,css:`background:${INK};border-radius:22px;padding:16px 28px 24px;`,max:820});const b2=I(s3,"bola",130,1150,255);tl.fromTo(b2,{x:-500,rotation:-300},{x:60,rotation:0,duration:.6,ease:"power2.out"},9.6).to(b2,{x:-560,rotation:-330,duration:.55,ease:"power2.in"},10.7);
+nota(s3,"Consejo de CasosAgentes. Aquí no hay cifra que demostrar",80,1430,"#6d6a63",8.5);
+const s4=sc(MM,11.5,0,4);tl.fromTo(s4,{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.22,ease:"power3.inOut"},11.42);marca(s4,"@casosagentes",INK);
+[...Array(5)].forEach((_,i)=>caja(s4,`left:0;top:${880+i*130}px;width:1080px;height:3px;background:rgba(10,125,75,.28)`));caja(s4,"left:176px;top:760px;width:4px;height:760px;background:rgba(229,49,29,.35)");
+const r1=T(s4,"¿Cuál es la primera",80,310,112,INK,{w:500}),r2=T(s4,"de tu lista?",74,424,200,V,{at:12.23});[r1,r2].forEach(e=>fuera(e,13.05));
+["1.","2.","3."].forEach((x,i)=>T(s4,x,86,782+i*130,92,i?"#8fc7a6":INK));
+const tr=caja(s4,`left:210px;top:852px;width:620px;height:12px;border-radius:6px;background:${INK};transform-origin:0 50%`);tl.fromTo(tr,{scaleX:0},{scaleX:1,duration:1.1,ease:"none"},11.9);const lp=I(s4,"lapiz",205,470,520);tl.fromTo(lp,{x:900,y:-200},{x:0,y:0,duration:.25,ease:"power3.out"},11.62);
+for(let k=0;k<11;k++)tl.to(lp,{x:(k+1)*56,y:k%2?0:-14,duration:.1,ease:"none"},11.9+k*.1);tl.to(lp,{x:1000,y:-300,duration:.3,ease:"power3.in"},13.05);
+T(s4,"Escríbela.",66,300,250,V,{at:13.09,como:"golpe"});T(s4,"Te busco un caso real.",80,560,110,INK,{at:14.02});boton(s4,"Coméntala aquí abajo ↓",1330,V,CREMA,14.6);
+const s5=sc(MM,15.7,0,9);marca(s5,"ANTES DE EMPEZAR",INK);T(s5,"¿Propósito",80,300,140,INK,{w:500});T(s5,"2027?",66,424,360,V);I(s5,"robot",330,790,430);tl.fromTo(s5,{x:1080,skewX:-14},{x:0,skewX:0,duration:.25,ease:"power4.out"},15.7);
+fin("m-proposito");
+</script></body></html>

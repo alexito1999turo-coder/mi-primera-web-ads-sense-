@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>academia-asturias</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
+<body>
+<div id="root" class="root" data-composition-id="m-academia-asturias" data-start="0" data-width="1080" data-height="1920" data-duration="16.5" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="16.5"></div>
+</div>
+<script src="assets/mundo.js"></script>
+<script>
+const O="#ff6418",P="#f6f2ea";
+const s1=sc(O,0,3.8);marca(s1,"CASO REAL · ACADEMIAS",INK);
+const a=[T(s1,"20",40,250,700,INK),T(s1,"min por alumno nuevo",80,880,96,P)];a.forEach(e=>fuera(e,2.4));
+// la pesa cae y todo tiembla
+const pe=I(s1,"pesa",300,1010,520,{css:"transform-origin:50% 100%"});[.36,1.29].forEach(t=>{tl.to(pe,{y:-330,rotation:-9,duration:.34,ease:"power2.out"},t).to(pe,{y:0,rotation:0,duration:.16,ease:"power4.in"},t+.34);tiembla(a,t+.5,26);tl.to(pe,{scaleY:.93,scaleX:1.05,duration:.05},t+.5).to(pe,{scaleY:1,scaleX:1,duration:.25,ease:"elastic.out(1.5,.4)"},t+.55)});tl.to(pe,{y:1100,duration:.25,ease:"power2.in"},2.2);
+T(s1,"Copiando",74,290,190,INK,{at:2.43,como:"izq"});T(s1,"a mano.",66,464,270,P,{at:2.89,como:"golpe"});
+const cl=caja(s1,"left:240px;top:800px;width:600px;height:800px;transform-origin:50% 0");cl.appendChild(I(cl,"carpeta",0,0,600));gsap.set(cl,{autoAlpha:0});tl.set(cl,{autoAlpha:1},2.36).fromTo(cl,{y:1200,rotation:16},{y:0,rotation:-3,duration:.3,ease:"back.out(1.3)"},2.36);
+[...Array(6)].forEach((_,i)=>{const e=caja(cl,`left:80px;top:${200+i*84}px;width:${[420,330,400,300,410,260][i]}px;height:14px;border-radius:7px;background:#6d6a72;transform-origin:0 50%`);tl.fromTo(e,{scaleX:0},{scaleX:1,duration:.15,ease:"none"},2.62+i*.14)});
+const s2=sc(P,3.5,8.2,2);tl.fromTo(s2,{x:-1080},{x:0,duration:.22,ease:"power4.out"},3.45);marca(s2,"RC15 ACADEMY · LAVIANA",INK);
+T(s2,"Una academia de Asturias",80,300,90,INK,{w:500,at:3.6});const cu=T(s2,"20 min",66,396,290,O);cuenta(cu,20,0,4.91,.62," min","power2.in");ver(cu,3.9);T(s2,"cada alta se registra sola",80,686,82,INK,{at:6.2});
+// hoja de cálculo que se rellena sola
+const X=[80,170,560,770],AW=[90,390,210,210];["","A","B","C"].forEach((x,i)=>caja(s2,`left:${X[i]}px;top:810px;width:${AW[i]}px;height:64px;background:${INK};color:${P};display:grid;place-items:center;font:500 30px 'Geist Mono'`,x));
+[...Array(7)].forEach((_,f)=>{const y=874+f*84,t=6.15+f*.21;const ce=X.map((x,i)=>caja(s2,`left:${x}px;top:${y}px;width:${AW[i]}px;height:85px;border:3px solid #cfc9bd;box-sizing:border-box;${i?"background:#fff":"background:#e7e1d5"};display:grid;place-items:center;font:500 30px 'Geist Mono';color:${INK}`,i?"":f+1));
+  const tx=[`Alumno ${f+1}`,`${[62,80,55,71,90,66,74][f]} kg`,"✓"].map((v,i)=>{const e=caja(s2,`left:${X[i+1]}px;top:${y}px;width:${AW[i+1]}px;height:85px;display:grid;place-items:center;font-weight:700;font-size:44px;letter-spacing:-.03em;color:${i===2?P:INK};background:${i===2?O:"#ffd9c4"}`,v);ver(e,t+.2+i*.04);return e});
+  const v=I(s2,"carpeta",0,0,170);gsap.set(v,{x:1150,y:300+f*60,rotation:30});tl.to(v,{x:250,y:y-40,rotation:-6,scale:.45,duration:.26,ease:"power2.in"},t);fuera(v,t+.26)});nota(s2,"Datos de ejemplo",80,1476,"#8a857b",6.2);
+const s3=sc(INK,8,12.7,3);tl.fromTo(s3,{y:-1920},{y:0,duration:.2,ease:"power4.in"},7.85);
+T(s3,"Ojo:",66,290,320,P,{at:8.03,como:"golpe"});T(s3,"casi no hace",80,636,126,P,{w:500,at:8.67});T(s3,"falta IA.",66,756,250,O,{at:9.24});
+const ba=caja(s3,"left:20px;top:1210px;width:1040px;height:360px");ba.appendChild(I(ba,"barra",0,0,1040));
+[["Make",74,10.74],["Hoja de cálculo",610,11.53]].forEach(([x,l,t])=>mete(caja(ba,`left:${l}px;top:-84px;background:${P};color:${INK};font-weight:700;font-size:54px;letter-spacing:-.04em;padding:14px 26px 22px;border-radius:18px;white-space:nowrap`,x),t,"cae"));
+tl.fromTo(ba,{y:900},{y:220,duration:.3,ease:"power3.out"},8.2).to(ba,{y:60,duration:.35,ease:"power1.inOut"},9.7).to(ba,{y:0,duration:.35,ease:"power2.out"},10.25).to(ba,{rotation:1.6,duration:.12,yoyo:true,repeat:7,ease:"sine.inOut"},10.8);nota(s3,"Fuente: BCL IA, proveedor de RC15 Academy (bclia.es)",80,1012,"#a9a6b0",8.6);
+const s4=sc(O,12.4,0,4);tl.fromTo(s4,{x:1080},{x:0,duration:.22,ease:"power4.out"},12.38);marca(s4,"@casosagentes",INK);
+const q=[T(s4,"¿Qué copias tú",80,300,122,INK,{w:500}),T(s4,"de un sitio",80,418,122,INK,{w:500,at:13.23}),T(s4,"a otro?",66,532,270,P,{at:13.77})];q.forEach(e=>fuera(e,14.44));T(s4,"Quítatelo",66,300,240,P,{at:14.48,como:"golpe"});T(s4,"esta semana.",66,520,240,INK,{at:15.05});
+// el dato que va y viene
+[80,600].forEach(x=>{const e=caja(s4,`left:${x}px;top:900px;width:390px;height:330px;border:12px solid ${INK};border-radius:30px`);tl.to(e,{autoAlpha:0,scale:.6,duration:.18},14.5)});
+const da=caja(s4,`left:120px;top:985px;width:310px;height:160px;border-radius:22px;background:${P};color:${INK};display:grid;place-items:center;font-weight:700;font-size:64px;letter-spacing:-.05em`,"el dato");[520,0,520,0].forEach((x,i)=>tl.to(da,{x,duration:.3,ease:"power3.inOut"},12.75+i*.4)),[0,1,2,3].forEach(i=>{tl.to(da,{y:-150,duration:.15,ease:"power2.out"},12.75+i*.4).to(da,{y:0,duration:.15,ease:"power2.in"},12.9+i*.4)});tl.to(da,{scale:0,rotation:220,duration:.22,ease:"power2.in"},14.48);
+const sb=I(s4,"silbato",190,860,720);ver(sb,14.5);tl.fromTo(sb,{scale:.2,rotation:-40},{scale:1,rotation:0,duration:.26,ease:"back.out(2)"},14.5);for(let k=0;k<8;k++)tl.to(sb,{rotation:k%2?-4:4,duration:.05,ease:"none"},14.8+k*.05);
+boton(s4,"Guarda este vídeo",1350,INK,P,15.5);
+const s5=sc(O,16.22,0,9);marca(s5,"CASO REAL · ACADEMIAS",INK);T(s5,"20",40,250,700,INK);T(s5,"min por alumno nuevo",80,880,96,P);I(s5,"pesa",300,1010,520);tl.fromTo(s5,{y:-1920},{y:0,duration:.22,ease:"bounce.out"},16.22);
+fin("m-academia-asturias");
+</script></body></html>

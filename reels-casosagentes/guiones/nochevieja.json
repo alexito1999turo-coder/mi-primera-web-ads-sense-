@@ -1,159 +1,313 @@
 {
-  "id": "nochevieja",
-  "fps": 30,
-  "bpm": 120,
-  "tempo": 1.12,
-  "sector": "HOSTELERÍA",
-  "frases": {
-    "gancho": "Nochevieja. El restaurante, lleno. |Y suena el teléfono.",
-    "dato": "En tres restaurantes de Madrid |lo coge una IA. Setenta y tres de cada cien |llamadas, |sin pasárselas a nadie.",
-    "ojo": "Ojo: |la cifra la da |quien |lo vende.",
-    "reto": "Esta noche, |cuenta las llamadas |que no cojas. |Mañana |decides."
+ "id": "nochevieja",
+ "fps": 30,
+ "bpm": 120,
+ "tempo": 1.12,
+ "sector": "HOSTELERÍA",
+ "frases": {
+  "gancho": "Nochevieja. El restaurante, lleno. |Y suena el teléfono.",
+  "dato": "En tres restaurantes de Madrid |lo coge una IA. Setenta y tres de cada cien |llamadas, |sin pasárselas a nadie.",
+  "ojo": "Ojo: |la cifra la da |quien |lo vende.",
+  "reto": "Esta noche, |cuenta las llamadas |que no cojas. |Mañana |decides."
+ },
+ "segmentos": [
+  {
+   "voz": "audio/nochevieja.mp3",
+   "de": 0.0,
+   "a": 4.318,
+   "en": 0.0
   },
-  "gancho": {
-    "a1": "Restaurante",
-    "a2": "lleno.",
-    "c1": "",
-    "c2": "",
-    "chip": "",
-    "b1": "Y suena",
-    "b2": "el teléfono.",
-    "objeto": "mesa",
-    "objeto2": "telefono",
-    "t2": 2.94,
-    "t3": 2.94
+  {
+   "voz": "audio/nochevieja.mp3",
+   "de": 4.866,
+   "a": 12.473,
+   "en": 4.0
   },
-  "dato": {
-    "marca": "21 SEP – 23 NOV 2026",
-    "a": "3 restaurantes de Madrid",
-    "tipo": "cuenta",
-    "sufijo": " %",
-    "final": "73 %",
-    "c": "sin pasar a nadie",
-    "total": 100,
-    "tope": 73,
-    "columnas": 10,
-    "leyenda": "1 punto = 1 de cada 100 llamadas",
-    "t": [
-      0.12,
-      1.6,
-      4.88,
-      5.6
-    ]
+  {
+   "voz": "audio/nochevieja.mp3",
+   "de": 12.9,
+   "a": 15.453,
+   "en": 11.0
   },
-  "ojo": {
-    "a": "la cifra la da",
-    "b": "quien lo vende.",
-    "matiz": "Lo raro pasa a una persona",
-    "fuente": "Fuente: NeoAttack, proveedor del grupo Puerto Noble (neoattack.com)",
-    "t": [
-      0.67,
-      1.56,
-      1.78
-    ]
-  },
-  "reto": {
-    "a": "Esta noche,",
-    "b": "cuenta las llamadas",
-    "c": "que no cojas.",
-    "g1": "Mañana",
-    "g2": "decides.",
-    "cta": "Envíaselo a tu socio →",
-    "objeto": "telefono",
-    "t": [
-      0.02,
-      0.74,
-      1.63,
-      2.78,
-      3.13
-    ]
-  },
-  "portada": {
-    "grande": "73 %",
-    "a": "de las llamadas,",
-    "b": "sin pasárselas",
-    "c": "a nadie.",
-    "objeto": "telefono"
-  },
-  "segmentos": [
-    {
-      "voz": "audio/nochevieja.mp3",
-      "de": 0.0,
-      "a": 4.318,
-      "en": 0.0
-    },
-    {
-      "voz": "audio/nochevieja.mp3",
-      "de": 4.866,
-      "a": 12.473,
-      "en": 4.0
-    },
-    {
-      "voz": "audio/nochevieja.mp3",
-      "de": 12.9,
-      "a": 15.453,
-      "en": 11.0
-    },
-    {
-      "voz": "audio/nochevieja.mp3",
-      "de": 15.864,
-      "a": 19.862,
-      "en": 13.5
-    }
+  {
+   "voz": "audio/nochevieja.mp3",
+   "de": 15.864,
+   "a": 19.862,
+   "en": 13.5
+  }
+ ],
+ "escenas": {
+  "gancho": 0.0,
+  "dato": 4.0,
+  "ojo": 11.0,
+  "reto": 13.5
+ },
+ "duracion": 18.0,
+ "efectos": [
+  [
+   "campana",
+   0.05,
+   0.55
   ],
-  "escenas": {
-    "gancho": 0.0,
-    "dato": 4.0,
-    "ojo": 11.0,
-    "reto": 13.5
-  },
-  "duracion": 18.0,
-  "efectos": [
-    [
-      "golpe",
-      0,
-      0.45
-    ],
-    [
-      "timbre",
-      3.44,
-      0.28
-    ],
-    [
-      "golpe",
-      3.54,
-      0.65
-    ],
-    [
-      "cuenta",
-      5.6,
-      0.11,
-      3.28
-    ],
-    [
-      "golpe",
-      8.879999999999999,
-      0.45
-    ],
-    [
-      "golpe",
-      12.56,
-      0.45
-    ],
-    [
-      "tic",
-      12.78,
-      0.3
-    ],
-    [
-      "golpe",
-      16.28,
-      0.7
-    ],
-    [
-      "barrido",
-      17.66,
-      0.3
-    ]
+  [
+   "campana",
+   1.05,
+   0.5
+  ],
+  [
+   "campana",
+   2.05,
+   0.45
+  ],
+  [
+   "timbre",
+   3.1,
+   0.3
+  ],
+  [
+   "timbre",
+   3.55,
+   0.28
+  ],
+  [
+   "barrido",
+   3.85,
+   0.35
+  ],
+  [
+   "golpe",
+   5.66,
+   0.5
+  ],
+  [
+   "burbuja",
+   7.6,
+   0.2
+  ],
+  [
+   "burbuja",
+   7.69,
+   0.2
+  ],
+  [
+   "burbuja",
+   7.78,
+   0.2
+  ],
+  [
+   "burbuja",
+   7.87,
+   0.2
+  ],
+  [
+   "burbuja",
+   7.96,
+   0.2
+  ],
+  [
+   "burbuja",
+   8.05,
+   0.2
+  ],
+  [
+   "burbuja",
+   8.14,
+   0.2
+  ],
+  [
+   "burbuja",
+   8.23,
+   0.2
+  ],
+  [
+   "burbuja",
+   8.32,
+   0.2
+  ],
+  [
+   "burbuja",
+   8.41,
+   0.2
+  ],
+  [
+   "burbuja",
+   8.5,
+   0.2
+  ],
+  [
+   "burbuja",
+   8.59,
+   0.2
+  ],
+  [
+   "burbuja",
+   8.68,
+   0.2
+  ],
+  [
+   "burbuja",
+   8.77,
+   0.2
+  ],
+  [
+   "burbuja",
+   8.86,
+   0.2
+  ],
+  [
+   "burbuja",
+   8.95,
+   0.2
+  ],
+  [
+   "golpe",
+   8.95,
+   0.55
+  ],
+  [
+   "golpe",
+   11.05,
+   0.6
+  ],
+  [
+   "golpe",
+   11.9,
+   0.3
+  ],
+  [
+   "barrido",
+   13.2,
+   0.3
+  ],
+  [
+   "campana",
+   14.32,
+   0.2,
+   1.2,
+   523
+  ],
+  [
+   "campana",
+   14.48,
+   0.2,
+   1.2,
+   523
+  ],
+  [
+   "campana",
+   14.64,
+   0.2,
+   1.2,
+   523
+  ],
+  [
+   "campana",
+   14.8,
+   0.2,
+   1.2,
+   523
+  ],
+  [
+   "campana",
+   14.96,
+   0.2,
+   1.2,
+   523
+  ],
+  [
+   "campana",
+   15.12,
+   0.2,
+   1.2,
+   523
+  ],
+  [
+   "campana",
+   15.28,
+   0.2,
+   1.2,
+   523
+  ],
+  [
+   "campana",
+   15.44,
+   0.2,
+   1.2,
+   523
+  ],
+  [
+   "campana",
+   15.6,
+   0.2,
+   1.2,
+   523
+  ],
+  [
+   "campana",
+   15.76,
+   0.2,
+   1.2,
+   523
+  ],
+  [
+   "campana",
+   15.92,
+   0.2,
+   1.2,
+   523
+  ],
+  [
+   "campana",
+   16.08,
+   0.2,
+   1.2,
+   523
+  ],
+  [
+   "golpe",
+   16.4,
+   0.7
+  ],
+  [
+   "campana",
+   17.72,
+   0.4,
+   0.3
   ]
+ ],
+ "musica": {
+  "raices": [
+   55,
+   65.4,
+   49,
+   58.27
+  ],
+  "bombo": "1000",
+  "palma": "0010",
+  "bajo": "1010",
+  "hat": "1111",
+  "arpegio": [
+   4,
+   5,
+   6,
+   8
+  ],
+  "timbre": "cristal",
+  "brillo": 0.13
+ },
+ "mundo": {
+  "bg": "#0b1233",
+  "tinta": "#f5efe4",
+  "acento": "#f3b52f",
+  "grande": "73 %",
+  "a": "de las llamadas,",
+  "b": "sin pasárselas",
+  "c": "a nadie.",
+  "img": [
+   "copa",
+   480,
+   1240,
+   560
+  ]
+ }
 }

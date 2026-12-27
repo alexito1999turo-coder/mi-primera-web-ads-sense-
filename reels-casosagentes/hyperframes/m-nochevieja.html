@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>nochevieja</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
+<body>
+<div id="root" class="root" data-composition-id="m-nochevieja" data-start="0" data-width="1080" data-height="1920" data-duration="18.0" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="18.0"></div>
+</div>
+<script src="assets/mundo.js"></script>
+<script>
+const N="#0b1233",G="#f3b52f";
+const confeti=(p,t0,d,cs)=>[...Array(64)].forEach(()=>{const x=az()*1080,y=az()*1920,e=caja(p,`left:${x}px;top:${y}px;width:${10+az()*16}px;height:${18+az()*20}px;background:${cs[Math.floor(az()*cs.length)]}`);tl.fromTo(e,{y:-260-az()*500,rotation:az()*360},{y:260+az()*500,x:az()*120-60,rotation:`+=${200+az()*500}`,duration:d,ease:"none"},t0)});
+const s1=sc(N,0,4.3);confeti(s1,0,4.3,[G,CREMA,"#8f8aa8"]);marca(s1,"CASO REAL · HOSTELERÍA",CREMA);
+const ca=I(s1,"campana",190,650,700,{css:"transform-origin:50% 6%"});for(let k=0;k<8;k++)tl.to(ca,{rotation:k%2?-15:15,duration:k?.5:.25,ease:"sine.inOut"},k?.25+(k-1)*.5:0);
+const a=T(s1,"Nochevieja.",74,300,220,G);T(s1,"Restaurante lleno.",80,506,106,CREMA,{w:500,at:1.29,out:3});fuera(a,3);
+T(s1,"Suena",74,290,150,CREMA,{w:500,at:3.02,como:"izq"});T(s1,"el teléfono.",72,424,220,G,{at:3.39,como:"golpe"});
+[[90,800,-14],[560,720,10],[610,1130,-8],[70,1220,12],[330,980,-4]].forEach(([x,y,r],i)=>{const e=caja(s1,`left:${x}px;top:${y}px;background:${G};color:${N};font-weight:700;font-size:112px;letter-spacing:-.05em;padding:8px 34px 20px;border-radius:26px;transform:rotate(${r}deg)`,"¡Ring!");ver(e,3.1+i*.16);tl.fromTo(e,{scale:.2},{scale:1,duration:.16,ease:"back.out(3)"},3.1+i*.16)});
+const s2=sc(G,3.95,11.2,2);marca(s2,"21 SEP – 23 NOV 2026",N);
+// telón que se abre
+const te=[0,1].map(i=>{const e=caja(raiz,`left:${i*540}px;top:0;width:541px;height:1920px;background:${N};z-index:3`);ver(e,3.95);tl.to(e,{x:i?560:-560,duration:.35,ease:"power3.inOut"},4);fuera(e,4.4);return e});
+T(s2,"3 restaurantes de Madrid",80,310,88,N,{w:500,at:4.25});T(s2,"Lo coge una IA.",74,410,170,N,{at:5.66,out:7.35});
+const ba=I(s2,"bandeja",-30,700,1000);tl.fromTo(ba,{x:-1100},{x:0,duration:.5,ease:"back.out(1.2)"},4.5).to(ba,{y:-26,duration:.5,ease:"sine.inOut",yoyo:true,repeat:3},5.05).to(ba,{x:-1150,duration:.35,ease:"power3.in"},7.05);
+const p73=T(s2,"73 %",68,430,290,N,{max:530});ver(p73,7.45);cuenta(p73,0,73,7.51,1.45," %");
+T(s2,"de las llamadas,",80,730,84,N,{w:500,at:8.94,max:520});T(s2,"sin pasárselas",80,830,84,N,{at:9.66,max:520});T(s2,"a nadie.",80,924,130,N,{at:10.44,max:520});
+// copa que se llena hasta el 73 %
+const co=caja(s2,"left:620px;top:640px",`<svg width="340" height="860" viewBox="0 0 340 860"><defs><clipPath id="cc"><path d="M40 20 L300 20 L262 470 Q250 560 170 575 Q90 560 78 470Z"/></clipPath></defs><g clip-path="url(#cc)"><rect width="340" height="600" fill="rgba(255,255,255,.28)"/><g id="li"><rect y="0" width="340" height="620" fill="${N}"/><path d="M0 0 Q85 -16 170 0 T340 0 V20 H0Z" fill="${CREMA}"/></g>${[...Array(16)].map((_,i)=>`<circle class="bu" cx="${70+az()*200}" cy="600" r="${5+az()*9}" fill="${CREMA}"/>`).join("")}</g><path d="M40 20 L300 20 L262 470 Q250 560 170 575 Q90 560 78 470Z" fill="none" stroke="${N}" stroke-width="13" stroke-linejoin="round"/><path d="M170 575V800M70 815 Q170 780 270 815" fill="none" stroke="${N}" stroke-width="15" stroke-linecap="round"/></svg>`);
+mete(co,7.2,"der");tl.fromTo("#li",{y:575},{y:170,duration:1.45,ease:"power1.inOut"},7.51);co.querySelectorAll(".bu").forEach((b,i)=>tl.fromTo(b,{y:0,opacity:0},{y:-400,opacity:1,duration:1.1,ease:"none",repeat:2},7.9+(i%8)*.14));
+const s3=sc(CREMA,11,13.6,3);tl.fromTo(s3,{clipPath:"circle(0% at 50% 60%)"},{clipPath:"circle(120% at 50% 60%)",duration:.25,ease:"power2.in"},10.95);
+T(s3,"Ojo:",66,290,320,N,{at:11.05,como:"golpe"});T(s3,"la cifra la da",80,640,122,N,{w:500,at:11.73});T(s3,"quien lo vende.",74,756,190,"#c98500",{at:12.6});nota(s3,"Fuente: NeoAttack, proveedor del grupo Puerto Noble (neoattack.com)",80,960,N,11.6);
+[[60,1130,430,0],[420,1070,540,.14],[800,1190,300,.26]].forEach(([x,y,w,d])=>{const e=I(s3,"uvas",x,y,w);tl.fromTo(e,{y:-1700,rotation:-30},{y:0,rotation:az()*20-10,duration:.75,ease:"bounce.out"},11.15+d)});
+const s4=sc(N,13.5,0,4);tl.fromTo(s4,{y:-1920},{y:0,duration:.25,ease:"power4.out"},13.4);marca(s4,"@casosagentes",CREMA);
+T(s4,"Esta noche,",80,300,112,CREMA,{w:500});T(s4,"cuenta las llamadas",80,412,112,CREMA,{w:500,at:14.3});T(s4,"que no cojas.",74,524,190,G,{at:15.19});
+// doce uvas en círculo: cae una por campanada
+const nu=caja(s4,`left:340px;top:930px;width:400px;text-align:center;color:${G};font-weight:700;font-size:300px;letter-spacing:-.06em;line-height:1`,"0");cuenta(nu,0,12,14.3,1.92,"","none");
+[...Array(12)].forEach((_,i)=>{const an=i/12*Math.PI*2-Math.PI/2,e=caja(s4,`left:${540+330*Math.cos(an)-58}px;top:${1080+330*Math.sin(an)-58}px;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#f4f4f4 0,#8d8d92 26%,#3a3a40 72%,#1d1d22 100%);box-shadow:inset 0 0 0 3px #111`);tl.fromTo(e,{scale:0},{scale:1,duration:.2,ease:"back.out(2)"},13.65+i*.03);tl.to(e,{y:900,rotation:90,duration:.4,ease:"power2.in"},14.32+i*.16)});
+const s5=sc(G,16.2,0,5);tl.fromTo(s5,{clipPath:"circle(0px at 540px 1900px)"},{clipPath:"circle(2300px at 540px 1900px)",duration:.38,ease:"power2.in"},16.18);marca(s5,"@casosagentes",N);
+T(s5,"Mañana",66,300,250,N,{at:16.4});T(s5,"decides.",66,520,250,CREMA,{at:16.69});const cp=I(s5,"copa",300,800,480);tl.fromTo(cp,{y:900,rotation:14},{y:0,rotation:0,duration:.4,ease:"back.out(1.5)"},16.35);boton(s5,"Envíaselo a tu socio →",1370,N,CREMA,16.95);
+const s6=sc(N,17.7,0,9);confeti(s6,17.7,4.3,[G,CREMA,"#8f8aa8"]);marca(s6,"CASO REAL · HOSTELERÍA",CREMA);I(s6,"campana",190,650,700);T(s6,"Nochevieja.",74,300,220,G);tl.fromTo(s6,{clipPath:"circle(0px at 540px 700px)"},{clipPath:"circle(1500px at 540px 700px)",duration:.26,ease:"power2.in"},17.7);
+fin("m-nochevieja");
+</script></body></html>

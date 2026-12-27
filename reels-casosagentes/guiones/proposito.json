@@ -1,161 +1,282 @@
 {
-  "id": "proposito",
-  "fps": 30,
-  "bpm": 120,
-  "tempo": 1.12,
-  "sector": "=ANTES DE EMPEZAR",
-  "frases": {
-    "gancho": "¿Propósito para dos mil veintisiete? |No contrates una IA.",
-    "dato": "Todavía. Primero, |siete |días |apuntando cada tarea que repites.",
-    "ojo": "Ojo: |empieza por |la aburrida. |Y que se pueda deshacer.",
-    "reto": "¿Cuál es |la primera |de tu lista? |Escríbela. |Te busco un caso real."
+ "id": "proposito",
+ "fps": 30,
+ "bpm": 120,
+ "tempo": 1.12,
+ "sector": "=ANTES DE EMPEZAR",
+ "frases": {
+  "gancho": "¿Propósito para dos mil veintisiete? |No contrates una IA.",
+  "dato": "Todavía. Primero, |siete |días |apuntando cada tarea que repites.",
+  "ojo": "Ojo: |empieza por |la aburrida. |Y que se pueda deshacer.",
+  "reto": "¿Cuál es |la primera |de tu lista? |Escríbela. |Te busco un caso real."
+ },
+ "segmentos": [
+  {
+   "voz": "audio/proposito.mp3",
+   "de": 0.0,
+   "a": 3.838,
+   "en": 0.0
   },
-  "gancho": {
-    "a1": "¿Propósito",
-    "a2": "2027?",
-    "c1": "",
-    "c2": "",
-    "chip": "",
-    "b1": "No contrates",
-    "b2": "una IA.",
-    "objeto": "reloj",
-    "objeto2": "ordenador",
-    "t2": 2.08,
-    "t3": 2.08
+  {
+   "voz": "audio/proposito.mp3",
+   "de": 4.18,
+   "a": 9.078,
+   "en": 3.5
   },
-  "dato": {
-    "marca": "ANTES DE PAGAR NADA",
-    "a": "Todavía. Primero,",
-    "tipo": "cuenta",
-    "sufijo": " días",
-    "final": "7 días",
-    "c": "apunta lo que repites",
-    "total": 7,
-    "tope": 7,
-    "columnas": 7,
-    "leyenda": "",
-    "t": [
-      0.12,
-      1.85,
-      2.21,
-      2.49
-    ],
-    "objeto": "libreta"
+  {
+   "voz": "audio/proposito.mp3",
+   "de": 9.54,
+   "a": 13.351,
+   "en": 8.0
   },
-  "ojo": {
-    "a": "empieza por",
-    "b": "la aburrida.",
-    "matiz": "Y que se pueda deshacer",
-    "fuente": "Consejo de CasosAgentes. Aquí no hay cifra que demostrar",
-    "t": [
-      0.57,
-      1.35,
-      2.28
-    ]
-  },
-  "reto": {
-    "a": "¿Cuál es",
-    "b": "la primera",
-    "c": "de tu lista?",
-    "g1": "Escríbela.",
-    "g2": "Te busco un caso real.",
-    "cta": "Coméntala aquí abajo ↓",
-    "objeto": "libreta",
-    "t": [
-      0.02,
-      0.24,
-      0.67,
-      1.53,
-      2.46
-    ]
-  },
-  "portada": {
-    "grande": "2027",
-    "a": "No contrates una IA.",
-    "b": "Primero, apunta",
-    "c": "7 días.",
-    "objeto": "reloj"
-  },
-  "segmentos": [
-    {
-      "voz": "audio/proposito.mp3",
-      "de": 0.0,
-      "a": 3.838,
-      "en": 0.0
-    },
-    {
-      "voz": "audio/proposito.mp3",
-      "de": 4.18,
-      "a": 9.078,
-      "en": 3.5
-    },
-    {
-      "voz": "audio/proposito.mp3",
-      "de": 9.54,
-      "a": 13.351,
-      "en": 8.0
-    },
-    {
-      "voz": "audio/proposito.mp3",
-      "de": 13.821,
-      "a": 17.808,
-      "en": 11.5
-    }
+  {
+   "voz": "audio/proposito.mp3",
+   "de": 13.821,
+   "a": 17.808,
+   "en": 11.5
+  }
+ ],
+ "escenas": {
+  "gancho": 0.0,
+  "dato": 3.5,
+  "ojo": 8.0,
+  "reto": 11.5
+ },
+ "duracion": 16.0,
+ "efectos": [
+  [
+   "tecla",
+   0.13,
+   0.4
   ],
-  "escenas": {
-    "gancho": 0.0,
-    "dato": 3.5,
-    "ojo": 8.0,
-    "reto": 11.5
-  },
-  "duracion": 16.0,
-  "efectos": [
-    [
-      "golpe",
-      0,
-      0.45
-    ],
-    [
-      "reloj",
-      0,
-      0.28,
-      2.1
-    ],
-    [
-      "golpe",
-      2.68,
-      0.65
-    ],
-    [
-      "cuenta",
-      5.35,
-      0.11,
-      0.36
-    ],
-    [
-      "golpe",
-      5.71,
-      0.45
-    ],
-    [
-      "golpe",
-      9.35,
-      0.45
-    ],
-    [
-      "tic",
-      10.28,
-      0.3
-    ],
-    [
-      "golpe",
-      13.03,
-      0.7
-    ],
-    [
-      "barrido",
-      15.66,
-      0.3
-    ]
+  [
+   "tecla",
+   0.39,
+   0.4
+  ],
+  [
+   "tecla",
+   0.65,
+   0.4
+  ],
+  [
+   "tecla",
+   0.91,
+   0.4
+  ],
+  [
+   "tecla",
+   1.17,
+   0.4
+  ],
+  [
+   "tecla",
+   1.43,
+   0.4
+  ],
+  [
+   "tecla",
+   1.69,
+   0.4
+  ],
+  [
+   "tecla",
+   1.95,
+   0.4
+  ],
+  [
+   "barrido",
+   2.3,
+   0.35
+  ],
+  [
+   "metal",
+   3.0,
+   0.6
+  ],
+  [
+   "rasgar",
+   3.4,
+   0.3
+  ],
+  [
+   "golpe",
+   3.55,
+   0.5
+  ],
+  [
+   "golpe",
+   5.41,
+   0.55
+  ],
+  [
+   "rasgar",
+   5.72,
+   0.45
+  ],
+  [
+   "rasgar",
+   5.99,
+   0.45
+  ],
+  [
+   "rasgar",
+   6.26,
+   0.45
+  ],
+  [
+   "rasgar",
+   6.53,
+   0.45
+  ],
+  [
+   "rasgar",
+   6.8,
+   0.45
+  ],
+  [
+   "rasgar",
+   7.07,
+   0.45
+  ],
+  [
+   "barrido",
+   7.7,
+   0.3
+  ],
+  [
+   "golpe",
+   8.05,
+   0.6
+  ],
+  [
+   "burbuja",
+   9.7,
+   0.16,
+   430
+  ],
+  [
+   "burbuja",
+   9.76,
+   0.16,
+   402
+  ],
+  [
+   "burbuja",
+   9.82,
+   0.16,
+   374
+  ],
+  [
+   "burbuja",
+   9.88,
+   0.16,
+   346
+  ],
+  [
+   "burbuja",
+   9.94,
+   0.16,
+   318
+  ],
+  [
+   "burbuja",
+   10.0,
+   0.16,
+   290
+  ],
+  [
+   "burbuja",
+   10.06,
+   0.16,
+   262
+  ],
+  [
+   "burbuja",
+   10.12,
+   0.16,
+   234
+  ],
+  [
+   "burbuja",
+   10.18,
+   0.16,
+   206
+  ],
+  [
+   "burbuja",
+   10.24,
+   0.16,
+   178
+  ],
+  [
+   "barrido",
+   10.5,
+   0.4
+  ],
+  [
+   "tic",
+   11.05,
+   0.3
+  ],
+  [
+   "lapiz",
+   11.9,
+   0.26,
+   1.1
+  ],
+  [
+   "golpe",
+   13.09,
+   0.65
+  ],
+  [
+   "golpe",
+   14.02,
+   0.35
+  ],
+  [
+   "burbuja",
+   14.6,
+   0.3
+  ],
+  [
+   "rasgar",
+   15.7,
+   0.35
   ]
+ ],
+ "musica": {
+  "raices": [
+   49,
+   55,
+   65.4,
+   49
+  ],
+  "bombo": "1011",
+  "palma": "0100",
+  "bajo": "0110",
+  "arpegio": [
+   8,
+   10,
+   12
+  ],
+  "timbre": "marimba",
+  "brillo": 0.17
+ },
+ "mundo": {
+  "bg": "#d3f4dd",
+  "tinta": "#101014",
+  "acento": "#0a7d4b",
+  "grande": "2027",
+  "a": "No contrates una IA.",
+  "b": "Primero, apunta",
+  "c": "7 días.",
+  "img": [
+   "robot",
+   560,
+   1140,
+   420
+  ]
+ }
 }

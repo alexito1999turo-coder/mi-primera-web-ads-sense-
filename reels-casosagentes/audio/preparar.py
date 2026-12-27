@@ -29,6 +29,12 @@ for i, e in enumerate(esc):
     fin = min(fin, cola); g["segmentos"].append({"voz": mp3, "de": round(de, 3), "a": round(fin, 3), "en": en}); g["escenas"][e] = en
     rel[e] = [round((W[q]["start"] - de) / T - .06, 2) for q in m]; dur = (fin - de) / T
     if i < 3: en = math.ceil((en + dur - .1) / .5) * .5
+g["duracion"] = math.ceil((en + dur + .75) / .5) * .5
+if "mundo" in g:                          # mundo propio: tiempos y efectos se escriben a mano; aquí, la chuleta
+    for w in W:
+        for q in g["segmentos"]:
+            if q["de"] - .06 <= w["start"] < q["a"]: print(f"{w['text']}@{q['en'] + (w['start'] - q['de']) / T:.2f}", end=" "); break
+    p.write_text(json.dumps(g, ensure_ascii=False, indent=1) + "\n"); print("\n", g["duracion"], g["escenas"]); sys.exit()
 G, D, O, X = (rel[e] for e in esc)
 g["gancho"].update(t2=G[0], t3=G[-1]); g["dato"]["t"] = [.12, *D]; g["ojo"]["t"] = O; g["reto"]["t"] = [.02, *X]
 g["duracion"] = math.ceil((en + dur + .75) / .5) * .5; E = g["escenas"]; ob = g["gancho"]["objeto"]

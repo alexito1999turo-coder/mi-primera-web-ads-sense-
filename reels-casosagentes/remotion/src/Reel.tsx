@@ -33,12 +33,12 @@ const useMuelle = (t: number, damping = 13, stiffness = 190) => {
 const Rejilla = ({ color }: { color: string }) => (
   <AbsoluteFill style={{ opacity: 0.07, backgroundImage: `linear-gradient(${color} 1px,transparent 1px),linear-gradient(90deg,${color} 1px,transparent 1px)`, backgroundSize: "120px 120px", backgroundPosition: "0 -1px" }} />
 );
-const Marca = ({ texto }: { texto: string }) => (
+export const Marca = ({ texto }: { texto: string }) => (
   <div style={{ position: "absolute", left: 80, top: 236, display: "flex", alignItems: "center", gap: 20, font: `500 27px "${MONO}"`, letterSpacing: ".06em", whiteSpace: "nowrap" }}>
     <b style={{ display: "grid", placeItems: "center", width: 58, height: 58, border: "3px solid currentColor", fontSize: 25, letterSpacing: 0, boxSizing: "border-box" }}>CA</b>{texto}
   </div>
 );
-const Linea = ({ y, size, peso = 500, t = -1, color, children, estilo }: { y: number; size: number; peso?: number; t?: number; color?: string; children: ReactNode; estilo?: CSSProperties }) => {
+export const Linea = ({ y, size, peso = 500, t = -1, color, children, estilo }: { y: number; size: number; peso?: number; t?: number; color?: string; children: ReactNode; estilo?: CSSProperties }) => {
   const m = useMuelle(t);
   return <div style={{ position: "absolute", left: 80, top: y, whiteSpace: "nowrap", fontFamily: SANS, fontWeight: peso, fontSize: size, lineHeight: 0.95, letterSpacing: peso > 600 ? "-.06em" : "-.05em", wordSpacing: ".09em", color, opacity: t < 0 ? 1 : interpolate(m, [0, 0.35], [0, 1], L), transform: t < 0 ? undefined : `translateY(${(1 - m) * size * 0.7}px)`, ...estilo }}>{children}</div>;
 };
@@ -52,7 +52,7 @@ const Disco = ({ x, y, dur = 0.3, children }: { x: number; y: number; dur?: numb
 };
 
 /** Ancho real del texto, para que las palabras gigantes llenen siempre la misma caja. */
-const ajusta = (texto: string, max: number, ancho = 880, peso = 700) => {
+export const ajusta = (texto: string, max: number, ancho = 880, peso = 700) => {
   if (typeof document === "undefined") return max;
   const c = document.createElement("canvas").getContext("2d")!;
   c.font = `${peso} 100px "${SANS}"`; c.letterSpacing = peso > 600 ? "-6px" : "-4.5px";

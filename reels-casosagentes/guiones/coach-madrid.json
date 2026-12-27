@@ -1,159 +1,297 @@
 {
-  "id": "coach-madrid",
-  "fps": 30,
-  "bpm": 120,
-  "tempo": 1.12,
-  "sector": "AUTÓNOMOS",
-  "frases": {
-    "gancho": "Una hora al día, por cada cliente. |Ahora, un minuto.",
-    "dato": "Es coach en Madrid. |Buscaba a mano ofertas de empleo |para cada cliente. |Ahora las busca la IA.",
-    "ojo": "Ojo: |lo cuenta |ella misma. |Y a veces aún paga a un ingeniero.",
-    "reto": "¿Qué buscas tú |a mano |todos los días? |Escríbelo. |Te busco un caso real."
+ "id": "coach-madrid",
+ "fps": 30,
+ "bpm": 120,
+ "tempo": 1.12,
+ "sector": "AUTÓNOMOS",
+ "frases": {
+  "gancho": "Una hora al día, por cada cliente. |Ahora, un minuto.",
+  "dato": "Es coach en Madrid. |Buscaba a mano ofertas de empleo |para cada cliente. |Ahora las busca la IA.",
+  "ojo": "Ojo: |lo cuenta |ella misma. |Y a veces aún paga a un ingeniero.",
+  "reto": "¿Qué buscas tú |a mano |todos los días? |Escríbelo. |Te busco un caso real."
+ },
+ "segmentos": [
+  {
+   "voz": "audio/coach-madrid.mp3",
+   "de": 0.0,
+   "a": 3.993,
+   "en": 0.0
   },
-  "gancho": {
-    "a1": "Por cada cliente,",
-    "a2": "1 hora.",
-    "c1": "",
-    "c2": "",
-    "chip": "",
-    "b1": "Ahora,",
-    "b2": "1 minuto.",
-    "objeto": "reloj",
-    "objeto2": "ordenador",
-    "t2": 2.51,
-    "t3": 2.51
+  {
+   "voz": "audio/coach-madrid.mp3",
+   "de": 4.584,
+   "a": 11.623,
+   "en": 3.5
   },
-  "dato": {
-    "marca": "COACH DE CARRERA · MADRID",
-    "a": "Buscaba ofertas a mano",
-    "tipo": "cuenta",
-    "sufijo": " min",
-    "final": "60 min",
-    "c": "al día, por cliente",
-    "total": 60,
-    "columnas": 10,
-    "leyenda": "1 punto = 1 minuto",
-    "t": [
-      0.12,
-      1.56,
-      3.49,
-      4.99
-    ]
+  {
+   "voz": "audio/coach-madrid.mp3",
+   "de": 11.94,
+   "a": 16.95,
+   "en": 10.0
   },
-  "ojo": {
-    "a": "lo cuenta",
-    "b": "ella misma.",
-    "matiz": "Y a veces aún paga a un ingeniero",
-    "fuente": "Fuente: Christina Puder en Business Insider, 21 feb 2026",
-    "t": [
-      0.64,
-      1.35,
-      2.35
-    ]
-  },
-  "reto": {
-    "a": "¿Qué buscas tú",
-    "b": "a mano",
-    "c": "todos los días?",
-    "g1": "Escríbelo.",
-    "g2": "Te busco un caso real.",
-    "cta": "Coméntalo aquí abajo ↓",
-    "objeto": "ordenador",
-    "t": [
-      0.02,
-      0.7,
-      1.17,
-      2.35,
-      3.17
-    ]
-  },
-  "portada": {
-    "grande": "1 min",
-    "a": "para un trabajo",
-    "b": "que costaba",
-    "c": "1 hora.",
-    "objeto": "reloj"
-  },
-  "segmentos": [
-    {
-      "voz": "audio/coach-madrid.mp3",
-      "de": 0.0,
-      "a": 3.993,
-      "en": 0.0
-    },
-    {
-      "voz": "audio/coach-madrid.mp3",
-      "de": 4.584,
-      "a": 11.623,
-      "en": 3.5
-    },
-    {
-      "voz": "audio/coach-madrid.mp3",
-      "de": 11.94,
-      "a": 16.95,
-      "en": 10.0
-    },
-    {
-      "voz": "audio/coach-madrid.mp3",
-      "de": 17.424,
-      "a": 22.546,
-      "en": 14.5
-    }
+  {
+   "voz": "audio/coach-madrid.mp3",
+   "de": 17.424,
+   "a": 22.546,
+   "en": 14.5
+  }
+ ],
+ "escenas": {
+  "gancho": 0.0,
+  "dato": 3.5,
+  "ojo": 10.0,
+  "reto": 14.5
+ },
+ "duracion": 20.0,
+ "efectos": [
+  [
+   "reloj",
+   0,
+   0.3,
+   2.4
   ],
-  "escenas": {
-    "gancho": 0.0,
-    "dato": 3.5,
-    "ojo": 10.0,
-    "reto": 14.5
-  },
-  "duracion": 20.0,
-  "efectos": [
-    [
-      "golpe",
-      0,
-      0.45
-    ],
-    [
-      "reloj",
-      0,
-      0.28,
-      2.5
-    ],
-    [
-      "golpe",
-      3.11,
-      0.65
-    ],
-    [
-      "cuenta",
-      5.0600000000000005,
-      0.11,
-      1.93
-    ],
-    [
-      "golpe",
-      6.99,
-      0.45
-    ],
-    [
-      "golpe",
-      11.35,
-      0.45
-    ],
-    [
-      "tic",
-      12.35,
-      0.3
-    ],
-    [
-      "golpe",
-      16.85,
-      0.7
-    ],
-    [
-      "barrido",
-      19.66,
-      0.3
-    ]
+  [
+   "barrido",
+   2.3,
+   0.4
+  ],
+  [
+   "golpe",
+   3.1,
+   0.7
+  ],
+  [
+   "barrido",
+   3.3,
+   0.3
+  ],
+  [
+   "reloj",
+   4.4,
+   0.18,
+   4
+  ],
+  [
+   "foto",
+   8.66,
+   0.35
+  ],
+  [
+   "foto",
+   8.8,
+   0.35
+  ],
+  [
+   "foto",
+   8.94,
+   0.35
+  ],
+  [
+   "foto",
+   9.08,
+   0.35
+  ],
+  [
+   "foto",
+   9.22,
+   0.35
+  ],
+  [
+   "golpe",
+   9.34,
+   0.65
+  ],
+  [
+   "foto",
+   9.36,
+   0.35
+  ],
+  [
+   "golpe",
+   10.05,
+   0.6
+  ],
+  [
+   "golpe",
+   11.41,
+   0.4
+  ],
+  [
+   "metal",
+   12.75,
+   0.35
+  ],
+  [
+   "barrido",
+   14.1,
+   0.3
+  ],
+  [
+   "tecla",
+   15.26,
+   0.4
+  ],
+  [
+   "tecla",
+   15.318,
+   0.4
+  ],
+  [
+   "tecla",
+   15.376,
+   0.4
+  ],
+  [
+   "tecla",
+   15.434,
+   0.4
+  ],
+  [
+   "tecla",
+   15.492,
+   0.4
+  ],
+  [
+   "tecla",
+   15.55,
+   0.4
+  ],
+  [
+   "tecla",
+   15.608,
+   0.4
+  ],
+  [
+   "tecla",
+   15.666,
+   0.4
+  ],
+  [
+   "tecla",
+   15.724,
+   0.4
+  ],
+  [
+   "tecla",
+   15.782,
+   0.4
+  ],
+  [
+   "tecla",
+   15.84,
+   0.4
+  ],
+  [
+   "tecla",
+   15.898,
+   0.4
+  ],
+  [
+   "tecla",
+   15.956,
+   0.4
+  ],
+  [
+   "tecla",
+   16.014,
+   0.4
+  ],
+  [
+   "tecla",
+   16.072,
+   0.4
+  ],
+  [
+   "tecla",
+   16.13,
+   0.4
+  ],
+  [
+   "tecla",
+   16.188,
+   0.4
+  ],
+  [
+   "tecla",
+   16.246,
+   0.4
+  ],
+  [
+   "tecla",
+   16.304,
+   0.4
+  ],
+  [
+   "tecla",
+   16.362,
+   0.4
+  ],
+  [
+   "tecla",
+   16.42,
+   0.4
+  ],
+  [
+   "golpe",
+   16.91,
+   0.65
+  ],
+  [
+   "burbuja",
+   17.95,
+   0.35,
+   480
+  ],
+  [
+   "burbuja",
+   18.08,
+   0.35,
+   570
+  ],
+  [
+   "burbuja",
+   18.21,
+   0.35,
+   660
+  ],
+  [
+   "barrido",
+   19.5,
+   0.3
   ]
+ ],
+ "musica": {
+  "raices": [
+   55,
+   73.42,
+   82.41,
+   49
+  ],
+  "bombo": "1000",
+  "palma": "0101",
+  "bajo": "1111",
+  "hat": "1111",
+  "arpegio": [
+   2,
+   2.38,
+   3
+  ],
+  "timbre": "contrabajo",
+  "brillo": 0.16
+ },
+ "mundo": {
+  "bg": "#ffd029",
+  "tinta": "#101014",
+  "acento": "#101014",
+  "grande": "1 min",
+  "a": "para un trabajo",
+  "b": "que costaba",
+  "c": "1 hora.",
+  "img": [
+   "lupa",
+   330,
+   1200,
+   820
+  ]
+ }
 }

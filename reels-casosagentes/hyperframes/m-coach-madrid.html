@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>coach-madrid</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
+<body>
+<div id="root" class="root" data-composition-id="m-coach-madrid" data-start="0" data-width="1080" data-height="1920" data-duration="20.0" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="20.0"></div>
+</div>
+<script src="assets/mundo.js"></script>
+<script>
+const Y="#ffd029",W="#ffffff";
+const s1=sc(Y,0,3.8);const m1=marca(s1,"CASO REAL · AUTÓNOMOS",INK);const re=I(s1,"arena",330,690,440,{css:"transform-origin:50% 50%"});
+const g=[T(s1,"1 hora",62,290,320,INK),T(s1,"al día, por cada cliente",80,590,88,INK,{w:500})];g.forEach(e=>fuera(e,2.5));
+tl.fromTo(re,{rotation:-3},{rotation:3,duration:1.2,ease:"sine.inOut",yoyo:true,repeat:1},0);
+// el reloj se da la vuelta y se apaga la luz
+tl.to(re,{rotation:180,scale:.42,y:330,duration:.32,ease:"back.inOut(1.4)"},2.4);const ne=caja(s1,`inset:0;background:${INK};z-index:-1`);tl.set(s1,{backgroundColor:INK},2.55).set(m1,{color:Y},2.55);ver(ne,2.55);
+T(s1,"Ahora,",80,290,140,W,{w:500,at:2.57,como:"izq"});T(s1,"1 minuto.",62,430,260,Y,{at:3.1,como:"golpe"});
+const s2=sc(W,3.5,10.2,2);tl.fromTo(s2,{clipPath:"circle(0px at 540px 1200px)"},{clipPath:"circle(1500px at 540px 1200px)",duration:.28,ease:"power2.in"},3.45);
+// muro de anuncios que la lupa recorre
+const mu=caja(s2,"left:0;top:560px;width:1080px"),TI=["Product manager","Jefa de producto","Product owner","Responsable de app","PM júnior","Dirección de producto"];const AN=[];
+[...Array(24)].forEach((_,i)=>{const e=caja(mu,`left:${60+(i%2)*490}px;top:${Math.floor(i/2)*236}px;width:470px;height:212px;border:4px solid ${INK};padding:22px 26px;background:#fff;color:${INK}`,`<div style="font-weight:700;font-size:42px;letter-spacing:-.04em;white-space:nowrap">${TI[(i*5+Math.floor(i/3))%6]}</div>`+[92,78,64].map(w=>`<i style="display:block;height:10px;width:${w}%;background:#c9c7c0;margin-top:17px;border-radius:5px"></i>`).join(""));AN.push(e)});
+tl.fromTo(mu,{y:40},{y:-560,duration:5,ease:"none"},3.5).to(mu,{y:-1500,duration:1,ease:"power2.inOut"},8.55);
+const ban=caja(s2,`left:0;top:0;width:1080px;height:600px;background:${Y};border-bottom:8px solid ${INK}`);marca(ban,"COACH DE CARRERA · MADRID",INK);
+const b1=[T(ban,"Buscaba",80,300,110,INK,{w:500}),T(ban,"ofertas a mano",72,408,180,INK,{at:5.12})];b1.forEach(e=>fuera(e,8.5));T(ban,"Ahora las busca",80,300,110,INK,{w:500,at:8.55,como:"izq"});T(ban,"la IA.",70,396,190,INK,{at:9.34,como:"golpe"});
+const lu=I(s2,"lupa",0,0,760);gsap.set(lu,{x:1200,y:700});[[140,700,4.4],[420,900,5.2],[60,1000,5.9],[400,680,6.6],[90,820,7.3],[430,1000,8]].forEach(([x,y,t])=>tl.to(lu,{x,y,duration:.62,ease:"sine.inOut"},t-.4));
+[[60,640],[440,760],[120,980],[460,1040],[90,720],[420,900]].forEach(([x,y],i)=>tl.to(lu,{x,y,rotation:i%2?8:-6,duration:.13,ease:"power2.inOut"},8.56+i*.15));[12,15,16,19,20,23].forEach((k,i)=>tl.to(AN[k],{backgroundColor:Y,scale:1.05,duration:.1},8.66+i*.14));
+const re2=caja(s2,`left:80px;top:1390px;background:${INK};color:${Y};font-weight:700;font-size:96px;letter-spacing:-.05em;padding:10px 34px 24px;border-radius:24px;line-height:1`,"0 min");ver(re2,4.6);cuenta(re2,0,60,5.12,3.2," min");tl.set(re2,{textContent:"1 min"},9.3);tl.fromTo(re2,{scale:1.5},{scale:1,duration:.25,ease:"back.out(2)",immediateRender:false},9.3);mete(caja(s2,`left:600px;top:1420px;background:${INK};color:#fff;font:500 28px "Geist Mono";padding:14px 22px;border-radius:12px`,"Anuncios de ejemplo"),4.6);
+const s3=sc(INK,9.95,14.7,3);tl.fromTo(s3,{clipPath:"inset(50% 0 50% 0)"},{clipPath:"inset(0% 0 0% 0)",duration:.22,ease:"power3.inOut"},9.88);
+const co=caja(s3,`left:560px;top:120px;color:${Y};font-weight:700;font-size:900px;line-height:1;letter-spacing:-.08em;height:440px;overflow:hidden`,"”");tl.fromTo(co,{y:-600},{y:0,duration:.4,ease:"bounce.out"},10.05);
+T(s3,"Ojo:",66,290,300,W,{at:10.05,como:"golpe"});T(s3,"lo cuenta",80,640,130,W,{w:500,at:10.7});T(s3,"ella misma.",70,764,210,Y,{at:11.41});
+const he=I(s3,"herramientas",560,1020,420);tl.fromTo(he,{rotation:-200,scale:.2,x:500},{rotation:0,scale:1,x:0,duration:.45,ease:"back.out(1.4)"},12.45);ver(he,12.45);tl.to(he,{rotation:14,duration:.18,ease:"sine.inOut",yoyo:true,repeat:5},13.2);
+["Y a veces","aún paga a un","ingeniero."].forEach((x,i)=>T(s3,x,80,1040+i*88,82,W,{at:[12.41,13.05,13.95][i],w:i===2?700:500,max:480}));nota(s3,"Fuente: Christina Puder en Business Insider, 21 feb 2026",80,1420,"#a9a6b0",10.6);
+const s4=sc(Y,14.4,0,4);tl.fromTo(s4,{clipPath:"circle(0px at 850px 640px)"},{clipPath:"circle(1700px at 850px 640px)",duration:.28,ease:"power2.in"},14.36);marca(s4,"@casosagentes",INK);
+const z=T(s4,"¿Qué buscas tú",80,310,140,INK);fuera(z,16.88);T(s4,"Escríbelo.",66,290,250,INK,{at:16.91,como:"golpe"});
+// buscador que se teclea solo
+caja(s4,`left:80px;top:560px;width:900px;height:150px;border:8px solid ${INK};border-radius:75px;background:#fff`,`<svg style="position:absolute;right:34px;top:26px" width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>`);
+const te=caja(s4,`left:130px;top:594px;color:${INK};font-weight:600;font-size:66px;letter-spacing:-.04em;white-space:pre;line-height:1.1`,"");const F="a mano todos los días";[...F].forEach((_,i)=>tl.set(te,{textContent:F.slice(0,i+1)+"|"},15.26+i*.058));te.textContent="|";tl.set(te,{textContent:"tu tarea|"},16.95);
+T(s4,"Te busco un caso real.",80,770,110,INK,{at:17.73});const pe=I(s4,"periodicos",170,1010,740);tl.fromTo(pe,{y:1000},{y:0,duration:.35,ease:"back.out(1.3)"},14.6);
+[0,1,2].forEach(i=>{const e=caja(s4,`left:${80+i*304}px;top:920px;width:288px;height:190px;background:#fff;border:6px solid ${INK};border-radius:20px;padding:24px`,`<b style="font-size:38px;letter-spacing:-.04em">Caso real</b>`+[90,70,80].map(w=>`<i style="display:block;height:10px;width:${w}%;background:#c9c7c0;margin-top:16px;border-radius:5px"></i>`).join(""));mete(e,17.95+i*.13)});
+boton(s4,"Coméntalo aquí abajo ↓",1360,INK,Y,18.7);
+const s5=sc(Y,19.7,0,9);marca(s5,"CASO REAL · AUTÓNOMOS",INK);I(s5,"arena",330,690,440);T(s5,"1 hora",62,290,320,INK);T(s5,"al día, por cada cliente",80,590,88,INK,{w:500});tl.fromTo(s5,{clipPath:"inset(50% 0 50% 0)"},{clipPath:"inset(0% 0 0% 0)",duration:.25,ease:"power3.inOut"},19.7);
+fin("m-coach-madrid");
+</script></body></html>

@@ -1,159 +1,228 @@
 {
-  "id": "academia-asturias",
-  "fps": 30,
-  "bpm": 120,
-  "tempo": 1.12,
-  "sector": "ACADEMIAS",
-  "frases": {
-    "gancho": "Veinte minutos por cada alumno nuevo. |Copiando a mano.",
-    "dato": "Una academia de Asturias |lo dejó |en cero. |Cada alta se registra sola.",
-    "ojo": "Ojo: |casi no hace |falta IA. |Basta Make y una hoja de cálculo.",
-    "reto": "¿Qué copias tú |de un sitio |a otro? |Quítatelo |esta semana."
+ "id": "academia-asturias",
+ "fps": 30,
+ "bpm": 120,
+ "tempo": 1.12,
+ "sector": "ACADEMIAS",
+ "frases": {
+  "gancho": "Veinte minutos por cada alumno nuevo. |Copiando a mano.",
+  "dato": "Una academia de Asturias |lo dejó |en cero. |Cada alta se registra sola.",
+  "ojo": "Ojo: |casi no hace |falta IA. |Basta Make y una hoja de cálculo.",
+  "reto": "¿Qué copias tú |de un sitio |a otro? |Quítatelo |esta semana."
+ },
+ "segmentos": [
+  {
+   "voz": "audio/academia-asturias.mp3",
+   "de": 0.0,
+   "a": 3.63,
+   "en": 0.0
   },
-  "gancho": {
-    "a1": "Por alumno,",
-    "a2": "20 min.",
-    "c1": "",
-    "c2": "",
-    "chip": "",
-    "b1": "Copiando",
-    "b2": "a mano.",
-    "objeto": "reloj",
-    "objeto2": "libreta",
-    "t2": 2.37,
-    "t3": 2.37
+  {
+   "voz": "audio/academia-asturias.mp3",
+   "de": 4.02,
+   "a": 8.794,
+   "en": 3.5
   },
-  "dato": {
-    "marca": "RC15 ACADEMY · LAVIANA",
-    "a": "Una academia de Asturias",
-    "tipo": "vacia",
-    "sufijo": " min",
-    "final": "0 min",
-    "c": "cada alta se registra sola",
-    "total": 20,
-    "columnas": 5,
-    "leyenda": "1 punto = 1 minuto por alumno",
-    "t": [
-      0.12,
-      1.35,
-      1.78,
-      2.64
-    ]
+  {
+   "voz": "audio/academia-asturias.mp3",
+   "de": 9.167,
+   "a": 13.94,
+   "en": 8.0
   },
-  "ojo": {
-    "a": "casi no hace",
-    "b": "falta IA.",
-    "matiz": "Make y una hoja de cálculo",
-    "fuente": "Fuente: BCL IA, proveedor de RC15 Academy (bclia.es)",
-    "t": [
-      0.61,
-      1.18,
-      2.26
-    ]
-  },
-  "reto": {
-    "a": "¿Qué copias tú",
-    "b": "de un sitio",
-    "c": "a otro?",
-    "g1": "Quítatelo",
-    "g2": "esta semana.",
-    "cta": "Guarda este vídeo",
-    "objeto": "ordenador",
-    "t": [
-      0.02,
-      0.67,
-      1.21,
-      1.92,
-      2.49
-    ]
-  },
-  "portada": {
-    "grande": "0 min",
-    "a": "de copiar datos.",
-    "b": "Antes, por alumno,",
-    "c": "20 min.",
-    "objeto": "ordenador"
-  },
-  "segmentos": [
-    {
-      "voz": "audio/academia-asturias.mp3",
-      "de": 0.0,
-      "a": 3.63,
-      "en": 0.0
-    },
-    {
-      "voz": "audio/academia-asturias.mp3",
-      "de": 4.02,
-      "a": 8.794,
-      "en": 3.5
-    },
-    {
-      "voz": "audio/academia-asturias.mp3",
-      "de": 9.167,
-      "a": 13.94,
-      "en": 8.0
-    },
-    {
-      "voz": "audio/academia-asturias.mp3",
-      "de": 14.302,
-      "a": 17.652,
-      "en": 12.5
-    }
+  {
+   "voz": "audio/academia-asturias.mp3",
+   "de": 14.302,
+   "a": 17.652,
+   "en": 12.5
+  }
+ ],
+ "escenas": {
+  "gancho": 0.0,
+  "dato": 3.5,
+  "ojo": 8.0,
+  "reto": 12.5
+ },
+ "duracion": 16.5,
+ "efectos": [
+  [
+   "metal",
+   0.86,
+   0.75
   ],
-  "escenas": {
-    "gancho": 0.0,
-    "dato": 3.5,
-    "ojo": 8.0,
-    "reto": 12.5
-  },
-  "duracion": 16.5,
-  "efectos": [
-    [
-      "golpe",
-      0,
-      0.45
-    ],
-    [
-      "reloj",
-      0,
-      0.28,
-      2.4
-    ],
-    [
-      "golpe",
-      2.97,
-      0.65
-    ],
-    [
-      "cuenta",
-      4.85,
-      0.11,
-      0.43
-    ],
-    [
-      "golpe",
-      5.28,
-      0.45
-    ],
-    [
-      "golpe",
-      9.18,
-      0.45
-    ],
-    [
-      "tic",
-      10.26,
-      0.3
-    ],
-    [
-      "golpe",
-      14.42,
-      0.7
-    ],
-    [
-      "barrido",
-      16.16,
-      0.3
-    ]
+  [
+   "metal",
+   1.79,
+   0.8
+  ],
+  [
+   "barrido",
+   2.2,
+   0.3
+  ],
+  [
+   "lapiz",
+   2.62,
+   0.24,
+   0.85
+  ],
+  [
+   "barrido",
+   3.25,
+   0.3
+  ],
+  [
+   "cuenta",
+   4.91,
+   0.14,
+   0.62
+  ],
+  [
+   "golpe",
+   5.55,
+   0.6
+  ],
+  [
+   "burbuja",
+   6.41,
+   0.28,
+   420
+  ],
+  [
+   "burbuja",
+   6.62,
+   0.28,
+   480
+  ],
+  [
+   "burbuja",
+   6.83,
+   0.28,
+   540
+  ],
+  [
+   "burbuja",
+   7.04,
+   0.28,
+   600
+  ],
+  [
+   "burbuja",
+   7.25,
+   0.28,
+   660
+  ],
+  [
+   "burbuja",
+   7.46,
+   0.28,
+   720
+  ],
+  [
+   "burbuja",
+   7.67,
+   0.28,
+   780
+  ],
+  [
+   "golpe",
+   8.03,
+   0.7
+  ],
+  [
+   "golpe",
+   9.24,
+   0.4
+  ],
+  [
+   "metal",
+   10.3,
+   0.5
+  ],
+  [
+   "golpe",
+   10.95,
+   0.5
+  ],
+  [
+   "golpe",
+   11.74,
+   0.5
+  ],
+  [
+   "barrido",
+   12.2,
+   0.3
+  ],
+  [
+   "burbuja",
+   12.8,
+   0.3
+  ],
+  [
+   "burbuja",
+   13.2,
+   0.3
+  ],
+  [
+   "burbuja",
+   13.6,
+   0.3
+  ],
+  [
+   "burbuja",
+   14.0,
+   0.3
+  ],
+  [
+   "silbato",
+   14.52,
+   0.45,
+   0.55
+  ],
+  [
+   "golpe",
+   15.05,
+   0.6
+  ],
+  [
+   "metal",
+   16.4,
+   0.4
   ]
+ ],
+ "musica": {
+  "raices": [
+   49,
+   49,
+   58.27,
+   43.65
+  ],
+  "bombo": "1111",
+  "palma": "0101",
+  "bajo": "0101",
+  "hat": "1111",
+  "arpegio": [
+   4,
+   6,
+   8,
+   6
+  ],
+  "timbre": "ocho",
+  "brillo": 0.1
+ },
+ "mundo": {
+  "bg": "#ff6418",
+  "tinta": "#f6f2ea",
+  "acento": "#101014",
+  "grande": "0 min",
+  "a": "de copiar datos.",
+  "b": "Antes, por alumno,",
+  "c": "20 min.",
+  "img": [
+   "pesa",
+   470,
+   1230,
+   520
+  ]
+ }
 }

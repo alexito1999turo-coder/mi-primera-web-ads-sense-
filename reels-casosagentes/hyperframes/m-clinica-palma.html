@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>clinica-palma</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
+<body>
+<div id="root" class="root" data-composition-id="m-clinica-palma" data-start="0" data-width="1080" data-height="1920" data-duration="18.0" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="18.0"></div>
+</div>
+<script src="assets/mundo.js"></script>
+<script>
+const Q="#12b3ab",D="#053b3d",W="#ffffff";
+const s1=sc(Q,0,4.4);marca(s1,"CASO REAL · CLÍNICAS",W);
+const h1=T(s1,"No venían",80,290,120,W,{w:500}),h2=T(s1,"10 de 100",68,400,250,D);[h1,h2].forEach(e=>fuera(e,2.84));T(s1,"Ahora,",80,290,120,W,{w:500,at:2.86,como:"izq"});T(s1,"solo 3",68,400,250,D,{at:3.4,como:"golpe"});
+// 100 citas = 100 muelas; caen las que no vienen
+const caen=[7,13,28,34,41,56,62,79,85,93],vuelven=caen.filter((_,i)=>![2,5,8].includes(i));
+[...Array(100)].forEach((_,i)=>{const e=I(s1,"muela",96+(i%10)*89,700+Math.floor(i/10)*82,50);tl.fromTo(e,{rotation:-4},{rotation:4,duration:.5,ease:"sine.inOut",yoyo:true,repeat:2},(i%7)*.05);
+  const k=caen.indexOf(i);if(k>=0){tl.to(e,{y:1300,rotation:(k%2?-1:1)*260,duration:.6,ease:"power2.in"},1.72+k*.075);const v=vuelven.indexOf(i);if(v>=0)tl.fromTo(e,{y:1300},{y:0,rotation:0,duration:.34,ease:"back.out(1.6)",immediateRender:false},3.1+v*.055);
+    const hu=caja(s1,`left:${86+(i%10)*89}px;top:${706+Math.floor(i/10)*82}px;width:70px;height:62px;border:5px dashed ${D};border-radius:14px`);ver(hu,1.8+k*.075);if(v>=0)fuera(hu,3.35+v*.055)}});
+// cambio de escena azulejo a azulejo
+const s2=sc("transparent",3.75,10.7,2);[...Array(45)].forEach((_,i)=>{const e=caja(s2,`left:${(i%5)*216}px;top:${Math.floor(i/5)*214}px;width:217px;height:215px;background:${W};box-shadow:inset 0 0 0 1px #dcecec`);tl.fromTo(e,{scale:0,rotation:90},{scale:1,rotation:0,duration:.22,ease:"power2.out"},3.75+((i%5)+Math.floor(i/5))*.022)});
+const g2=caja(s2,"inset:0");ver(g2,4.02);marca(g2,"PALMA · 3 GABINETES",D);T(g2,"Una clínica dental de Palma",80,300,88,D,{w:500,at:4.05});T(g2,"3 avisos",68,392,270,Q,{at:5.84,como:"golpe"});T(g2,"por WhatsApp",80,650,88,D,{w:500,at:6.41,max:420});
+const mo=I(g2,"movil",560,700,430,{css:"transform-origin:50% 100%"});tl.fromTo(mo,{y:1300,rotation:18},{y:0,rotation:4,duration:.45,ease:"back.out(1.2)"},4.9);
+[["Tu cita es en 3 días.",7.41,800],["Quedan 2 días.",8.55,980],["Es hoy. ¡Te esperamos!",9.77,1160]].forEach(([x,t,y],i)=>{const e=caja(g2,`left:${80+i*36}px;top:${y}px;background:${D};color:${W};font-weight:600;font-size:58px;letter-spacing:-.04em;padding:32px 40px 38px;border-radius:44px 44px 44px 10px;white-space:nowrap`,x);ver(e,t);tl.fromTo(e,{scale:.1,x:420,transformOrigin:"100% 50%"},{scale:1,x:0,duration:.32,ease:"back.out(1.7)"},t);tl.to(mo,{rotation:1,duration:.05},t).to(mo,{rotation:4,duration:.3,ease:"elastic.out(1.6,.3)"},t+.05)});
+nota(g2,"Mensajes de ejemplo",80,1370,"#5d7f80",7.4);
+const s3=sc(D,10.4,14.6,3);tl.fromTo(s3,{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0%)",duration:.22,ease:"power3.inOut"},10.4);
+T(s3,"Ojo:",66,280,320,W,{at:10.55,como:"golpe"});T(s3,"esto no lo hizo",80,620,122,W,{w:500,at:11.2});T(s3,"la IA.",66,734,300,Q,{at:12.2});
+const si=I(s3,"sillon",150,1080,860,{css:"transform-origin:40% 95%"});tl.fromTo(si,{x:1100,rotation:0},{x:0,duration:.5,ease:"power3.out"},10.75).to(si,{rotation:-7,duration:.7,ease:"sine.inOut",yoyo:true,repeat:2},11.4);
+// cartel que se descuelga sobre «la IA»
+const ct=caja(s3,"left:560px;top:690px;transform-origin:190px 0",`<svg width="380" height="120" style="display:block"><path d="M190 4L30 118M190 4L350 118" stroke="${W}" stroke-width="7"/></svg><div style="background:${W};color:${D};border-radius:14px;font-weight:700;font-size:60px;letter-spacing:-.045em;line-height:.95;padding:20px 6px 28px;box-sizing:border-box;text-align:center;width:380px">Su bot sigue<br>en pruebas</div>`);ver(ct,12.98);tl.fromTo(ct,{y:-700,rotation:30},{y:0,duration:.3,ease:"power3.in"},12.98).to(ct,{rotation:-3,duration:1.2,ease:"elastic.out(1.5,.25)"},13.1);
+nota(s3,"Fuente: Kokuai, proveedor de Clínica Dental Establiments (kokuai.com)",80,1030,"#9fc9c8",11);
+const s4=sc(Q,14.4,0,4);tl.fromTo(s4,{y:1920},{y:0,duration:.24,ease:"power4.out"},14.34);marca(s4,"@casosagentes",W);
+const u=[T(s4,"¿Cuántos huecos",80,290,112,D,{w:500}),T(s4,"tuviste tú",80,398,112,D,{w:500,at:15.13}),T(s4,"este mes?",74,508,210,W,{at:15.67})];u.forEach(e=>fuera(e,16.42));
+T(s4,"Cuéntalos",68,290,250,W,{at:16.45,como:"golpe"});T(s4,"el lunes.",68,500,250,D,{at:16.88});
+const HU=[3,6,12,15,21,23,28];["L","M","X","J","V"].forEach((x,i)=>{T(s4,x,80+i*184+66,770,60,D);[...Array(6)].forEach((_,f)=>{const k=f*5+i,h=HU.includes(k),e=caja(s4,`left:${80+i*184}px;top:${850+f*92}px;width:168px;height:78px;border-radius:14px;${h?`border:6px dashed ${D}`:`background:${W}`}`);if(h){tl.to(e,{backgroundColor:"#ffe14d",duration:.12},14.9+HU.indexOf(k)*.19)}else if(i===0)tl.to(e,{backgroundColor:D,duration:.12},16.88)})});
+const es=I(s4,"espejo",0,0,560);HU.forEach((k,i)=>tl.to(es,{x:80+(k%5)*184+20,y:850+Math.floor(k/5)*92-20,duration:.17,ease:"power2.inOut"},14.72+i*.19));gsap.set(es,{x:900,y:500});tl.to(es,{x:1200,y:1500,duration:.3,ease:"power2.in"},16.15);
+boton(s4,"Envíaselo a recepción →",1425,D,W,16.98);
+const s5=sc(Q,17.72,0,9);marca(s5,"CASO REAL · CLÍNICAS",W);T(s5,"No venían",80,290,120,W,{w:500});T(s5,"10 de 100",68,400,250,D);[...Array(100)].forEach((_,i)=>I(s5,"muela",96+(i%10)*89,700+Math.floor(i/10)*82,50));tl.fromTo(s5,{y:-1920},{y:0,duration:.24,ease:"power4.out"},17.72);
+fin("m-clinica-palma");
+</script></body></html>

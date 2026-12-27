@@ -1,166 +1,344 @@
 {
-  "id": "clinica-palma",
-  "fps": 30,
-  "bpm": 120,
-  "tempo": 1.12,
-  "sector": "CLÍNICAS",
-  "frases": {
-    "gancho": "Diez de cada cien pacientes no aparecían. |Ahora, tres.",
-    "dato": "Una clínica dental de Palma. |Tres |avisos |por WhatsApp: tres días antes, dos días antes, y el mismo día.",
-    "ojo": "Ojo: |esto no lo hizo |la IA. |Su bot sigue en pruebas.",
-    "reto": "¿Cuántos huecos |tuviste tú |este mes? |Cuéntalos |el lunes."
+ "id": "clinica-palma",
+ "fps": 30,
+ "bpm": 120,
+ "tempo": 1.12,
+ "sector": "CLÍNICAS",
+ "frases": {
+  "gancho": "Diez de cada cien pacientes no aparecían. |Ahora, tres.",
+  "dato": "Una clínica dental de Palma. |Tres |avisos |por WhatsApp: tres días antes, dos días antes, y el mismo día.",
+  "ojo": "Ojo: |esto no lo hizo |la IA. |Su bot sigue en pruebas.",
+  "reto": "¿Cuántos huecos |tuviste tú |este mes? |Cuéntalos |el lunes."
+ },
+ "segmentos": [
+  {
+   "voz": "audio/clinica-palma.mp3",
+   "de": 0.0,
+   "a": 4.305,
+   "en": 0.0
   },
-  "gancho": {
-    "a1": "No venían",
-    "a2": "10 de 100.",
-    "c1": "",
-    "c2": "",
-    "chip": "",
-    "b1": "Ahora,",
-    "b2": "solo 3.",
-    "objeto": "reloj",
-    "objeto2": "telefono",
-    "t2": 2.8,
-    "t3": 2.8
+  {
+   "voz": "audio/clinica-palma.mp3",
+   "de": 4.82,
+   "a": 11.989,
+   "en": 4.0
   },
-  "dato": {
-    "marca": "PALMA · 3 GABINETES",
-    "a": "Una clínica dental de Palma",
-    "tipo": "cuenta",
-    "sufijo": " avisos",
-    "final": "3 avisos",
-    "c": "72 h, 48 h y el mismo día",
-    "total": 3,
-    "tope": 3,
-    "columnas": 3,
-    "leyenda": "",
-    "t": [
-      0.12,
-      1.78,
-      1.99,
-      2.35
-    ],
-    "objeto": "telefono"
+  {
+   "voz": "audio/clinica-palma.mp3",
+   "de": 12.42,
+   "a": 16.644,
+   "en": 10.5
   },
-  "ojo": {
-    "a": "esto no lo hizo",
-    "b": "la IA.",
-    "matiz": "Su bot sigue en pruebas",
-    "fuente": "Fuente: Kokuai, proveedor de Clínica Dental Establiments (kokuai.com)",
-    "t": [
-      0.64,
-      1.64,
-      2.42
-    ]
-  },
-  "reto": {
-    "a": "¿Cuántos huecos",
-    "b": "tuviste tú",
-    "c": "este mes?",
-    "g1": "Cuéntalos",
-    "g2": "el lunes.",
-    "cta": "Envíaselo a recepción →",
-    "objeto": "libreta",
-    "t": [
-      0.02,
-      0.57,
-      1.1,
-      1.89,
-      2.32
-    ]
-  },
-  "portada": {
-    "grande": "10 → 3",
-    "a": "ausencias de cada",
-    "b": "100 citas. Y no",
-    "c": "fue la IA.",
-    "objeto": "telefono"
-  },
-  "segmentos": [
-    {
-      "voz": "audio/clinica-palma.mp3",
-      "de": 0.0,
-      "a": 4.305,
-      "en": 0.0
-    },
-    {
-      "voz": "audio/clinica-palma.mp3",
-      "de": 4.82,
-      "a": 11.989,
-      "en": 4.0
-    },
-    {
-      "voz": "audio/clinica-palma.mp3",
-      "de": 12.42,
-      "a": 16.644,
-      "en": 10.5
-    },
-    {
-      "voz": "audio/clinica-palma.mp3",
-      "de": 17.215,
-      "a": 20.214,
-      "en": 14.5
-    }
+  {
+   "voz": "audio/clinica-palma.mp3",
+   "de": 17.215,
+   "a": 20.214,
+   "en": 14.5
+  }
+ ],
+ "escenas": {
+  "gancho": 0.0,
+  "dato": 4.0,
+  "ojo": 10.5,
+  "reto": 14.5
+ },
+ "duracion": 18.0,
+ "efectos": [
+  [
+   "burbuja",
+   1.75,
+   0.24,
+   700
   ],
-  "escenas": {
-    "gancho": 0.0,
-    "dato": 4.0,
-    "ojo": 10.5,
-    "reto": 14.5
-  },
-  "duracion": 18.0,
-  "efectos": [
-    [
-      "golpe",
-      0,
-      0.45
-    ],
-    [
-      "reloj",
-      0,
-      0.28,
-      2.8
-    ],
-    [
-      "timbre",
-      3.3,
-      0.28
-    ],
-    [
-      "golpe",
-      3.4,
-      0.65
-    ],
-    [
-      "cuenta",
-      5.78,
-      0.11,
-      0.3
-    ],
-    [
-      "golpe",
-      5.99,
-      0.45
-    ],
-    [
-      "golpe",
-      12.14,
-      0.45
-    ],
-    [
-      "tic",
-      12.92,
-      0.3
-    ],
-    [
-      "golpe",
-      16.39,
-      0.7
-    ],
-    [
-      "barrido",
-      17.66,
-      0.3
-    ]
+  [
+   "burbuja",
+   1.825,
+   0.24,
+   666
+  ],
+  [
+   "burbuja",
+   1.9,
+   0.24,
+   632
+  ],
+  [
+   "burbuja",
+   1.975,
+   0.24,
+   598
+  ],
+  [
+   "burbuja",
+   2.05,
+   0.24,
+   564
+  ],
+  [
+   "burbuja",
+   2.125,
+   0.24,
+   530
+  ],
+  [
+   "burbuja",
+   2.2,
+   0.24,
+   496
+  ],
+  [
+   "burbuja",
+   2.275,
+   0.24,
+   462
+  ],
+  [
+   "burbuja",
+   2.35,
+   0.24,
+   428
+  ],
+  [
+   "burbuja",
+   2.425,
+   0.24,
+   394
+  ],
+  [
+   "burbuja",
+   3.3,
+   0.22,
+   520
+  ],
+  [
+   "burbuja",
+   3.355,
+   0.22,
+   565
+  ],
+  [
+   "burbuja",
+   3.41,
+   0.22,
+   610
+  ],
+  [
+   "burbuja",
+   3.465,
+   0.22,
+   655
+  ],
+  [
+   "burbuja",
+   3.52,
+   0.22,
+   700
+  ],
+  [
+   "burbuja",
+   3.575,
+   0.22,
+   745
+  ],
+  [
+   "burbuja",
+   3.63,
+   0.22,
+   790
+  ],
+  [
+   "tic",
+   3.75,
+   0.14
+  ],
+  [
+   "tic",
+   3.785,
+   0.14
+  ],
+  [
+   "tic",
+   3.82,
+   0.14
+  ],
+  [
+   "tic",
+   3.855,
+   0.14
+  ],
+  [
+   "tic",
+   3.89,
+   0.14
+  ],
+  [
+   "tic",
+   3.925,
+   0.14
+  ],
+  [
+   "tic",
+   3.96,
+   0.14
+  ],
+  [
+   "tic",
+   3.995,
+   0.14
+  ],
+  [
+   "tic",
+   4.03,
+   0.14
+  ],
+  [
+   "golpe",
+   5.84,
+   0.5
+  ],
+  [
+   "burbuja",
+   7.41,
+   0.5,
+   440
+  ],
+  [
+   "timbre",
+   7.45,
+   0.1,
+   0.2
+  ],
+  [
+   "burbuja",
+   8.55,
+   0.5,
+   520
+  ],
+  [
+   "timbre",
+   8.59,
+   0.1,
+   0.2
+  ],
+  [
+   "burbuja",
+   9.77,
+   0.5,
+   620
+  ],
+  [
+   "timbre",
+   9.81,
+   0.12,
+   0.25
+  ],
+  [
+   "barrido",
+   10.15,
+   0.3
+  ],
+  [
+   "golpe",
+   10.55,
+   0.6
+  ],
+  [
+   "golpe",
+   12.2,
+   0.5
+  ],
+  [
+   "metal",
+   13.25,
+   0.4
+  ],
+  [
+   "barrido",
+   14.1,
+   0.3
+  ],
+  [
+   "tic",
+   14.9,
+   0.3
+  ],
+  [
+   "tic",
+   15.09,
+   0.3
+  ],
+  [
+   "tic",
+   15.28,
+   0.3
+  ],
+  [
+   "tic",
+   15.47,
+   0.3
+  ],
+  [
+   "tic",
+   15.66,
+   0.3
+  ],
+  [
+   "tic",
+   15.85,
+   0.3
+  ],
+  [
+   "tic",
+   16.04,
+   0.3
+  ],
+  [
+   "golpe",
+   16.45,
+   0.65
+  ],
+  [
+   "golpe",
+   16.88,
+   0.5
+  ],
+  [
+   "barrido",
+   17.45,
+   0.3
   ]
+ ],
+ "musica": {
+  "raices": [
+   65.4,
+   49,
+   55,
+   43.65
+  ],
+  "bombo": "1001",
+  "palma": "0010",
+  "bajo": "0101",
+  "arpegio": [
+   4,
+   5,
+   6
+  ],
+  "timbre": "pluck",
+  "brillo": 0.15
+ },
+ "mundo": {
+  "bg": "#12b3ab",
+  "tinta": "#ffffff",
+  "acento": "#053b3d",
+  "grande": "10 → 3",
+  "a": "ausencias de cada",
+  "b": "100 citas. Y no",
+  "c": "fue la IA.",
+  "img": [
+   "sillon",
+   250,
+   1240,
+   800
+  ]
+ }
 }
