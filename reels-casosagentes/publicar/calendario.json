@@ -38,6 +38,15 @@
    "nota": "piloto La sombra de la IA"
   },
   {
+   "fecha": "2027-01-07",
+   "id": "seis-platos",
+   "caso": "ejemplo-recepcionista-reservas-restaurante",
+   "linkedin": "08:30",
+   "instagram": "19:00",
+   "aprobado": false,
+   "nota": "Cómo se hace. Ejemplo, no caso. Al comentar RESERVA se entrega seis-platos-lista.txt"
+  },
+  {
    "fecha": "2027-01-09",
    "id": "duelo-pizza",
    "caso": "can-pizza-chatgpt-versus-pizzero-elpais",

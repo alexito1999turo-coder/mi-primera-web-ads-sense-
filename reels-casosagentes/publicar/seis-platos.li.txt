@@ -1,0 +1,15 @@
+Viernes, las nueve. Suena el teléfono del restaurante y el camarero lleva seis platos.
+
+Es la escena con la que te venden una recepcionista de IA. En la demo, siempre contesta perfecta.
+
+Lo que yo le pediría antes de pagar: que diga que es una IA, que mire las mesas libres en ese momento, que lo repita todo antes de colgar, que no decida sobre alergias y que pase los grupos grandes a una persona.
+
+Y una prueba que se puede hacer hoy con dos móviles: que dos personas llamen a la vez y pidan la última mesa. Si la confirma dos veces, el sábado tienes un problema en la puerta.
+
+El vídeo es un ejemplo, no un caso real. Los casos reales, con su fuente, están en CasosAgentes.
+
+He preparado 12 llamadas de prueba. Comenta RESERVA y te las paso.
+
+Voz e imágenes hechas con IA.
+
+#hosteleria #restaurantes #inteligenciaartificial

@@ -1,0 +1,515 @@
+{
+ "id": "seis-platos",
+ "fps": 30,
+ "bpm": 120,
+ "tempo": 1.12,
+ "sector": "CÓMO SE HACE",
+ "frases": {
+  "gancho": "El teléfono suena. El camarero lleva seis platos.",
+  "dato": "Viernes, las nueve. Al cuarto tono, contesta una IA. Primero, dice que lo es. Luego pide cuatro cosas: día, hora, cuántos sois y un nombre. Mira las mesas libres de verdad, no las que recuerda. Y antes de colgar, lo repite todo. ¿Una alergia? No la decide ella. La apunta, y avisa a cocina. ¿Un grupo de doce? Te pasa con una persona.",
+  "ojo": "Ojo: esto es un ejemplo. Y en una demo, todo sale bien.",
+  "reto": "Así que llámala tú, antes de pagar. ¿Y si dos clientes piden la última mesa? Comenta RESERVA, y te paso doce llamadas para pillarla."
+ },
+ "mundo": {
+  "bg": "#FFD13B",
+  "tinta": "#131313",
+  "acento": "#6725D8",
+  "grande": "6 platos",
+  "a": "y suena",
+  "b": "el",
+  "c": "teléfono",
+  "img": [
+   "torre-platos",
+   290,
+   1290,
+   500
+  ]
+ },
+ "segmentos": [
+  {
+   "voz": "audio/seis-platos.mp3",
+   "de": 0.0,
+   "a": 3.475,
+   "en": 0.0
+  },
+  {
+   "voz": "audio/seis-platos.mp3",
+   "de": 4.02,
+   "a": 28.873,
+   "en": 3.5
+  },
+  {
+   "voz": "audio/seis-platos.mp3",
+   "de": 29.22,
+   "a": 33.246,
+   "en": 26.0
+  },
+  {
+   "voz": "audio/seis-platos.mp3",
+   "de": 33.62,
+   "a": 42.3,
+   "en": 29.5
+  }
+ ],
+ "escenas": {
+  "gancho": 0.0,
+  "dato": 3.5,
+  "ojo": 26.0,
+  "reto": 29.5
+ },
+ "duracion": 38.0,
+ "musica": {
+  "raices": [
+   36.71,
+   43.65,
+   32.7,
+   41.2
+  ],
+  "bombo": "1010",
+  "palma": "0101",
+  "bajo": "1101",
+  "hat": "1111",
+  "arpegio": [
+   8,
+   10,
+   12
+  ],
+  "timbre": "cuerda",
+  "brillo": 0.1
+ },
+ "efectos": [
+  [
+   "golpe",
+   0,
+   0.4
+  ],
+  [
+   "timbre",
+   0.02,
+   0.34
+  ],
+  [
+   "timbre",
+   0.72,
+   0.3
+  ],
+  [
+   "barrido",
+   1.35,
+   0.2
+  ],
+  [
+   "metal",
+   1.9,
+   0.12
+  ],
+  [
+   "metal",
+   2.4,
+   0.12
+  ],
+  [
+   "golpe",
+   2.5,
+   0.5
+  ],
+  [
+   "metal",
+   2.9,
+   0.12
+  ],
+  [
+   "barrido",
+   3.35,
+   0.3
+  ],
+  [
+   "timbre",
+   3.7,
+   0.16
+  ],
+  [
+   "timbre",
+   4.5,
+   0.16
+  ],
+  [
+   "timbre",
+   5.2,
+   0.16
+  ],
+  [
+   "timbre",
+   5.7,
+   0.1
+  ],
+  [
+   "metal",
+   6.23,
+   0.5
+  ],
+  [
+   "golpe",
+   6.7,
+   0.4
+  ],
+  [
+   "burbuja",
+   8.3,
+   0.4
+  ],
+  [
+   "barrido",
+   9.05,
+   0.3
+  ],
+  [
+   "golpe",
+   9.96,
+   0.4
+  ],
+  [
+   "lapiz",
+   11.2,
+   0.3
+  ],
+  [
+   "golpe",
+   11.219999999999999,
+   0.24
+  ],
+  [
+   "lapiz",
+   11.91,
+   0.3
+  ],
+  [
+   "golpe",
+   11.93,
+   0.24
+  ],
+  [
+   "lapiz",
+   12.34,
+   0.3
+  ],
+  [
+   "golpe",
+   12.36,
+   0.24
+  ],
+  [
+   "lapiz",
+   13.41,
+   0.3
+  ],
+  [
+   "golpe",
+   13.43,
+   0.24
+  ],
+  [
+   "barrido",
+   13.9,
+   0.3
+  ],
+  [
+   "tic",
+   14.0,
+   0.18
+  ],
+  [
+   "tic",
+   14.03,
+   0.18
+  ],
+  [
+   "tic",
+   14.06,
+   0.18
+  ],
+  [
+   "tic",
+   14.09,
+   0.18
+  ],
+  [
+   "tic",
+   14.12,
+   0.18
+  ],
+  [
+   "tic",
+   14.15,
+   0.18
+  ],
+  [
+   "tic",
+   14.18,
+   0.18
+  ],
+  [
+   "tic",
+   14.21,
+   0.18
+  ],
+  [
+   "tic",
+   14.24,
+   0.18
+  ],
+  [
+   "campana",
+   15,
+   0.14,
+   0.6,
+   520
+  ],
+  [
+   "campana",
+   15.15,
+   0.14,
+   0.6,
+   520
+  ],
+  [
+   "campana",
+   15.25,
+   0.14,
+   0.6,
+   520
+  ],
+  [
+   "sello",
+   16,
+   0.4
+  ],
+  [
+   "burbuja",
+   17.55,
+   0.4
+  ],
+  [
+   "golpe",
+   18.12,
+   0.36
+  ],
+  [
+   "barrido",
+   19.05,
+   0.3
+  ],
+  [
+   "golpe",
+   19.48,
+   0.46
+  ],
+  [
+   "rasgar",
+   19.52,
+   0.3
+  ],
+  [
+   "sello",
+   20.45,
+   0.45
+  ],
+  [
+   "barrido",
+   22.3,
+   0.3
+  ],
+  [
+   "campana",
+   22.66,
+   0.22,
+   1,
+   660
+  ],
+  [
+   "burbuja",
+   23.45,
+   0.12
+  ],
+  [
+   "burbuja",
+   23.485,
+   0.12
+  ],
+  [
+   "burbuja",
+   23.52,
+   0.12
+  ],
+  [
+   "burbuja",
+   23.555,
+   0.12
+  ],
+  [
+   "burbuja",
+   23.59,
+   0.12
+  ],
+  [
+   "burbuja",
+   23.625,
+   0.12
+  ],
+  [
+   "burbuja",
+   23.66,
+   0.12
+  ],
+  [
+   "burbuja",
+   23.695,
+   0.12
+  ],
+  [
+   "burbuja",
+   23.73,
+   0.12
+  ],
+  [
+   "burbuja",
+   23.765,
+   0.12
+  ],
+  [
+   "burbuja",
+   23.8,
+   0.12
+  ],
+  [
+   "burbuja",
+   23.835,
+   0.12
+  ],
+  [
+   "golpe",
+   23.91,
+   0.4
+  ],
+  [
+   "barrido",
+   24.6,
+   0.3
+  ],
+  [
+   "burbuja",
+   24.9,
+   0.4
+  ],
+  [
+   "golpe",
+   25.2,
+   0.36
+  ],
+  [
+   "barrido",
+   25.85,
+   0.3
+  ],
+  [
+   "golpe",
+   27,
+   0.4
+  ],
+  [
+   "golpe",
+   28.98,
+   0.4
+  ],
+  [
+   "barrido",
+   29.2,
+   0.35
+  ],
+  [
+   "metal",
+   29.5,
+   0.7
+  ],
+  [
+   "metal",
+   29.58,
+   0.3
+  ],
+  [
+   "golpe",
+   30.91,
+   0.4
+  ],
+  [
+   "rasgar",
+   32.05,
+   0.16
+  ],
+  [
+   "rasgar",
+   32.279999999999994,
+   0.16
+  ],
+  [
+   "rasgar",
+   32.51,
+   0.16
+  ],
+  [
+   "rasgar",
+   32.739999999999995,
+   0.16
+  ],
+  [
+   "rasgar",
+   32.97,
+   0.16
+  ],
+  [
+   "golpe",
+   32.98,
+   0.4
+  ],
+  [
+   "rasgar",
+   33.199999999999996,
+   0.16
+  ],
+  [
+   "rasgar",
+   33.43,
+   0.16
+  ],
+  [
+   "rasgar",
+   33.66,
+   0.16
+  ],
+  [
+   "golpe",
+   34.55,
+   0.6
+  ],
+  [
+   "burbuja",
+   34.6,
+   0.24
+  ],
+  [
+   "golpe",
+   35.5,
+   0.35
+  ],
+  [
+   "rasgar",
+   35.5,
+   0.25
+  ],
+  [
+   "barrido",
+   37.6,
+   0.3
+  ]
+ ]
+}

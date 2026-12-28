@@ -1,0 +1,16 @@
+Suena el teléfono y el camarero lleva seis platos. Así debería contestar una IA de reservas, paso a paso:
+
+1. Dice que es una IA.
+2. Pide día, hora, cuántos sois y un nombre.
+3. Mira las mesas libres en ese momento.
+4. Lo repite todo antes de colgar.
+5. Si hay una alergia, la apunta y avisa a cocina. No decide.
+6. Si sois doce, te pasa con una persona.
+
+Es un ejemplo, no un caso real. Y en una demo todo sale bien, así que llámala tú antes de pagar.
+
+Comenta RESERVA y te paso gratis 12 llamadas de prueba para ver dónde falla.
+
+Voz e imágenes creadas con IA.
+
+#hosteleria #restaurantes #reservas #inteligenciaartificial

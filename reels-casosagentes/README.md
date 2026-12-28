@@ -47,6 +47,7 @@ HF=hyperframes ./montar.sh guiones/adrihosan.json   # → salida/adrihosan.mp4 y
 | factura-malaga | caja registradora, tique sin fin y freno de mano | lima y negro | ocho bits grave |
 | hacienda-llama | bot disfrazado de detective y llamada | azul cobalto | contrabajo |
 | factura-sombra (piloto) | caja con dientes; su sombra es una silla vacía | coral, crema, lavanda y morado | cuerda grave |
+| seis-platos (cómo se hace) | torre de platos con teléfono, campana, libro con lengua y mesa disputada | crema, morado, amarillo, menta y coral | cuerda |
 | duelo-pizza | combate por asaltos, pizza partida | tomate, negro y crema | punteo |
 | tu-color | vestido que cambia de color, abanico y escaparate | rosa y morado | órgano |
 

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>seis-platos</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
+<body>
+<div id="root" class="root" data-composition-id="m-seis-platos" data-start="0" data-width="1080" data-height="1920" data-duration="38.0" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="38.0"></div>
+</div>
+<script src="assets/mundo.js"></script>
+<script>
+const CO="#FF7357",MA="#F6F2E9",LA="#CDBBFF",M="#6725D8",W="#FFFCF5",AM="#FFD13B",ME="#86E0C3";
+const som=(c,d=22)=>`filter:drop-shadow(${d}px ${d}px 0 ${c})`,EJ="EJEMPLO · NO ES UN CASO REAL";
+// entra una escena tapando la anterior desde un lado
+const tapa=(s,t,de)=>{tl.fromTo(s,{x:0,y:0,...de},{x:0,y:0,duration:.24,ease:"power4.out"},t);tl.set(s,{autoAlpha:1},t)};
+const cuadro=(p,x,y,w,h,bg,c,html,extra="")=>caja(p,`left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};color:${c};box-sizing:border-box;font-weight:700;letter-spacing:-.045em;${extra}`,html);
+// 1 · la torre de platos con el teléfono sonando
+const torre=(s,y=0)=>{const g=caja(s,`left:180px;top:${660+y}px;width:760px;height:1318px;transform-origin:42% 78%;${som(M,26)}`);I(g,"torre-platos",0,0,760);return g};
+const s1=sc(MA,0,3.6);marca(s1,"CÓMO SE HACE · RESTAURANTES",INK);
+[T(s1,"El teléfono",80,290,150,INK),T(s1,"suena.",68,430,250,M)].forEach(e=>fuera(e,1.42));
+const g1=torre(s1);for(let t=0;t<1.3;t+=.09)tl.to(g1,{rotation:(Math.round(t/.09)%2?1.4:-1.4),duration:.09,ease:"none"},t);tl.to(g1,{rotation:0,duration:.1},1.3);
+tl.to(g1,{rotation:5,x:20,duration:.45,ease:"sine.inOut"},1.45).to(g1,{rotation:-6,x:-24,duration:.5,ease:"sine.inOut"},1.9).to(g1,{rotation:4,x:10,duration:.45,ease:"sine.inOut"},2.4).to(g1,{rotation:-2,x:0,duration:.6,ease:"sine.inOut"},2.85);
+T(s1,"El camarero lleva",80,290,140,INK,{at:1.43});T(s1,"seis platos.",70,424,220,M,{at:2.5,como:"golpe"});
+// 2 · viernes, 21:00: cuatro tonos y la campana se levanta
+const s2=sc(M,3.4,9.3,2);tapa(s2,3.4,{y:1920});marca(s2,EJ,LA);
+T(s2,"Viernes,",80,290,150,W,{at:3.55,out:5.18});T(s2,"las nueve.",70,430,220,AM,{at:4.3,como:"golpe",out:5.18});T(s2,"Al cuarto",80,290,150,W,{at:5.2,out:6.2});T(s2,"tono…",70,430,250,AM,{at:5.7,out:6.2});T(s2,"Contesta",80,290,150,W,{at:6.23,out:8.24});T(s2,"una IA.",70,430,270,AM,{at:6.7,como:"golpe",out:8.24});T(s2,"Y dice",80,290,150,W,{at:8.27});T(s2,"que lo es.",70,430,220,AM,{at:8.45,como:"golpe"});
+[0,1,2,3].forEach(i=>{const p=caja(s2,`left:${80+i*106}px;top:712px;width:82px;height:82px;border-radius:50%;border:7px solid ${LA};box-sizing:border-box`),f=caja(p,`inset:-7px;border-radius:50%;background:${AM}`);const t=[3.7,4.5,5.2,5.7][i];ver(f,t);tl.fromTo(f,{scale:0},{scale:1,duration:.2,ease:"back.out(2)"},t)});
+const c2=caja(s2,`left:225px;top:840px;width:870px;height:823px;${som(LA)}`),im2=(cl)=>{const e=I(c2,"campana-telefono",0,0,870);e.style.clipPath=`polygon(${cl})`;return e};
+im2("0.0% 41.3%,6.3% 47.2%,24.1% 56.7%,40.9% 63.2%,57.7% 67.3%,72.3% 70.5%,80.0% 72.0%,83.9% 72.6%,100.0% 53.1%,100.0% 100.0%,0.0% 100.0%");
+const cu=im2("0.0% 0.0%,100.0% 0.0%,100.0% 53.1%,83.9% 72.6%,80.0% 72.0%,72.3% 70.5%,57.7% 67.3%,40.9% 63.2%,24.1% 56.7%,6.3% 47.2%,0.0% 41.3%");
+tl.fromTo(cu,{x:-10,y:150,rotation:-17},{x:-10,y:150,rotation:-17,duration:.01},0);[3.7,4.5,5.2,5.7].forEach(t=>tl.to(cu,{x:2,duration:.05,yoyo:true,repeat:7,ease:"none"},t));tl.to(cu,{x:0,y:0,rotation:0,duration:.34,ease:"back.out(1.8)"},6.23);
+const bo=cuadro(s2,80,1270,620,178,W,INK,"«Hola. Soy una IA.»",`border-radius:52px 52px 52px 0;font-size:68px;display:grid;place-items:center;transform-origin:0 100%`);mete(bo,8.3,"crece");
+// 3 · el libro de reservas apunta cuatro cosas
+const s3=sc(AM,9.2,14.2,3);tapa(s3,9.1,{x:1080});marca(s3,EJ,INK);T(s3,"Pide",80,290,150,INK,{at:9.3});T(s3,"cuatro cosas.",70,424,200,M,{at:9.96,como:"golpe"});
+const li=caja(s3,`left:330px;top:660px;width:640px;height:702px;transform-origin:50% 100%;${som(M)}`);I(li,"libro-lengua",0,0,640);[11.2,11.91,12.34,13.41].forEach(t=>tl.to(li,{scaleY:.94,duration:.07},t).to(li,{scaleY:1,duration:.22,ease:"elastic.out(1.2,.5)"},t+.07));
+[["DÍA","Viernes",11.2],["HORA","21:00",11.91],["CUÁNTOS","4",12.34],["NOMBRE","Lucía",13.41]].forEach(([a,b,t],i)=>{const e=cuadro(s3,80+(i%2)*28,700+i*176,410,154,[W,ME,CO,LA][i],INK,`<div style="font:500 27px 'Geist Mono';letter-spacing:.04em">${a}</div><div style="font-size:84px;line-height:1">${b}</div>`,`border:5px solid ${INK};padding:16px 26px;transform-origin:100% 50%`);ver(e,t);tl.fromTo(e,{x:420,scale:.3,rotation:14},{x:0,scale:1,rotation:[-2,1.5,-1,2][i],duration:.28,ease:"back.out(1.7)"},t)});
+// 4 · el plano: solo valen las mesas libres ahora
+const s4=sc(ME,14.1,19.3,4);tl.fromTo(s4,{clipPath:"circle(0px at 200px 1200px)"},{clipPath:"circle(1900px at 200px 1200px)",duration:.3,ease:"power2.in"},13.96);tl.set(s4,{autoAlpha:1},13.96);marca(s4,EJ,INK);
+T(s4,"Mira las mesas",80,290,140,INK,{at:14.12,out:15.82});T(s4,"libres. De verdad.",70,424,190,M,{at:14.84,como:"golpe",out:15.82});T(s4,"No las que",80,290,150,INK,{at:15.84,out:17.03});T(s4,"recuerda.",70,430,226,M,{at:16.27,como:"golpe",out:17.03});T(s4,"Antes de colgar,",80,290,130,INK,{at:17.05});T(s4,"lo repite todo.",70,414,200,M,{at:18.12,como:"golpe"});
+const pl=caja(s4,"left:0;top:0;width:1080px;height:1920px");fuera(pl,17.5);
+[...Array(9)].forEach((_,i)=>{const x=90+(i%3)*292,y=690+Math.floor(i/3)*246,lib=[2,5,7].includes(i),e=cuadro(pl,x,y,206,206,INK,W,`${i+1}`,`border-radius:50%;display:grid;place-items:center;font-size:92px;transform-origin:50% 50%`);tl.fromTo(e,{scale:0},{scale:1,duration:.24,ease:"back.out(1.8)"},14+i*.03);if(lib){tl.to(e,{backgroundColor:AM,color:INK,scale:1.12,duration:.14},14.9+i*.05);if(i==2)tl.to(e,{backgroundColor:INK,color:W,scale:1,duration:.12},15.9)}});
+const xx=cuadro(pl,480,650,460,84,CO,INK,"Acaba de ocuparse",`font-size:46px;white-space:nowrap;display:grid;place-items:center;border:5px solid ${INK};rotate:-4deg`);mete(xx,16,"crece");
+const re=cuadro(s4,80,720,860,600,W,INK,"«Viernes, a las nueve.<br>Cuatro personas,<br>a nombre de Lucía.<br><span style='color:"+M+"'>¿Es correcto?»</span>",`border-radius:64px 64px 64px 0;border:6px solid ${INK};font-size:78px;white-space:nowrap;line-height:1.3;padding:72px 50px 0;transform-origin:0 100%`);mete(re,17.55,"crece");
+// 5 · lo que no decide la IA
+const s5=sc(CO,19.2,26.1,5);tapa(s5,19.1,{y:-1920});marca(s5,EJ,INK);
+T(s5,"¿Una",80,290,150,INK,{at:19.27,out:20.38});T(s5,"alergia?",70,430,260,W,{at:19.48,como:"golpe",out:20.38});T(s5,"No la decide",80,290,150,INK,{at:20.4,out:21.46});T(s5,"ella.",70,430,270,W,{at:20.98,como:"golpe",out:21.46});T(s5,"La apunta y avisa",80,290,130,INK,{at:21.48,out:23.38});T(s5,"a cocina.",70,414,240,W,{at:22.66,como:"golpe",out:23.38});T(s5,"¿Un grupo",80,290,150,INK,{at:23.41,out:24.52});T(s5,"de doce?",70,430,250,W,{at:23.91,como:"golpe",out:24.52});T(s5,"Te pasa con",80,290,150,INK,{at:24.55});T(s5,"una persona.",70,424,210,W,{at:25.2,como:"golpe"});
+const ri=caja(s5,`left:80px;top:760px;width:860px;height:46px;background:${INK}`);fuera(ri,23.4);const co=cuadro(s5,520,694,400,70,INK,W,"COCINA",`font:500 34px 'Geist Mono';letter-spacing:.2em;display:grid;place-items:center`);fuera(co,23.4);
+const ti=cuadro(s5,170,786,600,620,W,INK,`<div style="font:500 32px 'Geist Mono';letter-spacing:.04em">MESA 6 · 21:00</div><div style="font-size:96px;line-height:1.02;margin-top:34px">4 personas</div><div style="background:${AM};font-size:80px;line-height:1.04;margin:34px -20px 0;padding:20px">Alergia:<br>frutos secos</div>`,`padding:44px 46px;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,100% 96%,92% 100%,84% 96%,76% 100%,68% 96%,60% 100%,52% 96%,44% 100%,36% 96%,28% 100%,20% 96%,12% 100%,4% 96%,0 100%)`);ver(ti,19.5);tl.fromTo(ti,{y:900,rotation:-16},{y:260,rotation:-7,duration:.34,ease:"back.out(1.4)"},19.5).to(ti,{y:0,x:40,rotation:3,duration:.36,ease:"back.out(1.5)"},22.34).to(ti,{rotation:-1,duration:.3,ease:"sine.inOut"},22.75);fuera(ti,23.4);
+const no=cuadro(s5,560,1210,330,150,INK,W,"No decide",`font-size:64px;display:grid;place-items:center;rotate:-8deg`);mete(no,20.45,"golpe");fuera(no,22.3);
+const gr=caja(s5,"left:0;top:0;width:1080px;height:1920px");ver(gr,23.41);
+[...Array(12)].forEach((_,i)=>{const x=96+(i%4)*212,y=720+Math.floor(i/4)*216,e=caja(gr,`left:${x}px;top:${y}px;width:170px;height:170px;border-radius:50%;background:${i%2?W:INK}`);tl.fromTo(e,{scale:0},{scale:1,duration:.2,ease:"back.out(2)"},23.45+i*.035);tl.to(e,{x:425-x,y:950-y,duration:.3,ease:"power3.in"},24.62)});
+const pe=cuadro(s5,250,770,520,520,W,INK,`<svg viewBox="0 0 520 520" width="508" height="508"><circle cx="180" cy="210" r="24" fill="${INK}"/><circle cx="340" cy="210" r="24" fill="${INK}"/><path d="M160 320q100 100 200 0" fill="none" stroke="${INK}" stroke-width="24" stroke-linecap="round"/></svg>`,`border-radius:50%;border:6px solid ${INK};transform-origin:50% 50%;${som(M)}`);ver(pe,24.9);tl.fromTo(pe,{scale:.3},{scale:1,duration:.32,ease:"back.out(2)"},24.9);
+// 6 · la demo sale bien; fuera de la demo, los platos se caen
+const s6=sc(LA,26,29.6,6);tapa(s6,25.9,{x:-1080});marca(s6,EJ,INK);T(s6,"Ojo: esto",80,290,150,INK,{at:26.05,out:27.95});T(s6,"es un ejemplo.",70,424,190,M,{at:27.0,como:"golpe",out:27.95});T(s6,"En una demo,",80,290,150,INK,{at:27.98});T(s6,"todo sale bien.",70,424,190,M,{at:28.98,como:"golpe"});
+const g6=torre(s6);tl.fromTo(g6,{rotation:-1},{rotation:1,duration:.8,yoyo:true,repeat:3,ease:"sine.inOut"},25.9);tl.to(g6,{rotation:58,x:420,y:500,duration:.34,ease:"power3.in"},29.26);
+// 7 · la última mesa y la palabra
+const s7=sc(M,29.5,0,7);tl.fromTo(s7,{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0% 0 0 0)",duration:.22,ease:"power3.out"},29.5);marca(s7,"@casosagentes",LA);
+T(s7,"Llámala tú,",80,290,150,W,{at:29.6,out:31.74});T(s7,"antes de pagar.",70,424,190,AM,{at:30.91,como:"golpe",out:31.74});T(s7,"¿Y si dos piden",80,290,140,W,{at:31.77,out:33.94});T(s7,"la última mesa?",70,420,190,AM,{at:32.98,como:"golpe",out:33.94});T(s7,"Comenta",80,290,150,W,{at:33.98});T(s7,"RESERVA",70,430,240,AM,{at:34.55,como:"golpe"});
+const m7=caja(s7,`left:-50px;top:690px;width:1180px;height:941px;transform-origin:50% 96%;${som(LA)}`);I(m7,"mesa-tirada",0,0,1180);tl.fromTo(m7,{y:900},{y:0,duration:.34,ease:"back.out(1.2)"},29.6);for(let t=32.05,k=0;t<33.9;t+=.23,k++)tl.to(m7,{rotation:k%2?5:-5,x:k%2?46:-46,duration:.23,ease:"power2.inOut"},t);tl.to(m7,{rotation:0,x:0,duration:.2},33.95);
+const lt=cuadro(s7,200,820,640,420,W,INK,`<div style="font:500 30px 'Geist Mono';letter-spacing:.04em">LISTA GRATIS</div><div style="font-size:300px;line-height:.86;color:${M};margin-top:12px">12</div>`,`border:6px solid ${INK};padding:30px 38px;transform-origin:50% 100%`);const l2=caja(lt,`left:350px;top:112px;font-size:58px;line-height:1.05`,"llamadas<br>para pillarla");ver(lt,35.5);tl.fromTo(lt,{y:700,rotation:12},{y:0,rotation:-3,duration:.34,ease:"back.out(1.5)"},35.5);
+boton(s7,"Comenta RESERVA ↓",1290,AM,INK,34.6,170);
+// vuelta al primer fotograma
+const s8=sc(MA,37.7,0,9);marca(s8,"CÓMO SE HACE · RESTAURANTES",INK);T(s8,"El teléfono",80,290,150,INK);T(s8,"suena.",68,430,250,M);torre(s8);tl.fromTo(s8,{y:1920},{y:0,duration:.25,ease:"power4.out"},37.7);
+fin("m-seis-platos");
+</script></body></html>
