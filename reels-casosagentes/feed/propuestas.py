@@ -85,7 +85,7 @@ def imposibles():
         tx=''.join(f'<span style="display:block;font-size:{z}px;margin-top:{m}px">{x_}</span>' for x_,z,m in lineas)
         T.append(f'<div class="t" style="background:{bg}"><div style="inset:0;filter:drop-shadow(30px 30px 0 {som})">'+img(n,x,y,w,f'rotate:{rot}deg')+f'</div><div class="ti" style="left:66px;{"top:74px" if arriba else "bottom:84px"};color:{ink}">{tx}</div></div>')
     p(M,'balanza4',150,590,780,-3,[('Un abogado',138,0),('compara',138,0),('4 IA',290,-10)],1)
-    p(AM,'espejo-chat',470,-16,480,9,[('Un salón:',138,0),('1.192',306,-8),('citas por',138,-8),('WhatsApp',138,0)],0)
+    p(AM,'espejo-chat',425,4,425,6,[('Un salón:',138,0),('1.192',306,-8),('citas por',138,-8),('WhatsApp',138,0)],0)
     p(ME,'llave-duda',480,545,500,9,[('Un taller',150,0),('consulta',150,0),('sus datos',196,0)],1)
     p(CO,'fonendo-luna',170,20,720,-6,[('Clínica',146,0),('cerrada.',146,0),('Y contesta.',180,2)],0)
     p(MA,'lapiz-visto',90,560,870,2,[('Una academia',118,0),('corrige',200,0),('con IA',200,10)],1)
