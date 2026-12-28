@@ -30,3 +30,5 @@ Dos al día, además del reel que Alex comparte a mano (eso alimenta los destaca
 - Por la API salen sin encuesta, enlace ni destacado. Las guías se piden comentando en el reel, no contestando a la historia: las respuestas a historias las lee Alex.
 - Ficha en `historias/h-<id>`: `texto`, `pide`, `fecha`, `hora`, `auto: true`, `media.p`, `ver` (sha1[:10] del jpg) y `estado` pendiente → aprobada → publicada. Vista previa en `media/h-<id>.jpg`, 540 px.
 - La rutina del domingo prepara también las 14 de la semana y las deja en «pendiente». Nada de cifras ni casos inventados.
+- **Con encuesta (`manual: true`, `auto: false`)**: toda historia con opciones cerradas la sube Alex con la pegatina de encuesta. La imagen va sin casillas dibujadas ni petición, con hueco libre entre y 660 y 1000. `opciones` lleva los textos de la encuesta. 25 minutos antes de su hora se le manda aquí la imagen y las opciones (Alex lo pidió el 28/12). No se publica por API.
+- Los avisos de las historias manuales se programan con `send_later` (nombre «Historia con encuesta: …») al preparar la semana. Si Alex cambia la hora en la oficina, se reprograma.

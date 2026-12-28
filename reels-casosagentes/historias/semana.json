@@ -44,20 +44,11 @@
   "f": "am",
   "titulo": "¿Quién hace mejor <em>pizza</em>?",
   "o": "pizza-chip",
-  "w": 620,
-  "x": 420,
+  "w": 640,
+  "x": 360,
   "y": 1010,
-  "lista": [
-   [
-    "A",
-    "ChatGPT"
-   ],
-   [
-    "B",
-    "El pizzero"
-   ]
-  ],
-  "pide": "Responde A o B"
+  "t": 140,
+  "manual": true
  },
  {
   "id": "12-30b",
@@ -150,25 +141,11 @@
   "f": "la",
   "titulo": "¿Cuándo es obligatorio <em>Verifactu</em>?",
   "o": "calendario-patas",
-  "w": 400,
-  "x": 560,
-  "y": 1150,
-  "t": 112,
-  "lista": [
-   [
-    "A",
-    "Ya lo es"
-   ],
-   [
-    "B",
-    "En 2027"
-   ],
-   [
-    "C",
-    "En 2028"
-   ]
-  ],
-  "pide": "Responde con la letra"
+  "w": 560,
+  "x": 420,
+  "y": 1090,
+  "t": 128,
+  "manual": true
  },
  {
   "id": "01-02b",
@@ -190,10 +167,11 @@
   "f": "mo",
   "titulo": "¿Subirías <em>tu cara</em> a una tienda online?",
   "o": "maniqui-abanico",
-  "w": 560,
-  "x": 300,
-  "y": 740,
-  "pide": "Responde SÍ o NO"
+  "w": 430,
+  "x": 520,
+  "y": 1040,
+  "t": 128,
+  "manual": true
  },
  {
   "id": "01-03b",
@@ -228,24 +206,11 @@
   "f": "am",
   "titulo": "Sala llena y suena <em>el teléfono</em>",
   "o": "torre-platos",
-  "w": 430,
-  "x": 600,
+  "w": 480,
+  "x": 480,
   "y": 1020,
-  "lista": [
-   [
-    "A",
-    "Lo cojo yo"
-   ],
-   [
-    "B",
-    "Que suene"
-   ],
-   [
-    "C",
-    "Lo coge una IA"
-   ]
-  ],
-  "pide": "Responde con la letra"
+  "t": 136,
+  "manual": true
  },
  {
   "id": "01-04b",
