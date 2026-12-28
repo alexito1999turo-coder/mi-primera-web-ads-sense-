@@ -1,0 +1,5 @@
+// Portadas de las historias destacadas: objeto sobre crema, centrado en el círculo que recorta Instagram. node feed/destacadas.cjs
+const {chromium}=require('playwright'),D={hosteleria:'campana-cascos',salud:'fonendo-luna',comercio:'caja-tiburon',consejos:'robot-espera'};
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});require('fs').writeFileSync(__dirname+'/_d.html','');await p.goto('file://'+__dirname+'/_d.html');
+for(const[k,o]of Object.entries(D)){await p.setContent(`<body style="margin:0;height:1920px;background:#F6F2E9;display:grid;place-items:center"><img src="file://${__dirname}/../hyperframes/assets/m/${o}.png" style="width:620px;height:620px;object-fit:contain;filter:drop-shadow(26px 26px 0 #6725D8)">`);await p.waitForTimeout(300);if(!await p.evaluate(()=>document.images[0].naturalWidth))throw k;await p.screenshot({path:`${__dirname}/destacadas/${k}.jpg`,type:'jpeg',quality:92})}
+await b.close();require('fs').unlinkSync(__dirname+'/_d.html')})();
