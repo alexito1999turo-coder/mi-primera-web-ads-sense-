@@ -97,13 +97,33 @@ def imposibles():
     p(M,'campana-cascos',150,690,790,-6,[('Restaurante:',124,0),('73 %',262,-8),('de llamadas',124,-6),('resueltas por IA',124,0)],1)
     p(MA,'megafono-corcho',70,40,910,-7,[('48 de 68',226,0),('casos no',146,0),('publican cifras',132,2)],0)
     return ''.join(T)
-C={'e':(imposibles,['#FF7357','#86E0C3','#FFD13B','#6725D8'],W),'d':(doble,['#FF8068','#82E2C4','#FFD447','#6725D8'],W),'a':(cartelera,['#ff4a2b','#00b8a0','#ffd21f','#6d28d9'],W),'b':(hilo,['#cbb8ff','#ff5b3a','#f1efe9','#ffc83d'],K),'c':(archivo,['#f2f2f4',K,'#6d28d9','#f2f2f4'],K)}
+# ---------- F · Palabra y objeto, una sola cosa ----------
+def fusion():
+    M,AM,ME,CO,MA,LA='#6725D8','#FFD13B','#86E0C3','#FF7357','#F6F2E9','#CDBBFF'; B='#FFFCF5'; T=[]
+    def x(tx,l,y,z,c,css=''): return f'<p style="left:{l}px;top:{y}px;font-size:{z}px;color:{c};line-height:.94;letter-spacing:-.04em;{css}">{tx}</p>'
+    def ob(bg,n,l,y,w,rot=0): return f'<div style="inset:0;filter:drop-shadow(30px 30px 0 {"#C6ADFF" if bg==M else M})">'+img(n,l,y,w,f'rotate:{rot}deg')+'</div>'
+    def p(bg,*z): T.append(f'<div class="t" style="background:{bg}">'+''.join(z)+'</div>')
+    cen='width:240px;text-align:center;'
+    p(M,x('Un abogado',66,74,146,B),x('compara 4 IA',62,212,158,B),ob(M,'balanza4',16,410,1040),*[x('IA',q-120,892,150,AM,cen) for q in(124,336,728,945)])
+    p(AM,ob(AM,'espejo-limpio',40,-128,990,-13),x('1.192',150,212,316,K,'rotate:-6deg'),x('citas por<br>WhatsApp<br>en un salón',62,1020,118,K))
+    p(ME,x('¿Cómo se',66,74,150,K),x('repara',62,214,196,K),ob(ME,'llave-duda',588,262,455,6),x('El taller<br>consulta<br>a su IA',66,970,140,K))
+    p(CO,ob(CO,'fonendo-luna',190,-50,800,-6),x('Clínica<br>cerrada.',66,916,150,K),x('Y contesta.',62,1196,184,K))
+    p(MA,ob(MA,'lapiz-visto',-10,440,1090,2),x('Una academia',66,74,124,K),x('corrige',62,190,250,K),x('con IA',62,420,196,K))
+    p(M,ob(M,'maniqui-abanico',146,-14,780,0).replace('rotate:0deg','clip-path:polygon(0 0,100% 0,100% 71%,92% 75.5%,80% 78.500%,66% 80.300%,50% 80.800%,34% 80.300%,20% 78.500%,8% 75.500%,0 71%)'),x('La IA dice:',66,952,124,B),x('ese color,',64,1070,150,AM),x('mejor no.',62,1204,200,B))
+    p(AM,x('ChatGPT',62,70,196,K),x('contra un',66,256,136,K),ob(AM,'pizza-chip',250,376,620,-14),x('maestro',62,1024,150,K),x('pizzero',58,1156,232,K))
+    p(LA,x('¿Hacienda',60,70,178,K),x('la llamó por<br>su chatbot',66,250,150,K),ob(LA,'telefono-duda',180,548,710,3))
+    p(CO,x('Le cobraron',66,74,142,K),x('3.284 $',60,196,272,K),ob(CO,'caja-tiburon',6,430,1060,0),box(196,1050,640,366,B,'clip-path:polygon(0 0,100% 0,97% 82%,86% 100%,70% 90%,52% 99%,34% 89%,17% 100%,3% 84%)'),x('Su tope:',282,1092,112,K),x('100 $',262,1188,214,K),img('caja-tiburon',6,430,1060,'clip-path:inset(0 0 39.5% 0)'))
+    p(ME,ob(ME,'robot-espera',478,36,628,0),x('¿Contratar<br>una IA?',62,78,112,K),x('Todavía no.',58,1196,190,K))
+    p(M,x('Restaurante',66,74,146,B),ob(M,'cascos-num',-74,226,1220,0),x('73%',0,524,352,B,'width:1072px;text-align:center'),x('de llamadas<br>resueltas por IA',66,1112,134,B))
+    p(MA,ob(MA,'megafono-corcho',-40,-50,1160,-7),x('48 de 68',58,930,238,K),x('casos no<br>publican cifras',66,1152,132,K))
+    return ''.join(T)
+C={'f':(fusion,['#F6F2E9']*4,W),'e':(imposibles,['#FF7357','#86E0C3','#FFD13B','#6725D8'],W),'d':(doble,['#FF8068','#82E2C4','#FFD447','#6725D8'],W),'a':(cartelera,['#ff4a2b','#00b8a0','#ffd21f','#6d28d9'],W),'b':(hilo,['#cbb8ff','#ff5b3a','#f1efe9','#ffc83d'],K),'c':(archivo,['#f2f2f4',K,'#6d28d9','#f2f2f4'],K)}
 ic=lambda d,s=24,w=1.9:f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
 REEL='<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14 3l3 5.5"/><path d="M10 12v5.5l5-2.75z"/>'
 def pagina(k):
-    fn,hc,_=C[k]; g=fn(); hl=[('Hostelería','campana'),('Salud','muela'),('Comercio','maniqui'),('Consejos','lapiz')] if k!='e' else [('Hostelería','campana-cascos'),('Salud','fonendo-luna'),('Comercio','caja-tiburon'),('Consejos','robot-espera')]
-    hc=['#F6F2E9']*4 if k=='e' else hc
-    hs=''.join(f'<div class="hl"><span style="background:{c}"><img src="{A}m/{n}.png"{chr(32)+chr(115)+"tyle=filter:drop-shadow(2.5px_2.5px_0_#6725D8)".replace("_"," ").replace("=","=\"")+"\"" if k=="e" else ""}></span>{x}</div>' for (x,n),c in zip(hl,hc))
+    fn,hc,_=C[k]; g=fn(); hl=[('Hostelería','campana'),('Salud','muela'),('Comercio','maniqui'),('Consejos','lapiz')] if k not in 'ef' else [('Hostelería','campana-cascos'),('Salud','fonendo-luna'),('Comercio','caja-tiburon'),('Consejos','robot-espera')]
+    hc=['#F6F2E9']*4 if k in 'ef' else hc
+    hs=''.join(f'<div class="hl"><span style="background:{c}"><img src="{A}m/{n}.png"{chr(32)+chr(115)+"tyle=filter:drop-shadow(2.5px_2.5px_0_#6725D8)".replace("_"," ").replace("=","=\"")+"\"" if k in "ef" else ""}></span>{x}</div>' for (x,n),c in zip(hl,hc))
     reels=''.join(f'<svg class="rl" style="left:{(i%3)*143.33+121}px;top:{(i//3)*191.1+8}px" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4">{REEL}</svg>' for i in range(12))
     return f'''<!doctype html><meta charset=utf-8><style>
 @font-face{{font-family:IS;font-weight:400 700;src:url({A}instrument-sans-latin.woff2)}}
