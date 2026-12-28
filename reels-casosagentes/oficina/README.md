@@ -38,7 +38,9 @@ Dos al día, además del reel que Alex comparte a mano (eso alimenta los destaca
 Alex lo pidió el 28/12/2026: los mismos reels, sin contenido aparte. Prueba de 30 días.
 
 - Campos de la pieza: `tt` (hora, una hora después de Instagram), `ttt` (texto; vacío = no se publica allí), `urltt`. `meta/redes.tiktok` pasa a `true` cuando la cuenta está conectada y probada; hasta entonces no se publica nada.
-- Composio: `TIKTOK_UPLOAD_VIDEO` con `publish: true`, `privacy_level: PUBLIC_TO_EVERYONE`, `is_aigc: true` y `caption` = `ttt`; después `TIKTOK_FETCH_PUBLISH_STATUS`. Un `successful: true` con `error` dentro es un fallo. Si TikTok solo deja publicar en privado, subirlo a la bandeja (`publish: false`) y avisar a Alex para que lo publique con un toque.
+- Cuenta: Composio `tiktok_yook-coggle`, usuario `casosagentes.es`. Probado el 28/12: la app de Composio no puede publicar en público (`unaudited_client_can_only_post_to_private_accounts`), así que el vídeo se deja en la bandeja y Alex lo publica.
+- `TIKTOK_UPLOAD_VIDEO` falla con 404 al subir. Funciona en dos pasos desde el workbench: `proxy_execute("POST","/v2/post/publish/inbox/video/init/","tiktok",body={"source_info":{"source":"FILE_UPLOAD","video_size":n,"chunk_size":n,"total_chunk_count":1}})`, después `PUT` del archivo a `upload_url` con `Content-Range: bytes 0-(n-1)/n`, y `TIKTOK_FETCH_PUBLISH_STATUS` hasta `SEND_TO_USER_INBOX` (30-60 s).
+- El archivo es `publicar/tiktok/<id>.mp4`. A la bandeja no llegan ni el texto ni la portada: se mandan a Alex en el aviso (texto, elegir como portada el último fotograma, activar «Contenido generado por IA»).
 - La cuenta de TikTok de Metricool es de otro proyecto: no usarla nunca.
 - Los reels con guía por palabra no van a TikTok hasta que la guía esté en casosagentes.es, porque allí no se puede entregar por mensaje.
 
