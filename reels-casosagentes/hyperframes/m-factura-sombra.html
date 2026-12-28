@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>factura-sombra</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
 <body>
-<div id="root" class="root" data-composition-id="m-factura-sombra" data-start="0" data-width="1080" data-height="1920" data-duration="21.0" data-fps="30" data-motion-blur="on">
-  <div id="escena" class="clip" data-start="0" data-duration="21.0"></div>
+<div id="root" class="root" data-composition-id="m-factura-sombra" data-start="0" data-width="1080" data-height="1920" data-duration="21.5" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="21.5"></div>
 </div>
 <script src="assets/mundo.js"></script>
+<script>desplaza([[0, 0], [4.5, 4.5], [10.5, 10.5], [16.0, 16.0], [16.195, 16.143], [16.838, 16.714], [17.016, 16.929], [17.123, 17.071], [17.48, 17.286], [17.623, 17.5], [18.552, 19.0], [18.695, 19.143], [19.695, 20.214], [20.68, 21.18]])</script>
 <script>
 const CO="#FF7357",MA="#F6F2E9",LA="#CDBBFF",M="#6725D8",W="#FFFCF5",AM="#FFD13B";
 const mil=v=>{v=Math.round(v);return v>999?Math.floor(v/1000)+"."+String(v%1000).padStart(3,"0"):""+v};

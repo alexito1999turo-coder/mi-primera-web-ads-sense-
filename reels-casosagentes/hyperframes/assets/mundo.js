@@ -24,3 +24,6 @@ const cuenta=(e,a,b,t,d,suf="",ease="power1.inOut")=>{const o={v:a};tl.to(o,{v:b
 const tiembla=(e,t,f=14)=>{for(let k=0;k<6;k++)tl.to(e,{x:(k%2?-1:1)*f*(1-k/6),y:(k%3-1)*f*.6,duration:.035,ease:"none"},t+k*.035);tl.to(e,{x:0,y:0,duration:.03},t+.21)};
 const az=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(4242);   // azar fijo: cada render sale igual
 const fin=(id)=>{fit();document.fonts.ready.then(fit);window.__timelines=window.__timelines||{};window.__timelines[id]=tl};
+// si se regraba una frase, corre los tiempos ya escritos: pares [antes, ahora], con interpolación entre ellos
+const desplaza=A=>{const f=t=>{if(typeof t!=="number"||t<0.001)return t;let k=A.findIndex(a=>a[0]>t);if(k<0){const u=A[A.length-1];return t+u[1]-u[0]}if(k===0)return t;const p=A[k-1],q=A[k];return p[1]+(t-p[0])*(q[1]-p[1])/(q[0]-p[0])};
+for(const m of["to","set","fromTo"]){const o=tl[m].bind(tl),n=m==="fromTo"?3:2;tl[m]=(...a)=>{if(typeof a[n]==="number")a[n]=f(a[n]);return o(...a)}}};

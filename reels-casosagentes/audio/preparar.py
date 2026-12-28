@@ -7,6 +7,9 @@ from pathlib import Path
 import numpy as np
 R = Path(__file__).resolve().parent.parent; p = Path(sys.argv[1]); g = json.loads(p.read_text()); T = g["tempo"]; SR = 16000
 W = json.loads((R / f"audio/{g['id']}.words.json").read_text()); mp3 = f"audio/{g['id']}.mp3"
+import re
+mal = [f for f in g["frases"].values() if re.search(r"\bIAs?\b", f)]
+assert not mal, f"La voz pronuncia mal «IA»: escribe «inteligencia artificial» o la herramienta. {mal}"
 x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", R / mp3, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
 rms = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same"))
 def silencio(a, b):                       # punto más callado entre dos palabras

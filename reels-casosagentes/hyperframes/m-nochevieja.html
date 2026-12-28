@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>nochevieja</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
 <body>
-<div id="root" class="root" data-composition-id="m-nochevieja" data-start="0" data-width="1080" data-height="1920" data-duration="18.0" data-fps="30" data-motion-blur="on">
-  <div id="escena" class="clip" data-start="0" data-duration="18.0"></div>
+<div id="root" class="root" data-composition-id="m-nochevieja" data-start="0" data-width="1080" data-height="1920" data-duration="18.5" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="18.5"></div>
 </div>
 <script src="assets/mundo.js"></script>
+<script>desplaza([[0, 0], [4.0, 4.0], [4.227, 4.259], [4.691, 4.473], [5.12, 5.045], [5.227, 5.116], [5.655, 5.545], [5.834, 5.759], [6.227, 6.045], [7.513, 7.725], [7.941, 8.154], [8.084, 8.296], [8.298, 8.511], [8.405, 8.618], [8.655, 8.868], [8.941, 9.154], [9.655, 9.868], [9.798, 10.011], [10.441, 10.654], [10.512, 10.725], [11.0, 11.5], [13.5, 14.0], [17.68, 18.18]])</script>
 <script>
 const N="#0b1233",G="#f3b52f";
 const confeti=(p,t0,d,cs)=>[...Array(64)].forEach(()=>{const x=az()*1080,y=az()*1920,e=caja(p,`left:${x}px;top:${y}px;width:${10+az()*16}px;height:${18+az()*20}px;background:${cs[Math.floor(az()*cs.length)]}`);tl.fromTo(e,{y:-260-az()*500,rotation:az()*360},{y:260+az()*500,x:az()*120-60,rotation:`+=${200+az()*500}`,duration:d,ease:"none"},t0)});

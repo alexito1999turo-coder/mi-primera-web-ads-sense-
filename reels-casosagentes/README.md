@@ -22,6 +22,8 @@ Un reel = un JSON en `guiones/`. Todos comparten plantilla: mismas escenas, tipo
    - Los reels nuevos usan por dentro los mismos colores que su portada.
 6. **La cifra se comprueba en la fuente** y la escena `ojo` dice qué no demuestra y quién lo cuenta.
 
+7. **La voz nunca lee «IA».** La sigla se pronuncia mal: en el guion hablado se escribe «inteligencia artificial», «inteligencias artificiales» o el nombre de la herramienta. En pantalla sí puede poner «IA». `audio/preparar.py` lo impide. Una frase ya grabada se cambia con `audio/parche.py`, sin rehacer el reel.
+
 | Escena | Motor |
 | --- | --- |
 | `gancho`, `como` | HyperFrames (`hyperframes/*.html`) |

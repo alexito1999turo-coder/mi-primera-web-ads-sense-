@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>tu-color</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
 <body>
-<div id="root" class="root" data-composition-id="m-tu-color" data-start="0" data-width="1080" data-height="1920" data-duration="18.0" data-fps="30" data-motion-blur="on">
-  <div id="escena" class="clip" data-start="0" data-duration="18.0"></div>
+<div id="root" class="root" data-composition-id="m-tu-color" data-start="0" data-width="1080" data-height="1920" data-duration="18.5" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="18.5"></div>
 </div>
 <script src="assets/mundo.js"></script>
+<script>desplaza([[0, 0], [0.286, 0.33], [0.643, 0.616], [0.786, 0.759], [1.214, 1.188], [2.214, 1.902], [2.357, 2.045], [2.464, 2.152], [2.571, 2.259], [2.857, 2.545], [4.0, 4.5], [10.0, 10.5], [14.0, 14.5], [17.68, 18.18]])</script>
 <script>
 const RO="#ff8fc7",W="#fff",MO="#3a1259",PA=["#d6a800","#ff6a4d","#00a596","#3f6bff","#b27bff"],NB=["mostaza","coral","teal","azul","lila"];
 const viste=(p,x,y,w,cs)=>cs.map(([n,t0,t1])=>{const e=I(p,"maniqui-"+n,x,y,w);if(t0>0)ver(e,t0);if(t1)fuera(e,t1);return e});

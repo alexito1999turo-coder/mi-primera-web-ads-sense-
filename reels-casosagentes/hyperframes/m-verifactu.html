@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>verifactu</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
 <body>
-<div id="root" class="root" data-composition-id="m-verifactu" data-start="0" data-width="1080" data-height="1920" data-duration="29.0" data-fps="30" data-motion-blur="on">
-  <div id="escena" class="clip" data-start="0" data-duration="29.0"></div>
+<div id="root" class="root" data-composition-id="m-verifactu" data-start="0" data-width="1080" data-height="1920" data-duration="30.0" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="30.0"></div>
 </div>
 <script src="assets/mundo.js"></script>
+<script>desplaza([[0, 0], [0.643, 0.643], [0.786, 0.786], [2.786, 3.143], [3.857, 4.286], [4.393, 4.75], [4.571, 4.929], [5.0, 6.0], [15.5, 16.5], [21.0, 22.0], [28.68, 29.68]])</script>
 <script>
 const CO="#FF7357",MA="#F6F2E9",LA="#CDBBFF",M="#6725D8",W="#FFFCF5",AM="#FFD13B",ME="#86E0C3";
 const obj=(p,n,x,y,w,c=M,o="50% 100%")=>{const g=caja(p,`left:${x}px;top:${y}px;width:${w}px;transform-origin:${o};filter:drop-shadow(24px 24px 0 ${c})`),i=I(g,n,0,0,w);i.style.position="static";i.style.display="block";return g};
@@ -12,7 +13,7 @@ const placa=(p,x,y,w,h,bg,c,html,extra="")=>caja(p,`left:${x}px;top:${y}px;width
 // 1 · el robot con orejas de burro: seis preguntas, seis cruces
 const s1=sc(CO,0,5.1);marca(s1,"PRUEBA PROPIA · 28 DIC 2026",INK);
 T(s1,"Preguntamos",80,290,150,INK,{out:1.62});T(s1,"a 6 IA.",68,430,260,W,{out:1.62});
-T(s1,"¿Cuándo es obligatorio",80,290,120,INK,{at:1.64,out:3.84});T(s1,"Verifactu?",70,410,230,W,{at:2.79,como:"golpe",out:3.84});T(s1,"Fallaron",80,290,170,INK,{at:3.86});T(s1,"las seis.",68,444,240,W,{at:4.5,como:"golpe"});
+T(s1,"La fecha de",80,290,150,INK,{at:1.64,out:3.84});T(s1,"Verifactu…",70,424,230,W,{at:2.79,como:"golpe",out:3.84});T(s1,"Fallaron",80,290,170,INK,{at:3.86});T(s1,"las seis.",68,444,240,W,{at:4.5,como:"golpe"});
 const r1=obj(s1,"robot-burro",250,690,700);tl.to(r1,{rotation:-3,duration:.4,ease:"sine.inOut",yoyo:true,repeat:7},0).to(r1,{rotation:0,y:36,scaleY:.95,duration:.14,ease:"power3.in"},3.9).to(r1,{y:0,scaleY:1,duration:.4,ease:"elastic.out(1.2,.4)"},4.06);
 [...Array(6)].forEach((_,i)=>{const p=placa(s1,80,712+i*122,104,104,W,INK,`<span>${i+1}</span>`,`border-radius:50%;border:6px solid ${INK};display:grid;place-items:center;font-size:54px`);tl.fromTo(p,{scale:0},{scale:1,duration:.2,ease:"back.out(2)"},.05+i*.1);const x=placa(s1,80,712+i*122,104,104,M,W,"✕",`border-radius:50%;border:6px solid ${INK};display:grid;place-items:center;font-size:62px`);const t=3.86+i*.12;ver(x,t);tl.fromTo(x,{scale:1.7},{scale:1,duration:.12,ease:"power4.in"},t)});tiembla(s1,4.6,16);
 // 2 · seis respuestas, ninguna buena
