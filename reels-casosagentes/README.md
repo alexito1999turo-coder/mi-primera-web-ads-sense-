@@ -76,3 +76,10 @@ La escena `como` es la única propia de cada tipo de caso: `como-reserva` (hoste
 Un sector nuevo necesita sus recortes y, si hace falta, su `como-*.html`.
 
 Remotion es gratis para particulares y empresas de hasta 3 personas. HyperFrames es Apache 2.0.
+
+## Regla 9: etiquetar y avisar al negocio del caso (Alex, 28/12/2026)
+
+- Todo reel sobre un negocio real lo etiqueta en Instagram y en LinkedIn, si tiene cuenta oficial. La cuenta se confirma en su web, nunca por el nombre.
+- A particulares no se les etiqueta (por ejemplo, la diseñadora de `hacienda-llama`).
+- En la oficina, al preparar la pieza: `etqig` (usuarios sin @), `etqli` ({nombre exacto de la página: urn:li:organization:id}) y `aviso` {negocio, canales, red, texto con {enlace}}.
+- El mensaje es corto, enseña el vídeo, ofrece corregir y pide compartirlo sin presionar. Lo envía Alex, una sola vez; Claude no escribe a otras cuentas.
