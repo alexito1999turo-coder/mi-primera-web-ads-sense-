@@ -5,7 +5,7 @@ import re, subprocess
 from pathlib import Path
 import propuestas as P
 AQUI = Path(__file__).resolve().parent; PUB = AQUI.parent / "publicar"
-ORDEN = {"tu-color": 5, "duelo-pizza": 6, "hacienda-llama": 7, "factura-sombra": 8, "proposito": 9, "nochevieja": 10, "quien-firma": 11, "seis-platos": 12}
+ORDEN = {"tu-color": 5, "duelo-pizza": 6, "hacienda-llama": 7, "factura-sombra": 8, "proposito": 9, "nochevieja": 10, "quien-firma": 11, "seis-platos": 12, "verifactu": 13}
 casillas = re.split(r'(?=<div class="t" )', P.fusion())[1:]
 css = re.search(r"<style>.*?</style>", P.pagina("f"), re.S).group(0)
 for i, k in ORDEN.items():

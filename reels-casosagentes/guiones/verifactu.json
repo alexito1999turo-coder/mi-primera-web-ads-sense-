@@ -1,0 +1,434 @@
+{
+ "id": "verifactu",
+ "fps": 30,
+ "bpm": 120,
+ "tempo": 1.12,
+ "sector": "PRUEBA PROPIA",
+ "frases": {
+  "gancho": "Preguntamos a seis IA cuándo es obligatorio Verifactu. Fallaron las seis.",
+  "dato": "Unas dicen que en enero de dos mil veintisiete. Otras, que ya lo era. La fecha buena la da Hacienda: seis de octubre de dos mil veintiocho. Para sociedades, y para autónomos.",
+  "ojo": "Ojo: contestaron de memoria, sin buscar en internet. Y sin avisar de que podían equivocarse.",
+  "reto": "Así que pídele siempre el enlace oficial. Y ahora, haz la prueba con la tuya. ¿Qué fecha te dice? Pégala aquí."
+ },
+ "mundo": {
+  "bg": "#FF7357",
+  "tinta": "#131313",
+  "acento": "#6725D8",
+  "grande": "6 de 6",
+  "a": "fallaron",
+  "b": "la",
+  "c": "fecha",
+  "img": [
+   "robot-burro",
+   290,
+   1290,
+   500
+  ]
+ },
+ "segmentos": [
+  {
+   "voz": "audio/verifactu.mp3",
+   "de": 0.0,
+   "a": 5.384,
+   "en": 0.0
+  },
+  {
+   "voz": "audio/verifactu.mp3",
+   "de": 6.02,
+   "a": 17.438,
+   "en": 5.0
+  },
+  {
+   "voz": "audio/verifactu.mp3",
+   "de": 17.944,
+   "a": 24.019,
+   "en": 15.5
+  },
+  {
+   "voz": "audio/verifactu.mp3",
+   "de": 24.34,
+   "a": 32.017,
+   "en": 21.0
+  }
+ ],
+ "escenas": {
+  "gancho": 0.0,
+  "dato": 5.0,
+  "ojo": 15.5,
+  "reto": 21.0
+ },
+ "duracion": 29.0,
+ "musica": {
+  "raices": [
+   49,
+   46.25,
+   43.65,
+   46.25
+  ],
+  "bombo": "1100",
+  "palma": "0010",
+  "bajo": "1011",
+  "hat": "0111",
+  "arpegio": [
+   8,
+   9,
+   12
+  ],
+  "timbre": "contrabajo",
+  "brillo": 0.12
+ },
+ "efectos": [
+  [
+   "golpe",
+   0,
+   0.4
+  ],
+  [
+   "burbuja",
+   0.05,
+   0.2
+  ],
+  [
+   "burbuja",
+   0.15000000000000002,
+   0.2
+  ],
+  [
+   "burbuja",
+   0.25,
+   0.2
+  ],
+  [
+   "burbuja",
+   0.35000000000000003,
+   0.2
+  ],
+  [
+   "burbuja",
+   0.45,
+   0.2
+  ],
+  [
+   "burbuja",
+   0.55,
+   0.2
+  ],
+  [
+   "golpe",
+   2.79,
+   0.4
+  ],
+  [
+   "sello",
+   3.86,
+   0.3
+  ],
+  [
+   "sello",
+   3.98,
+   0.3
+  ],
+  [
+   "sello",
+   4.1,
+   0.3
+  ],
+  [
+   "sello",
+   4.22,
+   0.3
+  ],
+  [
+   "sello",
+   4.34,
+   0.3
+  ],
+  [
+   "sello",
+   4.46,
+   0.3
+  ],
+  [
+   "golpe",
+   4.6,
+   0.6
+  ],
+  [
+   "barrido",
+   4.85,
+   0.3
+  ],
+  [
+   "tecla",
+   5.15,
+   0.35
+  ],
+  [
+   "tecla",
+   5.24,
+   0.35
+  ],
+  [
+   "tecla",
+   5.33,
+   0.35
+  ],
+  [
+   "tecla",
+   5.42,
+   0.35
+  ],
+  [
+   "tecla",
+   5.510000000000001,
+   0.35
+  ],
+  [
+   "tecla",
+   5.6000000000000005,
+   0.35
+  ],
+  [
+   "golpe",
+   6.02,
+   0.4
+  ],
+  [
+   "tic",
+   6.1,
+   0.3
+  ],
+  [
+   "tic",
+   6.24,
+   0.3
+  ],
+  [
+   "sello",
+   7.75,
+   0.22
+  ],
+  [
+   "sello",
+   7.87,
+   0.22
+  ],
+  [
+   "sello",
+   7.99,
+   0.22
+  ],
+  [
+   "sello",
+   8.11,
+   0.22
+  ],
+  [
+   "golpe",
+   8.27,
+   0.4
+  ],
+  [
+   "barrido",
+   9,
+   0.3
+  ],
+  [
+   "tecla",
+   9.4,
+   0.3
+  ],
+  [
+   "tecla",
+   9.72,
+   0.3
+  ],
+  [
+   "rasgar",
+   9.9,
+   0.32
+  ],
+  [
+   "tecla",
+   10.040000000000001,
+   0.3
+  ],
+  [
+   "golpe",
+   10.3,
+   0.36
+  ],
+  [
+   "tecla",
+   10.36,
+   0.3
+  ],
+  [
+   "rasgar",
+   10.5,
+   0.32
+  ],
+  [
+   "tecla",
+   10.68,
+   0.3
+  ],
+  [
+   "tecla",
+   11.0,
+   0.3
+  ],
+  [
+   "rasgar",
+   11.1,
+   0.32
+  ],
+  [
+   "golpe",
+   11.27,
+   0.45
+  ],
+  [
+   "tecla",
+   11.32,
+   0.3
+  ],
+  [
+   "tecla",
+   11.64,
+   0.3
+  ],
+  [
+   "tecla",
+   11.96,
+   0.3
+  ],
+  [
+   "rasgar",
+   12.2,
+   0.32
+  ],
+  [
+   "campana",
+   12.2,
+   0.3,
+   1.6,
+   523
+  ],
+  [
+   "tecla",
+   12.280000000000001,
+   0.3
+  ],
+  [
+   "tecla",
+   12.600000000000001,
+   0.3
+  ],
+  [
+   "tecla",
+   12.92,
+   0.3
+  ],
+  [
+   "tecla",
+   13.24,
+   0.3
+  ],
+  [
+   "tecla",
+   13.56,
+   0.3
+  ],
+  [
+   "tecla",
+   13.88,
+   0.3
+  ],
+  [
+   "tecla",
+   14.2,
+   0.3
+  ],
+  [
+   "golpe",
+   14.45,
+   0.36
+  ],
+  [
+   "tecla",
+   14.52,
+   0.3
+  ],
+  [
+   "tecla",
+   14.84,
+   0.3
+  ],
+  [
+   "barrido",
+   15.15,
+   0.35
+  ],
+  [
+   "golpe",
+   16.8,
+   0.4
+  ],
+  [
+   "golpe",
+   18.12,
+   0.4
+  ],
+  [
+   "golpe",
+   19.98,
+   0.4
+  ],
+  [
+   "barrido",
+   20.75,
+   0.3
+  ],
+  [
+   "metal",
+   21.45,
+   0.6
+  ],
+  [
+   "golpe",
+   22.55,
+   0.4
+  ],
+  [
+   "burbuja",
+   24,
+   0.4
+  ],
+  [
+   "golpe",
+   25.05,
+   0.36
+  ],
+  [
+   "burbuja",
+   26,
+   0.3
+  ],
+  [
+   "golpe",
+   26.45,
+   0.4
+  ],
+  [
+   "golpe",
+   27.6,
+   0.55
+  ],
+  [
+   "barrido",
+   28.6,
+   0.3
+  ]
+ ]
+}

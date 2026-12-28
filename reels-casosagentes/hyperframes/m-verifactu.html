@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>verifactu</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
+<body>
+<div id="root" class="root" data-composition-id="m-verifactu" data-start="0" data-width="1080" data-height="1920" data-duration="29.0" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="29.0"></div>
+</div>
+<script src="assets/mundo.js"></script>
+<script>
+const CO="#FF7357",MA="#F6F2E9",LA="#CDBBFF",M="#6725D8",W="#FFFCF5",AM="#FFD13B",ME="#86E0C3";
+const obj=(p,n,x,y,w,c=M,o="50% 100%")=>{const g=caja(p,`left:${x}px;top:${y}px;width:${w}px;transform-origin:${o};filter:drop-shadow(24px 24px 0 ${c})`),i=I(g,n,0,0,w);i.style.position="static";i.style.display="block";return g};
+const placa=(p,x,y,w,h,bg,c,html,extra="")=>caja(p,`left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};color:${c};box-sizing:border-box;font-weight:700;letter-spacing:-.045em;${extra}`,html);
+// 1 · el robot con orejas de burro: seis preguntas, seis cruces
+const s1=sc(CO,0,5.1);marca(s1,"PRUEBA PROPIA · 28 DIC 2026",INK);
+T(s1,"Preguntamos",80,290,150,INK,{out:1.62});T(s1,"a 6 IA.",68,430,260,W,{out:1.62});
+T(s1,"¿Cuándo es obligatorio",80,290,120,INK,{at:1.64,out:3.84});T(s1,"Verifactu?",70,410,230,W,{at:2.79,como:"golpe",out:3.84});T(s1,"Fallaron",80,290,170,INK,{at:3.86});T(s1,"las seis.",68,444,240,W,{at:4.5,como:"golpe"});
+const r1=obj(s1,"robot-burro",250,690,700);tl.to(r1,{rotation:-3,duration:.4,ease:"sine.inOut",yoyo:true,repeat:7},0).to(r1,{rotation:0,y:36,scaleY:.95,duration:.14,ease:"power3.in"},3.9).to(r1,{y:0,scaleY:1,duration:.4,ease:"elastic.out(1.2,.4)"},4.06);
+[...Array(6)].forEach((_,i)=>{const p=placa(s1,80,712+i*122,104,104,W,INK,`<span>${i+1}</span>`,`border-radius:50%;border:6px solid ${INK};display:grid;place-items:center;font-size:54px`);tl.fromTo(p,{scale:0},{scale:1,duration:.2,ease:"back.out(2)"},.05+i*.1);const x=placa(s1,80,712+i*122,104,104,M,W,"✕",`border-radius:50%;border:6px solid ${INK};display:grid;place-items:center;font-size:62px`);const t=3.86+i*.12;ver(x,t);tl.fromTo(x,{scale:1.7},{scale:1,duration:.12,ease:"power4.in"},t)});tiembla(s1,4.6,16);
+// 2 · seis respuestas, ninguna buena
+const s2=sc(MA,5,9.3,2);tl.fromTo(s2,{x:1080},{x:0,duration:.24,ease:"power4.out"},4.92);tl.set(s2,{autoAlpha:1},4.92);marca(s2,"LO QUE CONTESTARON PARA SOCIEDADES",INK);
+T(s2,"Unas dicen",80,290,150,INK,{at:5.05,out:7.68});T(s2,"enero de 2027.",70,424,190,M,{at:6.02,como:"golpe",out:7.68});T(s2,"Otras,",80,290,150,INK,{at:7.7});T(s2,"que ya lo era.",70,424,190,M,{at:8.27,como:"golpe"});
+[["GPT","1 ene 2027",0],["Claude","1 ene 2027",0],["Grok","1 ene 2026",1],["Gemini","1 jul 2025",1],["Mistral","1 jul 2025",1],["DeepSeek","1 jul 2025",1]].forEach(([a,b,g],i)=>{const e=placa(s2,80,668+i*130,840,112,W,INK,`<span style="font-size:58px">${a}</span><span style="font-size:58px">${b}</span>`,`border:5px solid ${INK};display:flex;align-items:center;justify-content:space-between;padding:0 34px`);const t=5.15+i*.09;ver(e,t);tl.fromTo(e,{x:i%2?900:-900},{x:0,duration:.26,ease:"power4.out"},t);const m=g?7.75+(i-2)*.12:6.1+i*.14;tl.to(e,{backgroundColor:g?CO:AM,duration:.08},m).to(e,{scale:1.03,duration:.07},m).to(e,{scale:1,duration:.14},m+.07)});
+nota(s2,"Modelos por API, sin buscar en internet",80,1462,"#6d6a63",5.8);
+// 3 · la fecha sale corriendo hasta 2028
+const s3=sc(AM,9.1,15.5,3);tl.fromTo(s3,{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)",duration:.24,ease:"power3.out"},9.1);marca(s3,"AGENCIA TRIBUTARIA · RDL 43/2026",INK);
+T(s3,"La fecha buena",80,290,140,INK,{at:9.2,out:11.25});T(s3,"la da Hacienda.",70,420,180,M,{at:10.3,como:"golpe",out:11.25});T(s3,"6 octubre",76,290,180,INK,{at:11.27,como:"golpe",out:13.5});T(s3,"2028",62,450,330,M,{at:12.2,como:"golpe",out:13.5});T(s3,"Sociedades",80,290,150,INK,{at:13.73});T(s3,"y autónomos.",70,424,200,M,{at:14.45,como:"golpe"});
+const s3g=caja(s3,"left:0;top:0;width:1080px;height:1920px");[...Array(13)].forEach((_,i)=>{const l=caja(s3g,`left:${-200+i*320}px;top:1500px;width:200px;height:16px;background:${INK}`);tl.fromTo(l,{x:0},{x:-2600,duration:6.2,ease:"none"},9.3)});
+const ca=obj(s3,"calendario-patas",190,820,640,M,"50% 60%");tl.fromTo(ca,{x:-1000},{x:0,duration:.6,ease:"power2.out"},9.3);for(let t=9.4,k=0;t<15.1;t+=.16,k++)tl.to(ca,{y:k%2?0:-34,rotation:k%2?-3:3,duration:.16,ease:"sine.inOut"},t);
+[["2027",9.9],["ene",10.5],["jul",11.1],["2028",12.2]].forEach(([x,t],i)=>{const h=placa(s3,430,900,230,190,W,INK,x,`border:5px solid ${INK};display:grid;place-items:center;font-size:84px`);ver(h,t);tl.fromTo(h,{x:0,y:0,rotation:0,scale:.6},{x:-760,y:-60+az()*300,rotation:-200+az()*80,scale:1,duration:.75,ease:"power1.in"},t);fuera(h,t+.75)});
+// 4 · de memoria, con los ojos vendados
+const s4=sc(M,15.4,21,4);tl.fromTo(s4,{clipPath:"circle(0px at 540px 1100px)"},{clipPath:"circle(1500px at 540px 1100px)",duration:.3,ease:"power2.in"},15.24);tl.set(s4,{autoAlpha:1},15.24);marca(s4,"OJO CON ESTA PRUEBA",LA);
+T(s4,"Contestaron",80,290,150,W,{at:15.6,out:17.52});T(s4,"de memoria.",70,424,220,AM,{at:16.8,como:"golpe",out:17.52});T(s4,"Sin buscar",80,290,150,W,{at:17.55,out:19.03});T(s4,"en internet.",70,424,220,AM,{at:18.12,como:"golpe",out:19.03});T(s4,"Y sin avisar",80,290,150,W,{at:19.05});T(s4,"del riesgo.",70,424,220,AM,{at:19.98,como:"golpe"});
+const r4=obj(s4,"robot-venda",190,720,660,LA,"50% 80%");tl.fromTo(r4,{y:1200},{y:0,duration:.4,ease:"back.out(1.3)"},15.5);[16.3,17.2,18.1,19.0,19.9].forEach((t,i)=>tl.to(r4,{rotation:i%2?9:-9,x:i%2?60:-60,duration:.5,ease:"sine.inOut"},t));
+nota(s4,"Con búsqueda activada podrían acertar",80,1462,LA,17.7);
+// 5 · el enlace oficial y la prueba del dueño
+const s5=sc(ME,20.9,0,5);tl.fromTo(s5,{y:1920},{y:0,duration:.24,ease:"power4.out"},20.85);tl.set(s5,{autoAlpha:1},20.85);marca(s5,"@casosagentes",INK);
+T(s5,"Pídele siempre",80,290,140,INK,{at:21.3,out:23.88});T(s5,"el enlace oficial.",70,420,180,M,{at:22.55,como:"golpe",out:23.88});T(s5,"Haz la prueba",80,290,150,INK,{at:23.95,out:25.96});T(s5,"con la tuya.",70,424,220,M,{at:25.05,como:"golpe",out:25.96});T(s5,"¿Qué fecha",80,290,160,INK,{at:25.98,out:27.2});T(s5,"te dice?",70,436,250,M,{at:26.45,como:"golpe",out:27.2});T(s5,"Pégala",80,290,170,INK,{at:27.23});T(s5,"aquí.",68,440,250,M,{at:27.6,como:"golpe"});
+const es=obj(s5,"eslabon",130,650,770,M,"50% 100%");fuera(es,23.9);tl.fromTo(es,{y:1100,rotation:20},{y:0,rotation:0,duration:.4,ease:"back.out(1.5)"},21.4).to(es,{rotation:-5,duration:.6,ease:"sine.inOut",yoyo:true,repeat:2},22);
+const ch=placa(s5,80,760,860,480,W,INK,`<div style="font:500 30px 'Geist Mono';letter-spacing:.02em;margin-bottom:26px">COPIA ESTA PREGUNTA</div>«¿Desde cuándo es obligatorio Verifactu para mi negocio? Dame el enlace oficial.»`,`border:6px solid ${INK};border-radius:60px 60px 60px 0;font-size:66px;line-height:1.1;padding:44px 50px;transform-origin:0 100%;box-shadow:24px 24px 0 ${M}`);mete(ch,24.0,"crece");
+boton(s5,"Pega su respuesta ↓",1290,M,W,26.0,170);
+// vuelta al primer fotograma
+const s6=sc(CO,28.7,0,9);marca(s6,"PRUEBA PROPIA · 28 DIC 2026",INK);T(s6,"Preguntamos",80,290,150,INK);T(s6,"a 6 IA.",68,430,260,W);obj(s6,"robot-burro",250,690,700);tl.fromTo(s6,{y:1920},{y:0,duration:.25,ease:"power4.out"},28.7);
+fin("m-verifactu");
+</script></body></html>

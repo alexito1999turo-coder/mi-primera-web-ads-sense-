@@ -117,6 +117,7 @@ def fusion():
     p(M,x('Restaurante',66,74,146,B),ob(M,'cascos-num',-74,226,1220,0),x('73%',0,524,352,B,'width:1072px;text-align:center'),x('de llamadas<br>resueltas por IA',66,1112,134,B))
     p(MA,ob(MA,'megafono-corcho',-40,-50,1160,-7),x('48 de 68',58,930,238,K),x('casos no<br>publican cifras',66,1152,132,K))
     p(MA,x('El teléfono',62,70,176,K),x('suena.',58,234,206,K),ob(MA,'torre-platos',330,350,800,0),x('Lleva<br>seis<br>platos.',62,800,122,K))
+    p(CO,ob(CO,'robot-burro',250,40,830,0),x('6 IA.',60,74,216,K),x('Una fecha.',62,1046,150,K),x('Seis fallos.',58,1184,196,B))
     return ''.join(T)
 C={'f':(fusion,['#F6F2E9']*4,W),'e':(imposibles,['#FF7357','#86E0C3','#FFD13B','#6725D8'],W),'d':(doble,['#FF8068','#82E2C4','#FFD447','#6725D8'],W),'a':(cartelera,['#ff4a2b','#00b8a0','#ffd21f','#6d28d9'],W),'b':(hilo,['#cbb8ff','#ff5b3a','#f1efe9','#ffc83d'],K),'c':(archivo,['#f2f2f4',K,'#6d28d9','#f2f2f4'],K)}
 ic=lambda d,s=24,w=1.9:f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
