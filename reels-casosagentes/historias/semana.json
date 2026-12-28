@@ -1,0 +1,302 @@
+[
+ {
+  "id": "12-29a",
+  "fecha": "2026-12-29",
+  "hora": "14:00",
+  "f": "co",
+  "titulo": "¿Cuánto pagas al mes por tus <em>IA</em>?",
+  "o": "caja-tiburon",
+  "w": 760,
+  "x": 250,
+  "y": 700,
+  "pide": "Respóndeme con la cifra"
+ },
+ {
+  "id": "12-29b",
+  "fecha": "2026-12-29",
+  "hora": "21:00",
+  "f": "cr",
+  "titulo": "Antes de pagar por una IA, <em>pregunta esto</em>",
+  "o": "caja-tiburon",
+  "w": 420,
+  "x": 640,
+  "y": 1290,
+  "t": 112,
+  "lista": [
+   [
+    "1",
+    "El tope de gasto, ¿corta o solo avisa?"
+   ],
+   [
+    "2",
+    "Si se equivoca, ¿quién responde?"
+   ],
+   [
+    "3",
+    "¿Cómo me doy de baja?"
+   ]
+  ]
+ },
+ {
+  "id": "12-30a",
+  "fecha": "2026-12-30",
+  "hora": "14:00",
+  "f": "am",
+  "titulo": "¿Quién hace mejor <em>pizza</em>?",
+  "o": "pizza-chip",
+  "w": 620,
+  "x": 420,
+  "y": 1010,
+  "lista": [
+   [
+    "A",
+    "ChatGPT"
+   ],
+   [
+    "B",
+    "El pizzero"
+   ]
+  ],
+  "pide": "Responde A o B"
+ },
+ {
+  "id": "12-30b",
+  "fecha": "2026-12-30",
+  "hora": "21:00",
+  "f": "cr",
+  "titulo": "Lo que ninguna IA sabe <em>de tu bar</em>",
+  "o": "pizza-chip",
+  "w": 400,
+  "x": 620,
+  "y": 1300,
+  "t": 122,
+  "lista": [
+   [
+    "1",
+    "Qué plato se acaba primero"
+   ],
+   [
+    "2",
+    "Qué proveedor falla en agosto"
+   ],
+   [
+    "3",
+    "Qué cliente viene los martes"
+   ]
+  ]
+ },
+ {
+  "id": "12-31a",
+  "fecha": "2026-12-31",
+  "hora": "16:30",
+  "f": "mo",
+  "titulo": "Esta noche, deja una <em>libreta</em> junto al teléfono",
+  "o": "campana-telefono",
+  "w": 900,
+  "x": 150,
+  "y": 770,
+  "t": 122,
+  "pide": "Una raya por cada llamada sin coger"
+ },
+ {
+  "id": "12-31b",
+  "fecha": "2026-12-31",
+  "hora": "20:00",
+  "f": "am",
+  "titulo": "¿Cuántas llamadas <em>sin coger</em> llevas hoy?",
+  "o": "campana-cascos",
+  "w": 820,
+  "x": 150,
+  "y": 780,
+  "pide": "Respóndeme con el número"
+ },
+ {
+  "id": "01-01a",
+  "fecha": "2027-01-01",
+  "hora": "17:00",
+  "f": "me",
+  "titulo": "Día 1 de 7. Apunta <em>una tarea</em> que repitas",
+  "o": "lapiz-visto",
+  "w": 800,
+  "x": 190,
+  "y": 740,
+  "pide": "Respóndeme cuál es"
+ },
+ {
+  "id": "01-01b",
+  "fecha": "2027-01-01",
+  "hora": "20:00",
+  "f": "cr",
+  "titulo": "¿Cuál le darías a <em>una IA</em>?",
+  "o": "robot-espera",
+  "w": 420,
+  "x": 560,
+  "y": 990,
+  "lista": [
+   [
+    "1",
+    "La que más te aburra"
+   ],
+   [
+    "2",
+    "Que se pueda deshacer"
+   ]
+  ]
+ },
+ {
+  "id": "01-02a",
+  "fecha": "2027-01-02",
+  "hora": "14:00",
+  "f": "la",
+  "titulo": "¿Cuándo es obligatorio <em>Verifactu</em>?",
+  "o": "calendario-patas",
+  "w": 400,
+  "x": 560,
+  "y": 1150,
+  "t": 112,
+  "lista": [
+   [
+    "A",
+    "Ya lo es"
+   ],
+   [
+    "B",
+    "En 2027"
+   ],
+   [
+    "C",
+    "En 2028"
+   ]
+  ],
+  "pide": "Responde con la letra"
+ },
+ {
+  "id": "01-02b",
+  "fecha": "2027-01-02",
+  "hora": "21:00",
+  "f": "co",
+  "titulo": "Era la C. El <em>6 de octubre de 2028</em>",
+  "o": "robot-burro",
+  "w": 700,
+  "x": 220,
+  "y": 620,
+  "t": 136,
+  "pide": "Pruébalo con la tuya"
+ },
+ {
+  "id": "01-03a",
+  "fecha": "2027-01-03",
+  "hora": "14:00",
+  "f": "mo",
+  "titulo": "¿Subirías <em>tu cara</em> a una tienda online?",
+  "o": "maniqui-abanico",
+  "w": 560,
+  "x": 300,
+  "y": 740,
+  "pide": "Responde SÍ o NO"
+ },
+ {
+  "id": "01-03b",
+  "fecha": "2027-01-03",
+  "hora": "21:00",
+  "f": "cr",
+  "titulo": "Antes de subir <em>tu cara</em>, pregunta",
+  "o": "maniqui-abanico",
+  "w": 330,
+  "x": 690,
+  "y": 1130,
+  "t": 122,
+  "lista": [
+   [
+    "1",
+    "¿Dónde se guarda la foto?"
+   ],
+   [
+    "2",
+    "¿Cuánto tiempo?"
+   ],
+   [
+    "3",
+    "¿Quién la ve?"
+   ]
+  ]
+ },
+ {
+  "id": "01-04a",
+  "fecha": "2027-01-04",
+  "hora": "14:00",
+  "f": "am",
+  "titulo": "Sala llena y suena <em>el teléfono</em>",
+  "o": "torre-platos",
+  "w": 430,
+  "x": 600,
+  "y": 1020,
+  "lista": [
+   [
+    "A",
+    "Lo cojo yo"
+   ],
+   [
+    "B",
+    "Que suene"
+   ],
+   [
+    "C",
+    "Lo coge una IA"
+   ]
+  ],
+  "pide": "Responde con la letra"
+ },
+ {
+  "id": "01-04b",
+  "fecha": "2027-01-04",
+  "hora": "21:00",
+  "f": "mo",
+  "titulo": "12 llamadas para <em>pillar</em> a una IA",
+  "o": "mesa-tirada",
+  "w": 1040,
+  "x": 20,
+  "y": 720,
+  "t": 140,
+  "pide": "Comenta RESERVA en el reel"
+ },
+ {
+  "id": "01-05a",
+  "fecha": "2027-01-05",
+  "hora": "14:00",
+  "f": "me",
+  "titulo": "Pregúntale a tu chatbot: <em>«¿quién eres?»</em>",
+  "o": "telefono-duda",
+  "w": 620,
+  "x": 260,
+  "y": 770,
+  "t": 122,
+  "pide": "Mándame lo que conteste"
+ },
+ {
+  "id": "01-05b",
+  "fecha": "2027-01-05",
+  "hora": "21:00",
+  "f": "cr",
+  "titulo": "Si tu chatbot habla <em>de Hacienda</em>",
+  "o": "telefono-duda",
+  "w": 360,
+  "x": 660,
+  "y": 1180,
+  "t": 118,
+  "lista": [
+   [
+    "1",
+    "No uses su logo"
+   ],
+   [
+    "2",
+    "Di que no es un producto suyo"
+   ],
+   [
+    "3",
+    "Avisa de que puede fallar"
+   ]
+  ]
+ }
+]

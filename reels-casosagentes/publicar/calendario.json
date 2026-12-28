@@ -21,7 +21,7 @@
    "linkedin": "08:30",
    "instagram": "19:00",
    "aprobado": true,
-   "nota": "piloto La sombra de la IA"
+   "nota": "Aprobada por Alex en la oficina o en el chat, 28/12"
   },
   {
    "fecha": "2026-12-30",
@@ -30,7 +30,7 @@
    "linkedin": "08:30",
    "instagram": "19:00",
    "aprobado": true,
-   "nota": "Aprobada por Alex en el chat con la voz nueva, 28/12"
+   "nota": "Aprobada por Alex en la oficina o en el chat, 28/12"
   },
   {
    "fecha": "2026-12-31",
@@ -38,8 +38,8 @@
    "caso": "puerto-noble-madrid-agente-ia-telefono-whatsapp-reservas",
    "linkedin": "08:30",
    "instagram": "13:00",
-   "aprobado": false,
-   "nota": "Voz cambiada tras el sí: espera nueva aprobación en la oficina"
+   "aprobado": true,
+   "nota": "Aprobada por Alex en la oficina o en el chat, 28/12"
   },
   {
    "fecha": "2027-01-01",
@@ -47,8 +47,8 @@
    "caso": "consejo-siete-dias",
    "linkedin": "11:00",
    "instagram": "12:00",
-   "aprobado": false,
-   "nota": "Voz cambiada tras el sí: espera nueva aprobación en la oficina"
+   "aprobado": true,
+   "nota": "Aprobada por Alex en la oficina o en el chat, 28/12"
   },
   {
    "fecha": "2027-01-02",
@@ -56,8 +56,8 @@
    "caso": "actualidad-verifactu-aplazado-2028",
    "linkedin": "10:00",
    "instagram": "19:00",
-   "aprobado": false,
-   "nota": "Fecha adelantada con el sí de Alex el 28/12. Falta su sí al vídeo."
+   "aprobado": true,
+   "nota": "Aprobada por Alex en la oficina o en el chat, 28/12"
   },
   {
    "fecha": "2027-01-03",
@@ -65,8 +65,8 @@
    "caso": "konestilochic-tauste-ia-colorimetria-probador-virtual",
    "linkedin": "10:00",
    "instagram": "19:00",
-   "aprobado": false,
-   "nota": "Voz cambiada tras el sí: espera nueva aprobación en la oficina"
+   "aprobado": true,
+   "nota": "Aprobada por Alex en la oficina o en el chat, 28/12"
   },
   {
    "fecha": "2027-01-04",
@@ -74,8 +74,8 @@
    "caso": "ejemplo-recepcionista-reservas-restaurante",
    "linkedin": "08:30",
    "instagram": "19:00",
-   "aprobado": false,
-   "nota": "Voz cambiada tras el sí: espera nueva aprobación en la oficina"
+   "aprobado": true,
+   "nota": "Aprobada por Alex en la oficina o en el chat, 28/12"
   },
   {
    "fecha": "2027-01-05",
@@ -84,7 +84,7 @@
    "linkedin": "08:30",
    "instagram": "19:00",
    "aprobado": true,
-   "nota": ""
+   "nota": "Aprobada por Alex en la oficina o en el chat, 28/12"
   }
  ]
 }

@@ -20,3 +20,13 @@ Estados de una pieza: idea → guion → produccion → pendiente → aprobado �
 - Escrituras con `ifVersion` y `update` o `merge`: Alex puede estar editando la misma ficha.
 - Los botones escriben la orden y avisan con `fire_trigger` a `trig_017t1TYYV4MNf5iouuqLf31r`.
 - `sembrar.py` generó las fichas iniciales. No se vuelve a ejecutar: pisaría lo que Alex haya cambiado.
+
+## Historias
+
+Dos al día, además del reel que Alex comparte a mano (eso alimenta los destacados y sí lleva enlace al reel).
+
+- La primera pide una respuesta fácil sobre el tema del día (A o B, SÍ o NO, una cifra). La segunda da algo útil: la solución o una lista de tres.
+- `historias/semana.json` → `node historias/generar.cjs historias/semana.json` → `historias/<id>.jpg`, 1080x1920. Zona de texto entre y 270 y 1600. Mismos seis fondos, objetos y sombra morada.
+- Por la API salen sin encuesta, enlace ni destacado. Las guías se piden comentando en el reel, no contestando a la historia: las respuestas a historias las lee Alex.
+- Ficha en `historias/h-<id>`: `texto`, `pide`, `fecha`, `hora`, `auto: true`, `media.p`, `ver` (sha1[:10] del jpg) y `estado` pendiente → aprobada → publicada. Vista previa en `media/h-<id>.jpg`, 540 px.
+- La rutina del domingo prepara también las 14 de la semana y las deja en «pendiente». Nada de cifras ni casos inventados.
