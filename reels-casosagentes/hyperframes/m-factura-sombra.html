@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>factura-sombra</title><link rel="stylesheet" href="assets/base.css"><script src="assets/gsap.min.js"></script></head>
+<body>
+<div id="root" class="root" data-composition-id="m-factura-sombra" data-start="0" data-width="1080" data-height="1920" data-duration="21.0" data-fps="30" data-motion-blur="on">
+  <div id="escena" class="clip" data-start="0" data-duration="21.0"></div>
+</div>
+<script src="assets/mundo.js"></script>
+<script>
+const CO="#FF7357",MA="#F6F2E9",LA="#CDBBFF",M="#6725D8",W="#FFFCF5",AM="#FFD13B";
+const mil=v=>{v=Math.round(v);return v>999?Math.floor(v/1000)+"."+String(v%1000).padStart(3,"0"):""+v};
+// la caja: mandíbula detrás, lo que muerde en medio, cabeza delante. d = apertura en px
+const bicho=(p,x,y,w,som=M)=>{const k=w/885,g=caja(p,`left:${x}px;top:${y}px;width:${w}px;height:${923*k}px;transform-origin:50% 100%;filter:drop-shadow(${30*w/1000}px ${30*w/1000}px 0px ${som})`);caja(g,`left:${70*k}px;top:${500*k}px;width:${640*k}px;height:${130*k}px;background:#131313`);const m=I(g,"caja-abajo",0,558*k,w),b=caja(g,`left:0;top:${470*k}px;width:${w}px;height:1200px`),c=I(g,"caja-arriba",0,0,w);return{g,m,b,c,k}};
+const muerde=(b,t,d=.12,f=1)=>{const a=-118*b.k*f;tl.to([b.m],{y:a,duration:d*.45,ease:"power3.in"},t).to([b.m],{y:0,duration:d*.55,ease:"power2.out"},t+d*.45);tl.to(b.c,{y:10*b.k,duration:d*.45,ease:"power3.in"},t).to(b.c,{y:0,duration:d*.55},t+d*.45)};
+// 1 · el tope, el mordisco y el tique
+const s1=sc(CO,0,4.7);marca(s1,"CASO REAL · PYME TECNOLÓGICA",INK);
+const h=[T(s1,"Puso un tope",80,292,130,INK),T(s1,"de 100 $",70,412,250,INK)];h.forEach(e=>fuera(e,2.12));
+const b1=bicho(s1,40,690,1000);tl.fromTo(b1.g,{y:40},{y:0,duration:.5,ease:"back.out(2)"},0);
+const bi=caja(b1.b,`left:250px;top:42px;width:500px;height:330px;background:${W};clip-path:polygon(0 0,100% 0,97% 84%,86% 100%,70% 90%,52% 99%,34% 89%,17% 100%,3% 85%);transform-origin:50% 0;text-align:center;color:${INK};font-weight:700;letter-spacing:-.05em;font-size:176px;line-height:1;padding-top:92px;box-sizing:border-box`,"100 $");
+tl.fromTo(bi,{rotation:-3},{rotation:3,duration:.5,ease:"sine.inOut",yoyo:true,repeat:3},0);[.5,1.3].forEach(t=>{tl.to(b1.m,{y:26,duration:.2,ease:"power2.out"},t).to(b1.m,{y:0,duration:.2},t+.2)});
+muerde(b1,2.02,.24);tl.to(bi,{y:-330,scaleY:.2,duration:.16,ease:"power3.in"},2.12);fuera(bi,2.28);tiembla(s1,2.12,20);
+T(s1,"Le cobraron",80,292,150,INK,{at:2.16,como:"golpe"});const n=T(s1,"3.284 $",70,424,236,INK);ver(n,2.62);const o={v:100};tl.to(o,{v:3284,duration:1.7,ease:"power1.in",onUpdate:()=>{n.textContent=mil(o.v)+" $"}},2.66);
+const ro=caja(b1.b,`left:290px;top:60px;width:420px;height:900px;overflow:hidden`),ti=caja(ro,`left:0;top:0;width:420px;background:${W};color:${INK};font:500 34px/64px 'Geist Mono';padding:0 26px;box-sizing:border-box`,[...Array(60)].map((_,i)=>`<div style="display:flex;justify-content:space-between;border-bottom:2px dashed #cfcabd"><span>cargo</span><b>$</b></div>`).join(""));ver(ro,2.6);tl.fromTo(ti,{y:-3960},{y:-300,duration:1.95,ease:"power2.in"},2.6);
+for(let t=2.7;t<4.4;t+=.2)muerde(b1,t,.18,.32);tl.fromTo(n,{scale:1.14},{scale:1,duration:.15,ease:"power4.in",immediateRender:false},4.28);
+// 2 · tres baratas se duermen, la cara sigue comiendo
+const s2=sc(MA,4.5,10.7,2);tl.fromTo(s2,{y:1920},{y:0,duration:.24,ease:"power4.out"},4.4);tl.set(s2,{autoAlpha:1},4.4);marca(s2,"MÁLAGA · MARZO DE 2026",INK);
+T(s2,"Una pyme",80,290,150,INK,{at:4.55,out:5.95});T(s2,"de Málaga.",72,434,220,M,{at:5.12,out:5.95});T(s2,"Al llegar a",80,290,150,INK,{at:5.98,out:7.1});T(s2,"100 $…",68,430,205,M,{at:6.5,como:"golpe",out:7.1});
+T(s2,"Los baratos",80,290,150,INK,{at:7.14,out:9.02});T(s2,"se pararon.",72,434,210,INK,{at:8.12,como:"golpe",out:9.02});T(s2,"Los caros",80,290,170,INK,{at:9.05});T(s2,"siguieron.",70,446,230,M,{at:9.62,como:"golpe"});
+nota(s2,"Según la empresa, en El Español (19 mar 2026)",80,672,"#6d6a63",5.6);
+[0,1,2].forEach(i=>{const b=bicho(s2,80+i*312,752,270);tl.fromTo(b.g,{y:500,scale:.6},{y:0,scale:1,duration:.3,ease:"back.out(1.7)"},4.66+i*.1);for(let t=5.2+i*.07;t<7.6+i*.16;t+=.3)muerde(b,t,.2,.8);const f=8.0+i*.13;tl.to(b.m,{y:-118*b.k,duration:.08},f).to(b.g,{rotation:[-7,5,9][i],y:16,opacity:.34,duration:.22,ease:"bounce.out"},f)});
+const b2=bicho(s2,230,1060,620);tl.fromTo(b2.g,{y:900},{y:0,duration:.34,ease:"back.out(1.3)"},4.95);for(let t=5.4;t<8.9;t+=.34)muerde(b2,t,.22,.8);tl.to(b2.g,{scale:1.2,duration:.24,ease:"back.out(2.4)"},9.05);for(let t=9.1;t<10.4;t+=.15)muerde(b2,t,.14,1);
+[...Array(16)].forEach((_,i)=>{const e=caja(s2,`left:470px;top:1370px;width:140px;height:74px;background:${W};border:5px solid ${INK};color:${INK};display:grid;place-items:center;font-weight:700;font-size:46px;z-index:3`,"$");const t=8.95+i*.085,a=az()*6.28;ver(e,t);tl.fromTo(e,{x:Math.cos(a)*900,y:-300+Math.sin(a)*620,rotation:az()*360,scale:1.3},{x:0,y:0,rotation:0,scale:.25,duration:.3,ease:"power2.in"},t);fuera(e,t+.3)});
+// 3 · la sombra cuenta lo que falta
+const s3=sc(LA,10.5,16.2,3);tl.fromTo(s3,{clipPath:"circle(0px at 300px 1300px)"},{clipPath:"circle(1700px at 300px 1300px)",duration:.3,ease:"power2.in"},10.36);tl.set(s3,{autoAlpha:1},10.36);
+T(s3,"Ahora mira",80,290,150,INK,{at:10.55,out:11.95});T(s3,"la sombra.",70,434,232,M,{at:11.2,como:"golpe",out:11.95});T(s3,"Es una",80,290,150,INK,{at:11.98,out:13.42});T(s3,"silla vacía.",70,434,216,M,{at:12.34,como:"golpe",out:13.42});T(s3,"Falta la versión",80,290,132,INK,{at:14.05});T(s3,"de OpenAI.",70,414,230,M,{at:14.98,como:"golpe"});T(s3,"En la noticia",80,290,150,INK,{at:13.46,out:14.03});
+const SI=c=>`<svg viewBox="0 0 500 1000" width="100%" height="100%" preserveAspectRatio="none" fill="${c}"><path d="M78 0H422V96H78z M78 0H128V560H78z M372 0H422V560H372z M176 96H214V560H176z M231 96H269V560H231z M286 96H324V560H286z M44 540H456L496 628H4z M22 628H72V1000H22z M428 628H478V1000H428z M112 628H148V930H112z M352 628H388V930H352z"/></svg>`;
+const si=caja(s3,"left:372px;top:690px;width:560px;height:800px;transform-origin:20% 100%",SI(M));tl.fromTo(si,{scaleY:.02,scaleX:.7,skewX:38,x:-150},{scaleY:1,scaleX:1,skewX:-6,x:0,duration:.85,ease:"power3.inOut"},11.05);
+const b3=bicho(s3,60,1010,470);tl.fromTo(b3.g,{filter:`drop-shadow(16px 16px 0px ${M})`},{filter:`drop-shadow(0px 0px 0px ${M})`,duration:.5},11.05);tl.set(b3.m,{y:-118*b3.k},10.36);tl.to(b3.g,{rotation:-4,duration:.3,ease:"back.out(2)"},12.34).to(b3.g,{rotation:0,duration:.3},13.4);
+nota(s3,"La noticia de El Español recoge la de la empresa",80,640,INK,14.3);
+// 4 · la silla te espera a ti
+const s4=sc(M,16,0,4);tl.fromTo(s4,{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0%)",duration:.26,ease:"power3.inOut"},15.86);tl.set(s4,{autoAlpha:1},15.86);marca(s4,"@casosagentes",W);
+T(s4,"Y tú,",66,290,330,AM,{at:16.05,como:"golpe",out:16.8});T(s4,"Antes de pagar",80,290,140,W,{at:16.84,out:18.5});T(s4,"por una IA…",72,424,196,AM,{at:17.48,out:18.5});T(s4,"¿qué",80,290,150,W,{at:18.52,out:19.62});T(s4,"preguntarías?",72,430,190,AM,{at:18.69,out:19.62});T(s4,"Escríbelo.",66,290,240,AM,{at:19.66,como:"golpe"});T(s4,"Puede ser la próxima sombra.",80,540,82,W,{at:19.95});
+const s6=caja(s4,"left:330px;top:680px;width:430px;height:640px;transform-origin:50% 100%",SI(LA));tl.fromTo(s6,{y:900},{y:0,duration:.4,ease:"back.out(1.3)"},16);tl.to(s6,{rotation:3,duration:.16,yoyo:true,repeat:3,ease:"sine.inOut"},18.6);
+const q=caja(s4,`left:330px;top:720px;width:430px;text-align:center;font-weight:700;font-size:420px;line-height:1;color:${AM};letter-spacing:-.05em;text-shadow:12px 12px 0 ${INK}`,"?");ver(q,18.62);tl.fromTo(q,{y:-700,rotation:-40},{y:0,rotation:0,duration:.36,ease:"bounce.out"},18.62);
+boton(s4,"Tu pregunta, aquí abajo ↓",1352,AM,INK,20.05);
+// vuelta al primer fotograma
+const s5=sc(CO,20.7,0,9);marca(s5,"CASO REAL · PYME TECNOLÓGICA",INK);T(s5,"Puso un tope",80,292,130,INK);T(s5,"de 100 $",70,412,250,INK);const b5=bicho(s5,40,730,1000);caja(b5.b,bi.style.cssText.replace("position: absolute;",""),"100 $");tl.fromTo(s5,{y:1920},{y:0,duration:.25,ease:"power4.out"},20.7);
+fin("m-factura-sombra");
+</script></body></html>

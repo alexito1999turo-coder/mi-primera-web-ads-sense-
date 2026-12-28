@@ -13,7 +13,14 @@ Un reel = un JSON en `guiones/`. Todos comparten plantilla: mismas escenas, tipo
 4. **Un caso se cuenta una sola vez, en toda la vida de la cuenta.** Da igual la red o el formato en que saliera.
    `publicar/historial.json` guarda lo ya contado y `python3 publicar/comprobar.py` falla si algo de la cola se repite.
    Se pasa antes de escribir el guion y otra vez antes de publicar. Lo repetido va a `descartados/` y no sale.
-5. **La cifra se comprueba en la fuente** y la escena `ojo` dice qué no demuestra y quién lo cuenta.
+5. **Portadas y feed: «palabra y objeto, una sola cosa»** (aprobado el 28/12/2026, `feed/6-palabra-objeto.png`).
+   - Objeto imposible en blanco y negro que cuenta el caso y completa el titular: el cable es la interrogación, la pizza une la frase.
+   - El titular dice qué negocio es y qué pasó. Se entiende sin el objeto. Nada de frases que valgan para cualquier cuenta.
+   - Seis fondos: `#6725D8` `#FFD13B` `#86E0C3` `#FF7357` `#F6F2E9` `#CDBBFF`. Uno no se repite en las cuatro publicaciones anteriores.
+   - Sombra dura morada (lavanda sobre morado). Instrument Sans 700, alineada a la izquierda. Esquina superior derecha libre.
+   - Se prueba a 130 px de ancho. Sin logos, etiquetas ni marcos. `python3 feed/portadas.py` genera las portadas.
+   - Los reels nuevos usan por dentro los mismos colores que su portada.
+6. **La cifra se comprueba en la fuente** y la escena `ojo` dice qué no demuestra y quién lo cuenta.
 
 | Escena | Motor |
 | --- | --- |
@@ -39,6 +46,7 @@ HF=hyperframes ./montar.sh guiones/adrihosan.json   # → salida/adrihosan.mp4 y
 | academia-asturias | pesa, formularios y hoja de cálculo | naranja | ocho bits |
 | factura-malaga | caja registradora, tique sin fin y freno de mano | lima y negro | ocho bits grave |
 | hacienda-llama | bot disfrazado de detective y llamada | azul cobalto | contrabajo |
+| factura-sombra (piloto) | caja con dientes; su sombra es una silla vacía | coral, crema, lavanda y morado | cuerda grave |
 | duelo-pizza | combate por asaltos, pizza partida | tomate, negro y crema | punteo |
 | tu-color | vestido que cambia de color, abanico y escaparate | rosa y morado | órgano |
 
