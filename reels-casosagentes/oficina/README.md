@@ -32,3 +32,16 @@ Dos al día, además del reel que Alex comparte a mano (eso alimenta los destaca
 - La rutina del domingo prepara también las 14 de la semana y las deja en «pendiente». Nada de cifras ni casos inventados.
 - **Con encuesta (`manual: true`, `auto: false`)**: toda historia con opciones cerradas la sube Alex con la pegatina de encuesta. La imagen va sin casillas dibujadas ni petición, con hueco libre entre y 660 y 1000. `opciones` lleva los textos de la encuesta. 25 minutos antes de su hora se le manda aquí la imagen y las opciones (Alex lo pidió el 28/12). No se publica por API.
 - Los avisos de las historias manuales se programan con `send_later` (nombre «Historia con encuesta: …») al preparar la semana. Si Alex cambia la hora en la oficina, se reprograma.
+
+## TikTok
+
+Alex lo pidió el 28/12/2026: los mismos reels, sin contenido aparte. Prueba de 30 días.
+
+- Campos de la pieza: `tt` (hora, una hora después de Instagram), `ttt` (texto; vacío = no se publica allí), `urltt`. `meta/redes.tiktok` pasa a `true` cuando la cuenta está conectada y probada; hasta entonces no se publica nada.
+- Composio: `TIKTOK_UPLOAD_VIDEO` con `publish: true`, `privacy_level: PUBLIC_TO_EVERYONE`, `is_aigc: true` y `caption` = `ttt`; después `TIKTOK_FETCH_PUBLISH_STATUS`. Un `successful: true` con `error` dentro es un fallo. Si TikTok solo deja publicar en privado, subirlo a la bandeja (`publish: false`) y avisar a Alex para que lo publique con un toque.
+- La cuenta de TikTok de Metricool es de otro proyecto: no usarla nunca.
+- Los reels con guía por palabra no van a TikTok hasta que la guía esté en casosagentes.es, porque allí no se puede entregar por mensaje.
+
+## Comentarios en LinkedIn
+
+La cuenta conectada no tiene permiso para leerlos (403), pero sí para responder. Se leen con `GETANYAPI_LINKEDIN_POST_COMMENTS` (menos de un céntimo por lectura) y se responden con `LINKEDIN_CREATE_COMMENT_ON_POST` (`parent_comment` = urn del comentario). Solo se responde cuando Alex lo pide, y con datos comprobados en la fuente.
