@@ -5,3 +5,4 @@ remotion/public/*.wav
 .hyperframes/
 remotion/public/work-*/
 remotion/public/.*.hf-transaction-*/
+oficina/tmp-*
