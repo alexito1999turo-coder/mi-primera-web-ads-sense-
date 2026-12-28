@@ -49,3 +49,18 @@ Alex lo pidió el 28/12/2026: los mismos reels, sin contenido aparte. Prueba de 
 La cuenta conectada no tiene permiso para leerlos (403), pero sí para responder. Se leen con `GETANYAPI_LINKEDIN_POST_COMMENTS` (menos de un céntimo por lectura) y se responden con `LINKEDIN_CREATE_COMMENT_ON_POST` (`parent_comment` = urn del comentario). Solo se responde cuando Alex lo pide, y con datos comprobados en la fuente.
 - Portada en TikTok: `python3 publicar/tiktok.py <id> <salida.mp4>` añade la portada 0,5 s al final e imprime el valor de `video_cover_timestamp_ms`. Se sube ese archivo, no el original; los candados se comprueban sobre el original.
 - Perfil: foto `feed/avatar-amarillo.png` (de `feed/logo.svg`) y portada rectangular `feed/portada-perfil.png`.
+
+## Redes separadas (28/12/2026)
+
+Cada pieza se aprueba por red, con su día y su hora. El vídeo es el mismo.
+
+| Red | Hora | Texto | Día propio (si falta, `fecha`) | Aprobación | Publicada |
+| --- | --- | --- | --- | --- | --- |
+| Instagram | `ig` | `tig` | `fecha` | `estado` «aprobado» y `aprobado.ver` = `ver` | `url`, `estado` «publicado» |
+| LinkedIn | `li` | `tli` | `fli` | `apli.ver` = `ver` | `urlli` |
+| TikTok | `tt` | `ttt` | `ftt` | `aptt.ver` = `ver` | `btt` (enviada a la app), `ptt` o `urltt` |
+
+- Si `apli` no existe y `aprobado.at` es anterior a 2026-12-28T22:45Z, la aprobación vale también para LinkedIn: entonces se aprobaban juntas. `apli: null` significa quitada.
+- `estado` idea, guion, produccion o cambios manda sobre las tres: no se publica en ninguna.
+- `estado` pasa a «publicado» cuando sale en Instagram, aunque falte LinkedIn. Claude nunca escribe `aprobado`, `apli` ni `aptt`.
+- `meta/redes.cuentas` alimenta «Tus tres cuentas» de la portada (`seg` = seguidores; vacío si no se sabe).
