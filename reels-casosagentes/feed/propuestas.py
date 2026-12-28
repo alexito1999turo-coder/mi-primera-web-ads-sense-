@@ -77,12 +77,33 @@ def doble():
     p(M,'campana-auricular',50,74,84,-6,[('73 %',280),('resueltas',146),('sin humanos',146)],1,740)
     p(MA,'sello',55,25,64,14,[('48/68',280),('no publican',146),('cifras',146)],0,720)
     return ''.join(T)
-C={'d':(doble,['#FF8068','#82E2C4','#FFD447','#6725D8'],W),'a':(cartelera,['#ff4a2b','#00b8a0','#ffd21f','#6d28d9'],W),'b':(hilo,['#cbb8ff','#ff5b3a','#f1efe9','#ffc83d'],K),'c':(archivo,['#f2f2f4',K,'#6d28d9','#f2f2f4'],K)}
+# ---------- E · Objetos imposibles ----------
+def imposibles():
+    M,AM,ME,CO,MA,LA='#6725D8','#FFD13B','#86E0C3','#FF7357','#F6F2E9','#CDBBFF'; T=[]
+    def p(bg,n,x,y,w,rot,lineas,arriba):
+        ink='#FFFCF5' if bg==M else K; som='#C6ADFF' if bg==M else M
+        tx=''.join(f'<span style="display:block;font-size:{z}px;margin-top:{m}px">{x_}</span>' for x_,z,m in lineas)
+        T.append(f'<div class="t" style="background:{bg}"><div style="inset:0;filter:drop-shadow(30px 30px 0 {som})">'+img(n,x,y,w,f'rotate:{rot}deg')+f'</div><div class="ti" style="left:66px;{"top:74px" if arriba else "bottom:84px"};color:{ink}">{tx}</div></div>')
+    p(M,'balanza4',150,590,780,-3,[('Un abogado',138,0),('compara',138,0),('4 IA',290,-10)],1)
+    p(AM,'espejo-chat',470,-16,480,9,[('Un salón:',138,0),('1.192',306,-8),('citas por',138,-8),('WhatsApp',138,0)],0)
+    p(ME,'llave-duda',480,545,500,9,[('Un taller',150,0),('consulta',150,0),('sus datos',196,0)],1)
+    p(CO,'fonendo-luna',170,20,720,-6,[('Clínica',146,0),('cerrada.',146,0),('Y contesta.',180,2)],0)
+    p(MA,'lapiz-visto',90,560,870,2,[('Una academia',118,0),('corrige',200,0),('con IA',200,10)],1)
+    p(M,'maniqui-abanico',215,24,630,0,[('Ese color,',150,0),('mejor no.',204,0)],0)
+    p(AM,'pizza-chip',90,470,910,-14,[('¿ChatGPT',168,0),('o pizzero?',196,0)],1)
+    p(LA,'telefono-duda',190,8,700,4,[('¿Hacienda?',174,0),('¿Por su chatbot?',118,6)],0)
+    p(CO,'caja-tiburon',140,580,775,-3,[('Tope: 100 $',134,0),('Cobro:',134,0),('3.284 $',256,-6)],1)
+    p(ME,'robot-espera',270,36,520,0,[('¿Contratar IA?',134,0),('Todavía no.',174,4)],0)
+    p(M,'campana-cascos',150,690,790,-6,[('Restaurante:',124,0),('73 %',262,-8),('de llamadas',124,-6),('resueltas por IA',124,0)],1)
+    p(MA,'megafono-corcho',70,40,910,-7,[('48 de 68',226,0),('casos no',146,0),('publican cifras',132,2)],0)
+    return ''.join(T)
+C={'e':(imposibles,['#FF7357','#86E0C3','#FFD13B','#6725D8'],W),'d':(doble,['#FF8068','#82E2C4','#FFD447','#6725D8'],W),'a':(cartelera,['#ff4a2b','#00b8a0','#ffd21f','#6d28d9'],W),'b':(hilo,['#cbb8ff','#ff5b3a','#f1efe9','#ffc83d'],K),'c':(archivo,['#f2f2f4',K,'#6d28d9','#f2f2f4'],K)}
 ic=lambda d,s=24,w=1.9:f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
 REEL='<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14 3l3 5.5"/><path d="M10 12v5.5l5-2.75z"/>'
 def pagina(k):
-    fn,hc,_=C[k]; g=fn(); hl=[('Hostelería','campana'),('Salud','muela'),('Comercio','maniqui'),('Consejos','lapiz')]
-    hs=''.join(f'<div class="hl"><span style="background:{c}"><img src="{A}m/{n}.png"></span>{x}</div>' for (x,n),c in zip(hl,hc))
+    fn,hc,_=C[k]; g=fn(); hl=[('Hostelería','campana'),('Salud','muela'),('Comercio','maniqui'),('Consejos','lapiz')] if k!='e' else [('Hostelería','campana-cascos'),('Salud','fonendo-luna'),('Comercio','caja-tiburon'),('Consejos','robot-espera')]
+    hc=['#F6F2E9']*4 if k=='e' else hc
+    hs=''.join(f'<div class="hl"><span style="background:{c}"><img src="{A}m/{n}.png"{chr(32)+chr(115)+"tyle=filter:drop-shadow(2.5px_2.5px_0_#6725D8)".replace("_"," ").replace("=","=\"")+"\"" if k=="e" else ""}></span>{x}</div>' for (x,n),c in zip(hl,hc))
     reels=''.join(f'<svg class="rl" style="left:{(i%3)*143.33+121}px;top:{(i//3)*191.1+8}px" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4">{REEL}</svg>' for i in range(12))
     return f'''<!doctype html><meta charset=utf-8><style>
 @font-face{{font-family:IS;font-weight:400 700;src:url({A}instrument-sans-latin.woff2)}}
