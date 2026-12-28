@@ -45,3 +45,5 @@ Alex lo pidió el 28/12/2026: los mismos reels, sin contenido aparte. Prueba de 
 ## Comentarios en LinkedIn
 
 La cuenta conectada no tiene permiso para leerlos (403), pero sí para responder. Se leen con `GETANYAPI_LINKEDIN_POST_COMMENTS` (menos de un céntimo por lectura) y se responden con `LINKEDIN_CREATE_COMMENT_ON_POST` (`parent_comment` = urn del comentario). Solo se responde cuando Alex lo pide, y con datos comprobados en la fuente.
+- Portada en TikTok: `python3 publicar/tiktok.py <id> <salida.mp4>` añade la portada 0,5 s al final e imprime el valor de `video_cover_timestamp_ms`. Se sube ese archivo, no el original; los candados se comprueban sobre el original.
+- Perfil: foto `feed/avatar-amarillo.png` (de `feed/logo.svg`) y portada rectangular `feed/portada-perfil.png`.
