@@ -10,4 +10,6 @@ Con esa lista delante, cualquier demo dura diez minutos, porque ya sabes qué pr
 
 Voz e imágenes del vídeo hechas con IA.
 
+Los casos, ordenados por sector y tarea: https://casosagentes.es/categorias/
+
 #autonomos #pymes #inteligenciaartificial

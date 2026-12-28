@@ -10,4 +10,6 @@ Para eso necesito preguntas de gente que paga facturas, no mías. Antes de contr
 
 La tuya puede ser la sombra de un próximo vídeo. Más casos en CasosAgentes. Voz e imágenes hechas con IA.
 
+El caso completo, con su fuente: https://casosagentes.es/casos/anukys-malaga-api-openai-limites-gasto/
+
 #pymes #autonomos #inteligenciaartificial

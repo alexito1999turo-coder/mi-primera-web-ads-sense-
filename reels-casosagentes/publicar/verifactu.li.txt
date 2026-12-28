@@ -12,4 +12,6 @@ Haz la prueba con la tuya: ¿qué fecha te da? Pégala en los comentarios.
 
 Prueba propia de CasosAgentes del 28 de diciembre de 2026. Voz e imágenes hechas con IA.
 
+Más casos, con su fuente: https://casosagentes.es/tarea/facturacion/
+
 #verifactu #autonomos #pymes

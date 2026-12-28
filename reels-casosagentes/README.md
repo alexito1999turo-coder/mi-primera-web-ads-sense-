@@ -24,6 +24,8 @@ Un reel = un JSON en `guiones/`. Todos comparten plantilla: mismas escenas, tipo
 
 7. **La voz nunca lee «IA».** La sigla se pronuncia mal: en el guion hablado se escribe «inteligencia artificial», «inteligencias artificiales» o el nombre de la herramienta. En pantalla sí puede poner «IA». `audio/preparar.py` lo impide. Una frase ya grabada se cambia con `audio/parche.py`, sin rehacer el reel.
 
+8. **Cierres alternos y siempre a la web** (Alex, 28/12/2026). El gancho inicial es lo más fuerte del vídeo: de él depende la retención. El final pide una sola cosa y se alterna pieza a pieza: **Comentar** (una pregunta que el dueño sepa contestar) o **Guía** («Comenta PALABRA y te la paso»; la guía tiene que existir y estar dada de alta en `palabras_clave` antes de publicar). Todas las piezas invitan a casosagentes.es: en el vídeo, `casosagentes.es` en el último plano; en Instagram, «enlace en la bio»; en LinkedIn, el enlace directo a la ficha. La web nunca sustituye a la petición ni se locuta como segunda petición.
+
 | Escena | Motor |
 | --- | --- |
 | `gancho`, `como` | HyperFrames (`hyperframes/*.html`) |
