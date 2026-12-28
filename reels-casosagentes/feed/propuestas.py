@@ -1,0 +1,85 @@
+from pathlib import Path
+A=(Path(__file__).resolve().parent.parent/'hyperframes/assets').as_uri()+'/'
+def img(n,x,y,w,css=''): 
+    p='' if n in('telefono','reloj','libreta','ordenador') else 'm/'
+    return f'<img src="{A}{p}{n}.png" style="left:{x}px;top:{y}px;width:{w}px;{css}">'
+def t(txt,x,y,s,c,css=''): return f'<p style="left:{x}px;top:{y}px;font-size:{s}px;color:{c};{css}">{txt}</p>'
+def disc(x,y,d,c): return f'<i style="left:{x}px;top:{y}px;width:{d}px;height:{d}px;border-radius:50%;background:{c}"></i>'
+def box(x,y,w,h,c,css=''): return f'<i style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{c};{css}"></i>'
+K='#101014'; W='#ffffff'
+# ---------- A · Cartelera ----------
+def cartelera():
+    T=[]
+    def p(bg,*x): T.append(f'<div class="t st" style="background:{bg}">'+''.join(x)+'</div>')
+    p('#6d28d9',disc(330,560,980,'#8f54f0'),img('maletin',230,690,960,'rotate:-8deg'),t('4 IA.<br>1 abogado.',70,80,206,W))
+    p('#f3e3d0',box(0,0,470,1440,'#8c1c3c'),img('espejo-mano',40,-30,560,'rotate:-9deg'),t('1.192',530,880,186,K),t('citas por<br>WhatsApp',535,1090,98,'#8c1c3c'))
+    p('#ff9a1f',box(-200,880,1500,900,'#e2590c','rotate:-9deg'),img('herramientas',60,470,980,'rotate:6deg'),t('Pregúntale<br>al taller',66,80,172,K))
+    p('#00b8a0',disc(-260,-200,1080,'#07917f'),'<div style="left:470px;top:60px;width:470px;height:950px;rotate:9deg">'+img('movil',0,0,470)+box(60,190,250,110,'#d9f5f0','border-radius:40px')+box(170,340,240,110,'#00b8a0','border-radius:40px')+box(60,490,300,150,'#d9f5f0','border-radius:40px')+box(150,680,260,110,'#00b8a0','border-radius:40px')+'</div>',t('Cierra.',62,980,220,W),t('Y contesta.',68,1200,164,K))
+    p('#ffd21f',box(0,720,1080,720,'#101014'),img('lapiz',30,310,1080,'rotate:-14deg'),t('Corrige',66,70,236,K),t('la IA.',70,1130,240,'#ffd21f'))
+    p('#ff8fc7',disc(180,560,1000,'#ffb7db'),img('maniqui-mostaza',420,400,560),t('Fatal.',50,70,350,W))
+    p('#ff4a2b',box(-100,-260,1300,760,K,'rotate:-8deg'),img('guantes',230,330,620,'rotate:7deg'),t('¿Quién',70,60,230,W),t('gana?',66,1160,250,W))
+    p('#c4d8ff',disc(60,520,960,'#1c3fd6'),img('detective',-30,610,1140,'rotate:-7deg'),t('Llama<br>Hacienda',60,70,206,'#1c3fd6'))
+    p('#c8ff2e',img('registradora',100,540,880),t('3.284&nbsp;$',52,90,240,K),t('su tope: 100 $',66,340,124,K,'font-weight:500'))
+    p('#cdf3d9',disc(-160,620,900,'#0a7d4b'),img('robot',420,440,620,'rotate:9deg'),t('No la<br>contrates',60,70,200,'#0a7d4b'))
+    p('#0b1233',disc(120,430,1000,'#f3b52f'),img('campana',230,480,760,'rotate:9deg'),t('73 %',60,60,350,'#f5efe4'))
+    p('#e5311d',box(0,1010,1080,430,'#f5efe4'),img('sello',250,330,570,'rotate:7deg'),t('48 de 68',58,80,226,'#f5efe4'),t('sin cifra',62,1185,222,'#e5311d'))
+    return ''.join(T)
+# ---------- B · El hilo: cada semana, una fila panorámica ----------
+def hilo():
+    F=[]
+    def f(bg,sh,x): F.append(f'<div class="fila" style="background:{bg}">{sh}{x}</div>')
+    f('#cbb8ff',disc(690,250,1860,'#b196ff'),img('lupa',560,420,1060,'rotate:-6deg')+img('maletin',1640,500,1060,'rotate:5deg')+t('Pregúntale<br>al taller',80,90,162,K)+t('1.192 citas<br>por WhatsApp',1150,90,150,K)+t('4 IA,<br>1 abogado',2400,90,176,K))
+    f('#ff5b3a',box(0,820,3240,620,'#e8431f'),img('telefono',560,60,1080,'rotate:-5deg')+img('maniqui',1920,-60,500)+t('Cierra.<br>Y contesta',80,1050,176,W)+t('Corrige<br>la IA',1330,1050,176,W)+t('Este color,<br>fatal',2330,1050,176,W))
+    f('#f1efe9',disc(1240,470,1800,'#e0dbcf'),img('guantes',680,430,800,'rotate:-6deg')+img('registradora',1700,470,930)+t('¿Quién<br>gana?',80,90,200,K)+t('Llama<br>Hacienda',1160,90,190,K)+t('3.284 $',2270,90,236,'#e8431f'))
+    f('#ffc83d',disc(420,-620,1400,'#ffb000')+disc(1700,520,1400,'#ffb000'),img('robot',800,20,570,'rotate:7deg')+img('sello',1890,30,620,'rotate:-7deg')+t('No la<br>contrates',80,1050,176,K)+t('73 %',1330,1070,300,K)+t('48 de 68,<br>sin cifra',2390,1050,170,K))
+    # hilo que entra y sale siempre por los mismos puntos
+    def rizo(x,y,n,dx=62,r=74): return ''.join(f' c {r*.9:.0f} {-r*1.5:.0f}, {-r*.9+dx:.0f} {-r*1.5:.0f}, {dx} 0' if 0 else f' a {r} {r} 0 1 1 {dx} 1' for _ in range(n))
+    d='M -60 1000 C 300 1300, 700 1350, 1000 1180'+f' S 1500 1000, 1560 1180'+rizo(0,0,7)+' S 2900 1300, 3060 1000 S 3240 1500, 2900 1660 C 2500 1850, 2300 1950, 1800 1800'+rizo(0,0,0)+' C 1500 1710, 1500 2000, 1400 2100 C 1200 2250, 730 2150, 720 2330 C 690 2480, 1010 2380, 1010 2620 S 960 3000, 1010 3200 S 800 3700, 900 3820 S 1500 4150, 1580 4080'+rizo(0,0,7)+' S 2800 4200, 3000 4000 S 3300 4400, 2950 4620 S 2100 5000, 1700 4760 S 900 5250, 300 5000 S -60 5300, -80 5300'
+    return f'<div class="mural">{"".join(F)}<svg viewBox="0 0 3240 5760" style="position:absolute;inset:0;width:3240px;height:5760px"><path d="{d}" fill="none" stroke="{K}" stroke-width="24" stroke-linecap="round"/></svg>'+'<div class="encima">'+''.join(F).replace('class="fila" style="background:','class="fila solo" style="x:')+'</div>'+''.join(f'<i style="left:{x}px;top:0;width:12px;height:5760px;background:#fff"></i>' for x in(1074,2154))+''.join(f'<i style="left:0;top:{y}px;width:3240px;height:12px;background:#fff"></i>' for y in(1434,2874,4314))+'</div>'
+# ---------- C · El archivo: objeto y cifra, en damero ----------
+def archivo():
+    T=[]; P='#f2f2f4'; V='#6d28d9'
+    def o(n,w,y,eti,tit,css=''): T.append(f'<div class="t" style="background:{P}">'+t(eti,70,64,50,'#75757f','font-weight:500;letter-spacing:-.01em')+f'<b class="sombra" style="left:{540-w*.42:.0f}px;width:{w*.84:.0f}px;top:1075px"></b>'+img(n,540-w/2,y,w,css)+t(tit,66,1200,130,K)+'</div>')
+    def c(bg,col,big,s,x,y,pie,cp=None): T.append(f'<div class="t" style="background:{bg}">'+t(big,x,y,s,col,'letter-spacing:-.055em;line-height:.8')+t(pie,66,1150 if '<br>' in pie else 1200,130,cp or col,'')+'</div>')
+    o('maletin',860,390,'Abogados','4 IA, 1 abogado')
+    c(K,W,'<span style="display:block;rotate:-90deg;transform-origin:0 0">1.192</span>',470,300,1130,'por WhatsApp','#a98bf5')
+    o('herramientas',800,320,'Taller','El taller lo sabe')
+    c(V,W,'24<br>h',660,30,90,'Cierra, y contesta','#e0d2ff')
+    o('gorro',760,370,'Hostelería','¿Quién gana?')
+    c(K,W,'No.',640,20,330,'Ese color, no','#a98bf5')
+    o('detective',900,420,'Autónomos','Llama Hacienda')
+    c('#dccfff',K,'100<br>$',600,20,100,'era su tope',V)
+    o('robot',440,200,'Consejo','No la contrates')
+    c(K,W,'73<br>%',660,30,90,'sin camarero','#a98bf5')
+    o('sello',620,150,'Dato propio','¿Quién firma?')
+    c(V,W,'7',1280,150,90,'días con libreta','#e0d2ff')
+    return ''.join(T)
+C={'a':(cartelera,['#ff4a2b','#00b8a0','#ffd21f','#6d28d9'],W),'b':(hilo,['#cbb8ff','#ff5b3a','#f1efe9','#ffc83d'],K),'c':(archivo,['#f2f2f4',K,'#6d28d9','#f2f2f4'],K)}
+ic=lambda d,s=24,w=1.9:f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+REEL='<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14 3l3 5.5"/><path d="M10 12v5.5l5-2.75z"/>'
+def pagina(k):
+    fn,hc,_=C[k]; g=fn(); hl=[('Hostelería','campana'),('Salud','muela'),('Comercio','maniqui'),('Consejos','lapiz')]
+    hs=''.join(f'<div class="hl"><span style="background:{c}"><img src="{A}m/{n}.png"></span>{x}</div>' for (x,n),c in zip(hl,hc))
+    reels=''.join(f'<svg class="rl" style="left:{(i%3)*143.33+121}px;top:{(i//3)*191.1+8}px" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4">{REEL}</svg>' for i in range(12))
+    return f'''<!doctype html><meta charset=utf-8><style>
+@font-face{{font-family:IS;font-weight:400 700;src:url({A}instrument-sans-latin.woff2)}}
+*{{margin:0;padding:0;box-sizing:border-box}}body{{width:430px;background:#fff;font:400 14px/1.32 IS;color:#0f1419}}
+header{{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 16px;font-weight:700;font-size:20px;letter-spacing:-.02em}}
+.pf{{display:flex;align-items:center;gap:26px;padding:8px 16px 0}}.pf>img{{width:86px;height:86px;border-radius:50%;border:1px solid #dedee2}}.st3{{display:flex;gap:24px}}.st3 b{{display:block;font-size:17px}}
+.bio{{padding:10px 16px 0}}.bio a{{color:#23408e;font-weight:600}}.bt{{display:flex;gap:6px;padding:14px 16px 0}}.bt b{{flex:1;height:34px;border-radius:9px;background:#eff0f2;display:grid;place-items:center;font-size:14px;font-weight:600}}
+.hs{{display:flex;gap:18px;padding:16px 16px 4px;font-size:12px}}.hl{{text-align:center;width:70px}}.hl span{{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 5px;border-radius:50%;box-shadow:0 0 0 2.5px #fff,0 0 0 3.5px #d5d6da}}.hl img{{width:auto;height:auto;max-width:42px;max-height:44px}}
+nav{{display:flex;justify-content:space-around;height:44px;align-items:center;border-bottom:1px solid #e3e4e8;position:relative}}nav:after{{content:"";position:absolute;left:36px;width:72px;bottom:-1px;height:1.5px;background:#0f1419}}
+.g{{position:relative;width:430px;height:764.4px;overflow:hidden}}.z{{position:absolute;left:0;top:0;width:3240px;height:5760px;transform:scale(.132716);transform-origin:0 0}}.rejilla{{display:grid;grid-template-columns:1072px 1072px 1072px;grid-auto-rows:1428px;gap:12px}}
+.t{{position:relative;overflow:hidden;width:1072px;height:1428px}}.t>*,.t div>*,.fila>*,.mural>i{{position:absolute;display:block}}p{{font-weight:700;letter-spacing:-.048em;line-height:.9;white-space:nowrap}}
+.st img{{filter:drop-shadow(9px 0 0 #fff) drop-shadow(-9px 0 0 #fff) drop-shadow(0 9px 0 #fff) drop-shadow(0 -9px 0 #fff)}}
+.sombra{{height:46px;border-radius:50%;background:#101014;opacity:.16;filter:blur(18px)}}
+.mural{{position:relative;width:3240px;height:5760px;overflow:hidden}}.fila{{position:relative;width:3240px;height:1440px;overflow:hidden}}.encima{{position:absolute;inset:0}}.solo>i{{display:none}}.rl{{position:absolute;filter:drop-shadow(0 0 2px rgba(0,0,0,.55))}}
+footer{{display:flex;justify-content:space-around;align-items:center;height:52px;border-top:1px solid #e3e4e8}}footer img{{width:26px;height:26px;border-radius:50%;border:1px solid #cfd0d5}}
+</style><header><span>casosagentes</span><span style="display:flex;gap:20px">{ic('<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>')}{ic('<path d="M4 7h16M4 12h16M4 17h16"/>')}</span></header>
+<div class="pf"><img src="logo.png"><div class="st3"><span><b>28</b>publicaciones</span><span><b>3</b>seguidores</span><span><b>49</b>seguidos</span></div></div>
+<div class="bio"><b>CasosAgentes | IA en negocios</b><br>🇪🇸 Casos reales de IA en negocios españoles<br>🔎 Herramientas, resultados y fuentes<br>👇 Ideas para tu negocio<br><a>casosagentes.es</a></div>
+<div class="bt"><b>Editar perfil</b><b>Compartir perfil</b></div><div class="hs">{hs}</div>
+<nav>{ic('<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>')}{ic(REEL)}{ic('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="11" r="2.6"/><path d="M7.5 18c.8-2.4 2.4-3.4 4.5-3.4s3.700 1 4.500 3.400"/>')}</nav>
+<div class="g"><div class="z {"" if k=="b" else "rejilla"}">{g}</div>{reels}</div>
+<footer>{ic('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>')}{ic('<circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/>')}{ic(REEL)}{ic('<path d="M21 4L3 10l7 3 3 7z"/>')}<img src="logo.png"></footer>'''
+for k in C: open(f'{k}.html','w').write(pagina(k))
