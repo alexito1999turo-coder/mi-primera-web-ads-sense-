@@ -2,9 +2,31 @@
  "zona": "Europe/Madrid",
  "entradas": [
   {
-   "fecha": "2026-12-29",
+   "fecha": "2026-12-28",
    "id": "quien-firma",
    "caso": "recuento-68-fichas",
+   "linkedin": "08:30",
+   "instagram": "19:00",
+   "aprobado": true,
+   "nota": "",
+   "publicado": {
+    "linkedin": "2026-12-28",
+    "instagram": "2026-12-28"
+   }
+  },
+  {
+   "fecha": "2026-12-29",
+   "id": "factura-sombra",
+   "caso": "anukys-malaga-api-openai-limites-gasto",
+   "linkedin": "08:30",
+   "instagram": "19:00",
+   "aprobado": true,
+   "nota": "piloto La sombra de la IA"
+  },
+  {
+   "fecha": "2026-12-30",
+   "id": "duelo-pizza",
+   "caso": "can-pizza-chatgpt-versus-pizzero-elpais",
    "linkedin": "08:30",
    "instagram": "19:00",
    "aprobado": true,
@@ -29,49 +51,31 @@
    "nota": "festivo: nadie mira LinkedIn a las 8:30"
   },
   {
-   "fecha": "2027-01-05",
-   "id": "factura-sombra",
-   "caso": "anukys-malaga-api-openai-limites-gasto",
-   "linkedin": "08:30",
-   "instagram": "19:00",
-   "aprobado": true,
-   "nota": "piloto La sombra de la IA"
-  },
-  {
-   "fecha": "2027-01-07",
-   "id": "seis-platos",
-   "caso": "ejemplo-recepcionista-reservas-restaurante",
-   "linkedin": "08:30",
-   "instagram": "19:00",
-   "aprobado": false,
-   "nota": "Cómo se hace. Ejemplo, no caso. Al comentar RESERVA se entrega seis-platos-lista.txt"
-  },
-  {
-   "fecha": "2027-01-09",
-   "id": "duelo-pizza",
-   "caso": "can-pizza-chatgpt-versus-pizzero-elpais",
+   "fecha": "2027-01-02",
+   "id": "hacienda-llama",
+   "caso": "gpt-personalizado-dudas-hacienda-autonoma",
    "linkedin": "10:00",
    "instagram": "19:00",
    "aprobado": true,
    "nota": ""
   },
   {
-   "fecha": "2027-01-14",
-   "id": "hacienda-llama",
-   "caso": "gpt-personalizado-dudas-hacienda-autonoma",
-   "linkedin": "08:30",
+   "fecha": "2027-01-03",
+   "id": "tu-color",
+   "caso": "konestilochic-tauste-ia-colorimetria-probador-virtual",
+   "linkedin": "10:00",
    "instagram": "19:00",
    "aprobado": true,
    "nota": ""
   },
   {
-   "fecha": "2027-01-21",
-   "id": "tu-color",
-   "caso": "konestilochic-tauste-ia-colorimetria-probador-virtual",
+   "fecha": "2027-01-04",
+   "id": "seis-platos",
+   "caso": "ejemplo-recepcionista-reservas-restaurante",
    "linkedin": "08:30",
    "instagram": "19:00",
-   "aprobado": true,
-   "nota": ""
+   "aprobado": false,
+   "nota": "Cómo se hace. Ejemplo, no caso. Al comentar RESERVA se entrega seis-platos-lista.txt"
   }
  ]
 }
