@@ -369,3 +369,76 @@ Visualmente, habría tres portadas moradas que actúan como anclas de marca, dos
 No programaría esta distribución concreta como una matriz fija. Es el resultado de aplicar las reglas de publicación, no una composición que deba reconstruirse cada doce reels.
 
 La prueba de aceptación sería renderizar las doce portadas a 120 × 160 px, añadir una publicación nueva, añadir otra y volver a revisar la cuadrícula. Si después de ambos desplazamientos sigue pareciendo diseñada y cada portada sigue explicando una historia por separado, el sistema está funcionando.
+
+
+# Qué falta para un 10
+
+1. DIAGNÓSTICO
+
+Techo del concepto actual: 8,5. Techo del proyecto: 10.
+
+El problema es que has construido un lenguaje gráfico, pero todavía no una idea de diseño que justifique su existencia.
+
+La llave inglesa convertida en interrogación, el estetoscopio lunar y la caja registradora con dientes resuelven tres problemas de ilustración editorial. Sin embargo, podrían pertenecer a una revista de economía, una aseguradora o una campaña bancaria. Cambiarían los titulares y seguirían funcionando.
+
+La identidad es reconocible, pero su lógica no es exclusiva de CasosAgentes.
+
+Una captura de cuadrícula podría ganar un premio de diseño gráfico. Esta, por sí sola, no. Y sería un error intentar conseguirlo perfeccionando la composición de un conjunto que cambia tres veces por semana.
+
+2. LAS TRES COSAS, POR ORDEN DE PESO
+
+Primera: convertir la identidad visual en una postura editorial.
+
+Ahora mismo, la sombra morada es un recurso estético. Le daría una función narrativa: representar aquello que el titular no cuenta.
+
+En «1.192 citas por WhatsApp en un salón», el espejo proyectaría la sombra de una silla de peluquería vacía. Al reproducirse el reel, aparecería la pregunta: «¿Y cuántos clientes acudieron?». Si la fuente no lo especifica, se dice.
+
+El diseño empieza a hacer periodismo. La marca adquiere un criterio propio frente al discurso comercial de la IA.
+
+Coste: 2-3 horas de desarrollo inicial y 15-20 minutos adicionales por portada.
+
+Segunda: incorporar material documental propio.
+
+Todo el universo visual parece construido desde un ordenador. Falta la fricción de un negocio español de verdad.
+
+Para «El taller consulta a su IA», fotografiaría una herramienta auténtica, desgastada, de un taller cercano. Conservaría sus arañazos, sus manchas y sus iniciales. Grabaría al mecánico preguntando qué necesitaría saber antes de confiar en esa herramienta digital. Sin presentarlo como protagonista del caso publicado.
+
+Eso convierte una ilustración intercambiable en una pieza con procedencia e historia.
+
+Coste: una visita mensual de 60-90 minutos para obtener material para varias publicaciones. Cero euros si hay colaboración.
+
+Tercera: hacer que el movimiento complete el significado.
+
+No puedo evaluar las animaciones actuales desde esta captura. Pero exigiría que la portada fuese una historia detenida a mitad de camino.
+
+En «Le cobraron 3.284 $», la caja registradora empieza a devorar un recibo cuyo límite era de 100 $. El papel sigue saliendo hasta alcanzar la cantidad cobrada. La desproporción se experimenta, no solo se lee.
+
+Cada objeto tendría un comportamiento distinto. La marca compartiría una gramática de movimiento, no una transición idéntica.
+
+Coste: 3-4 horas iniciales para construir primitivas reutilizables en CSS y 15-25 minutos por reel después.
+
+3. LA IDEA
+
+«La sombra de la IA»: cada herramienta proyecta la sombra de una pregunta que un pequeño empresario real le haría antes de pagar por ella.
+
+Presentaría al premio una colección de esas preguntas, grabadas con las voces de sus autores, convertidas en metáforas visuales.
+
+Otra cuenta podría copiar la estética. Ninguna idea gráfica es literalmente incopiable. Lo difícil de reproducir sería el archivo documental de empresarios, objetos, voces y objeciones reales acumulado durante un año.
+
+4. PRIMER PASO
+
+Esta semana dedicaría 120 minutos a producir dos reels convencionales, 45 a visitar un negocio, 20 a contrastar una fuente, 85 a producir el tercer reel experimental y 30 a probarlo con cinco empresarios. Total: cinco horas.
+
+Les enseñaría la pieza sin explicar el concepto. Preguntaría qué recuerdan, qué demuestra realmente la cifra y qué preguntarían al proveedor.
+
+Consideraría prometedor que cuatro de cinco distinguieran el resultado publicado de aquello que sigue sin demostrarse. Mediría también compartidos y guardados por cuenta alcanzada frente a los reels convencionales durante seis semanas. Con tres seguidores, evitaría sacar conclusiones de una publicación.
+
+5. LA PREGUNTA INCÓMODA
+
+No.
+
+Con 28 publicaciones y tres seguidores, el problema prioritario no es la distancia entre un 8 y un 10. Es averiguar si existe una audiencia que necesita este contenido y cómo llegar a ella.
+
+Perseguiría únicamente aquellas mejoras de diseño que también mejorasen la utilidad, la credibilidad o la distribución.
+
+El premio sería una consecuencia. Nunca el objetivo de producción.
