@@ -54,7 +54,30 @@ def archivo():
     o('sello',620,150,'Dato propio','¿Quién firma?')
     c(V,W,'7',1280,150,90,'días con libreta','#e0d2ff')
     return ''.join(T)
-C={'a':(cartelera,['#ff4a2b','#00b8a0','#ffd21f','#6d28d9'],W),'b':(hilo,['#cbb8ff','#ff5b3a','#f1efe9','#ffc83d'],K),'c':(archivo,['#f2f2f4',K,'#6d28d9','#f2f2f4'],K)}
+# ---------- D · Doble impresión (diseño de ChatGPT, con sus medidas) ----------
+from PIL import Image as _I
+def doble():
+    M,AM,ME,CO,MA,LA='#6725D8','#FFD447','#82E2C4','#FF8068','#F5F1E8','#D0BEFF'; T=[]
+    def p(bg,n,cx,cy,esc,rot,lineas,arriba,maxh=880,dx=0):
+        ruta=A.replace('file://','')+('m/' if n!='telefono' else '')+n+'.png'; w,h=_I.open(ruta).size
+        k=min(esc/100*1080/w,maxh/h); W2,H2=w*k,h*k; ink='#FFFCF5' if bg==M else K; som='#C9B1FF' if bg==M else M
+        tx=''.join(f'<span style="display:block;font-size:{z}px">{x}</span>' for x,z in lineas)
+        pos='top:86px' if arriba else 'bottom:92px'
+        T.append(f'<div class="t" style="background:{bg}"><div style="inset:0;filter:drop-shadow(28px 32px 0 {som})">'+img(n,cx*10.8-W2/2,cy*14.4-H2/2,W2,f'height:{H2}px;rotate:{rot}deg')+f'</div><div class="ti" style="left:72px;{pos};color:{ink}">{tx}</div></div>')
+    p(M,'maletin',56,73,91,-8,[('Abogado',158),('compara',158),('4 IA',250)],1,760)
+    p(AM,'espejo-mano',50,28,66,16,[('1.192',280),('citas por',150),('WhatsApp',150)],0,800)
+    p(ME,'llave',51,70,96,-16+16,[('Pregunta',158),('a tus datos',158)],1,860)
+    p(CO,'fonendo',53,27,79,9,[('Clínica',146),('cerrada.',146),('Responde.',190)],0,760)
+    p(MA,'lapiz-hoja',52,72,88,-6,[('Academia:',158),('la IA',158),('corrige',158)],1,800)
+    p(M,'maniqui',50,30,62,-5,[('Ese color,',150),('mejor no',206)],0,830)
+    p(AM,'pizza-pala',50,74,104,8,[('ChatGPT',176),('vs. maestro',132),('pizzero',220)],1,780)
+    p(LA,'auricular',50,27,84,-6,[('¿Hacienda?',164),('¿Por el',146),('chatbot?',146)],0,760)
+    p(CO,'registradora-abierta',54,74,82,4,[('Tope: 100 $',146),('Cobro:',146),('3.284 $',250)],1,760)
+    p(ME,'robot',48,28,61,11,[('¿Contratar IA?',132),('Todavía no.',176)],0,860)
+    p(M,'campana-auricular',50,74,84,-6,[('73 %',280),('resueltas',146),('sin humanos',146)],1,740)
+    p(MA,'sello',55,25,64,14,[('48/68',280),('no publican',146),('cifras',146)],0,720)
+    return ''.join(T)
+C={'d':(doble,['#FF8068','#82E2C4','#FFD447','#6725D8'],W),'a':(cartelera,['#ff4a2b','#00b8a0','#ffd21f','#6d28d9'],W),'b':(hilo,['#cbb8ff','#ff5b3a','#f1efe9','#ffc83d'],K),'c':(archivo,['#f2f2f4',K,'#6d28d9','#f2f2f4'],K)}
 ic=lambda d,s=24,w=1.9:f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
 REEL='<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14 3l3 5.5"/><path d="M10 12v5.5l5-2.75z"/>'
 def pagina(k):
@@ -72,7 +95,7 @@ nav{{display:flex;justify-content:space-around;height:44px;align-items:center;bo
 .g{{position:relative;width:430px;height:764.4px;overflow:hidden}}.z{{position:absolute;left:0;top:0;width:3240px;height:5760px;transform:scale(.132716);transform-origin:0 0}}.rejilla{{display:grid;grid-template-columns:1072px 1072px 1072px;grid-auto-rows:1428px;gap:12px}}
 .t{{position:relative;overflow:hidden;width:1072px;height:1428px}}.t>*,.t div>*,.fila>*,.mural>i{{position:absolute;display:block}}p{{font-weight:700;letter-spacing:-.048em;line-height:.9;white-space:nowrap}}
 .st img{{filter:drop-shadow(9px 0 0 #fff) drop-shadow(-9px 0 0 #fff) drop-shadow(0 9px 0 #fff) drop-shadow(0 -9px 0 #fff)}}
-.sombra{{height:46px;border-radius:50%;background:#101014;opacity:.16;filter:blur(18px)}}
+.t .ti{{line-height:.94;font-weight:700;letter-spacing:-.035em;white-space:nowrap}}.t .ti span{{position:static}}.sombra{{height:46px;border-radius:50%;background:#101014;opacity:.16;filter:blur(18px)}}
 .mural{{position:relative;width:3240px;height:5760px;overflow:hidden}}.fila{{position:relative;width:3240px;height:1440px;overflow:hidden}}.encima{{position:absolute;inset:0}}.solo>i{{display:none}}.rl{{position:absolute;filter:drop-shadow(0 0 2px rgba(0,0,0,.55))}}
 footer{{display:flex;justify-content:space-around;align-items:center;height:52px;border-top:1px solid #e3e4e8}}footer img{{width:26px;height:26px;border-radius:50%;border:1px solid #cfd0d5}}
 </style><header><span>casosagentes</span><span style="display:flex;gap:20px">{ic('<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>')}{ic('<path d="M4 7h16M4 12h16M4 17h16"/>')}</span></header>
