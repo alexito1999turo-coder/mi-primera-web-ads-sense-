@@ -81,3 +81,5 @@ Alex pidió el 28/12/2026 gestionar la web desde la oficina. Manda el repositori
 - `metricas` actualiza también `meta/web`.
 
 Diseño, páginas legales y configuración no se tocan sin un sí expreso de Alex.
+
+Visitas: `python3 oficina/visitas.py` (Cloudflare Web Analytics; la clave de solo lectura la pone el proxy en `api.cloudflare.com`). Va a `meta/web.vis {n, es, desde, hasta, origen, paises, top, nota}`. Mide 1 de cada 10 y la API solo devuelve los últimos días: decir siempre que es aproximado y desde cuándo.
