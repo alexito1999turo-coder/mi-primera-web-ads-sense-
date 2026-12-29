@@ -21,7 +21,10 @@
    "linkedin": "08:30",
    "instagram": "19:00",
    "aprobado": true,
-   "nota": "Aprobada por Alex en la oficina o en el chat, 28/12"
+   "nota": "Aprobada por Alex en la oficina o en el chat, 28/12",
+   "publicado": {
+    "linkedin": "2026-12-29"
+   }
   },
   {
    "fecha": "2026-12-30",
