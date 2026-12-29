@@ -83,3 +83,9 @@ Remotion es gratis para particulares y empresas de hasta 3 personas. HyperFrames
 - A particulares no se les etiqueta (por ejemplo, la diseñadora de `hacienda-llama`).
 - En la oficina, al preparar la pieza: `etqig` (usuarios sin @), `etqli` ({nombre exacto de la página: urn:li:organization:id}) y `aviso` {negocio, canales, red, texto con {enlace}}.
 - El mensaje es corto, enseña el vídeo, ofrece corregir y pide compartirlo sin presionar. Lo envía Alex, una sola vez; Claude no escribe a otras cuentas.
+
+## Regla 10: gancho en las respuestas (Alex, 29/12/2026)
+
+- Antes de publicar una respuesta a un comentario de LinkedIn, enseñársela a Alex y esperar su sí.
+- A un dueño de negocio se le ofrece algo útil por privado (hoja, guía o caso parecido). A una empresa que vende IA, que traiga un cliente con números. A quien solo opina, nada.
+- Solo se ofrece lo que ya existe. `guias/hoja-antes.xlsx`: hoja para medir el «antes» durante dos semanas.
