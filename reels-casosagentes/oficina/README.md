@@ -64,3 +64,20 @@ Cada pieza se aprueba por red, con su día y su hora. El vídeo es el mismo.
 - `estado` idea, guion, produccion o cambios manda sobre las tres: no se publica en ninguna.
 - `estado` pasa a «publicado» cuando sale en Instagram, aunque falte LinkedIn. Claude nunca escribe `aprobado`, `apli` ni `aptt`.
 - `meta/redes.cuentas` alimenta «Tus tres cuentas» de la portada (`seg` = seguidores; vacío si no se sabe).
+
+## Web (casosagentes.es)
+
+Alex pidió el 28/12/2026 gestionar la web desde la oficina. Manda el repositorio `casos-ia` (clon en `/home/user/casos-ia`; si no está, `add_repo` con access push). Antes de tocarlo, leer su `EDITORIAL.md` y `AGENTS.md`.
+
+- `espejo/a` y `espejo/b`: copia de solo lectura de `src/data/casos.json`. Se rehace con `python3 oficina/espejo.py /home/user/casos-ia oficina/tmp-w` después de cada publicación y se sube con `set` e `ifVersion`.
+- `cweb/<slug>`: lo que Alex cambia. `prop` lleva solo los campos cambiados; `estado`: investigar, propuesto, cola, retirar, error; `nota` se ve en la ficha.
+- `meta/web`: `fecha`, `indexadas`, `total`, `findex`, `clics` e `imp` (28 días, Search Console), `semanas [{s,i}]`, `avisos [{g,t,d}]`.
+
+Órdenes (`pieza` = slug):
+
+- `web-nuevo`: abrir la fuente, aplicar las reglas de publicación de `EDITORIAL.md`, comprobar que no está ya y escribir en `cweb/<id>` la ficha completa en `prop` (también `slug`, `herramientas`, `tituloSeo`, `descripcionSeo`) con `estado: propuesto`. Si no cumple, `estado: error` y el motivo en `nota`. No se publica nada.
+- `web-caso`: es el sí de Alex para publicar ese caso. `git pull`, aplicar `prop` a `casos.json` (en uno nuevo, añadirlo al final con `publicado` de hoy), `node scripts/validar-casos.mjs`, build, `node scripts/check-links.mjs`, línea en `STATE.md`, commit y push a `main`. El despliegue sale solo: comprobar que «Desplegar CasosAgentes» acaba bien y que la ficha se ve. Después, rehacer el espejo y borrar `cweb/<slug>`. Si algo falla, no se hace push: `estado: error` con el motivo.
+- `web-retirar`: igual, quitando el caso, revisando antes qué guías o páginas lo enlazan.
+- `metricas` actualiza también `meta/web`.
+
+Diseño, páginas legales y configuración no se tocan sin un sí expreso de Alex.
